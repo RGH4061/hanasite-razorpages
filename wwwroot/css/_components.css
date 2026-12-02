@@ -919,19 +919,19 @@ main a:not([class]):hover{color:var(--hana-blue-deep)}
 .hana-mega[data-panel="Capabilities"] .cm-foot{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
 .pf-card{display:flex;align-items:center;gap:12px;margin:2px 0 14px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--hana-blue) 35%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--hana-blue) 6%,#fff);text-decoration:none;transition:background 130ms ease,border-color 130ms ease}
 .pf-card:hover{background:color-mix(in srgb,var(--hana-blue) 11%,#fff);border-color:var(--hana-blue)}
-.pf-ico{flex-shrink:0;width:32px;height:32px;border-radius:7px;background:var(--hana-blue);color:#fff;display:grid;place-items:center}
-.pf-k{display:block;font-family:var(--font-text);font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--hana-blue);margin-bottom:2px}
-.pf-t{display:block;font-family:var(--font-text);font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.25}
-.pf-d{display:block;font-family:var(--font-text);font-size:12px;color:var(--ink-3);line-height:1.35;margin-top:2px}
-.pf-go{margin-left:auto;color:var(--hana-blue);flex-shrink:0}
+.pf-card .pf-ico{flex-shrink:0;width:32px;height:32px;border-radius:7px;background:var(--hana-blue);color:#fff;display:grid;place-items:center}
+.pf-card .pf-k{display:block;font-family:var(--font-text);font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--hana-blue);margin-bottom:2px}
+.pf-card .pf-t{display:block;font-family:var(--font-text);font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.25}
+.pf-card .pf-d{display:block;font-family:var(--font-text);font-size:12px;color:var(--ink-3);line-height:1.35;margin-top:2px}
+.pf-card .pf-go{margin-left:auto;color:var(--hana-blue);flex-shrink:0}
 @media (max-width:900px){
   .hana-macc-body .cm-col{border:0 !important;padding:0 !important}
   .hana-macc-body .cm-block+.cm-block{margin-top:18px}
   .hana-macc-body .cm-gl2{margin-top:18px}
   .hana-macc-body .pf-card{margin:4px 0 16px;background:rgba(18,131,221,0.16);border-color:rgba(126,200,255,0.35)}
-  .hana-macc-body .pf-k{color:#7EC8FF}
-  .hana-macc-body .pf-t{color:#fff}
-  .hana-macc-body .pf-d{color:rgba(255,255,255,0.65)}
-  .hana-macc-body .pf-go{color:#7EC8FF}
+  .hana-macc-body .pf-card .pf-k{color:#7EC8FF}
+  .hana-macc-body .pf-card .pf-t{color:#fff}
+  .hana-macc-body .pf-card .pf-d{color:rgba(255,255,255,0.65)}
+  .hana-macc-body .pf-card .pf-go{color:#7EC8FF}
   .hana-macc-body .cm-foot{margin-top:16px}
 }
