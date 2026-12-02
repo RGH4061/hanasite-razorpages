@@ -583,7 +583,15 @@
       const rows = maxThk === null ? afterEdge
         : afterEdge.filter(r => { const t = rowThkMin(r); return t !== null && t <= maxThk; });
 
+      /* Thickness and lead count sort by their smallest value; rows without one go last
+         in either direction. */
+      const NUMK = { thk: r => rowThkMin(r), leads: r => r.leads.length ? Math.min(...r.leads) : null };
       rows.sort((m, n) => {
+        if (NUMK[sortKey]) {
+          const a = NUMK[sortKey](m), b = NUMK[sortKey](n);
+          if (a === null || b === null) return (a === null) - (b === null);
+          return (a - b) * sortDir;
+        }
         const k = sortKey, v = k === "area" ? AREA(m) - AREA(n)
           : k === "pkg" ? m.pkg.localeCompare(n.pkg)
           : k === "grade" ? (m.grade || "zz").localeCompare(n.grade || "zz") : 0;
@@ -631,7 +639,7 @@
         return { COLS, on, notes };
       };
       const cs = n => n > 1 ? ` colspan="${n}"` : "";
-      const LBL = { bs: `<th scope="col" data-k="area">Body size ${arr("area")}</th>`, thk: `<th scope="col">Thickness</th>`, leads: `<th scope="col">Leads</th>` };
+      const LBL = { bs: `<th scope="col" data-k="area">Body size ${arr("area")}</th>`, thk: `<th scope="col" data-k="thk">Thickness ${arr("thk")}</th>`, leads: `<th scope="col" data-k="leads">Leads ${arr("leads")}</th>` };
       const mid = (sp, cell, notes) => sp.COLS.map((c, i) => !sp.notes || i < sp.notes.i || i >= sp.notes.i + sp.notes.n ? cell(c, i)
         : i === sp.notes.i ? notes(sp.notes.n) : "").join("");
       const cols = (solo, sp) => `<tr class="pf-cols${solo ? " pf-cols--solo" : ""}">
@@ -656,8 +664,11 @@
          brackets goes to the line below. */
       const num = t => { t = (t || "").replace(/ × /g, "\u00a0×\u00a0"); const m = /^(.*?)\s*(\([^()]*\bin\))$/.exec(t);
         return m ? `<span class="pf-mm">${esc(m[1])}</span> <span class="pf-in">${esc(m[2])}</span>` : `<span class="pf-mm">${esc(t)}</span>`; };
+      /* "L × W × H mm" repeats the height that the Thickness column already shows, so the
+         body size keeps two dimensions there (2 Dec 2026). */
+      const bsText = r => r.z && thkText(r) ? String(r.bs || "").replace(/^(\S+ × \S+) × [\d.]+ mm$/, "$1 mm") : r.bs;
       const CELL = {
-        bs: r => `<td class="pf-num" data-l="Body size">${num(r.bs || "—")}${r.die ? `<span class="pf-die">Max die ${esc(r.die)}</span>` : ""}</td>`,
+        bs: r => `<td class="pf-num" data-l="Body size">${num(bsText(r) || "—")}${r.die ? `<span class="pf-die">Max die ${esc(r.die)}</span>` : ""}</td>`,
         thk: r => `<td class="pf-num" data-l="Thickness">${num(thkText(r) || "—")}</td>`,
         leads: r => `<td class="pf-num" data-l="Leads">${r.leads.length ? esc(r.leads.join(", ")) : "—"}</td>` };
       const row = (r, sp) => `<tr${picked.has(KEY.get(r)) ? ` class="is-sel"` : ""}>
