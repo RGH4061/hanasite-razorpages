@@ -885,3 +885,7 @@ summary.job-group-head:focus-visible { outline: 2px solid var(--hana-blue); outl
   .stories-carousel .scroll-arrow-left  { left: var(--s-2); }
   .stories-carousel .scroll-arrow-right { right: var(--s-2); }
 }
+/* the quote was removed from these cards, so the meta row needs no divider */
+.stories-track .story-meta { border-top: none; padding-top: 0; align-items: flex-start; }
+/* touch screens have no hover: keep the expand button visible */
+@media (hover: none) { .stories-track .story-photo .zoom-btn { opacity: 1; } }

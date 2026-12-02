@@ -169,5 +169,7 @@
 /* <figure> keeps the browser's 40px side margins unless reset; on phones that pushed the
    hero photo off the right edge */
 .hero-card { margin: 0; }
-/* Story photos are 708 × 496; a 4:3 frame cropped the quote text at both sides */
+/* Story photos are about 10:7 (984 × 689); a 4:3 frame cropped the quote text at both sides */
 .story-photo { aspect-ratio: 10 / 7; }
+/* touch screens have no hover: keep the expand button visible */
+@media (hover: none) { .stories-grid .story-photo .zoom-btn { opacity: 1; } }
