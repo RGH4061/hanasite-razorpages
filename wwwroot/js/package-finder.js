@@ -664,11 +664,8 @@
          brackets goes to the line below. */
       const num = t => { t = (t || "").replace(/ × /g, "\u00a0×\u00a0"); const m = /^(.*?)\s*(\([^()]*\bin\))$/.exec(t);
         return m ? `<span class="pf-mm">${esc(m[1])}</span> <span class="pf-in">${esc(m[2])}</span>` : `<span class="pf-mm">${esc(t)}</span>`; };
-      /* "L × W × H mm" repeats the height that the Thickness column already shows, so the
-         body size keeps two dimensions there (2 Dec 2026). */
-      const bsText = r => r.z && thkText(r) ? String(r.bs || "").replace(/^(\S+ × \S+) × [\d.]+ mm$/, "$1 mm") : r.bs;
       const CELL = {
-        bs: r => `<td class="pf-num" data-l="Body size">${num(bsText(r) || "—")}${r.die ? `<span class="pf-die">Max die ${esc(r.die)}</span>` : ""}</td>`,
+        bs: r => `<td class="pf-num" data-l="Body size">${num(r.bs || "—")}${r.die ? `<span class="pf-die">Max die ${esc(r.die)}</span>` : ""}</td>`,
         thk: r => `<td class="pf-num" data-l="Thickness">${num(thkText(r) || "—")}</td>`,
         leads: r => `<td class="pf-num" data-l="Leads">${r.leads.length ? esc(r.leads.join(", ")) : "—"}</td>` };
       const row = (r, sp) => `<tr${picked.has(KEY.get(r)) ? ` class="is-sel"` : ""}>
