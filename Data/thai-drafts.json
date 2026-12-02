@@ -234,7 +234,18 @@
         "Process engineers work with your team": "ทีมวิศวกรกระบวนการผลิตทำงานร่วมกับทีมของลูกค้าโดยตรง",
         "Practical options for identified issues": "นำเสนอแนวทางแก้ไขปัญหาที่สามารถนำไปใช้งานได้จริง",
         "DFM feeds directly into NPI": "เชื่อมโยงผลการประเมิน DFM เข้าสู่กระบวนการ NPI โดยตรง",
-        "NDA signed before any CAD is shared": "ลงนามข้อตกลงรักษาความลับก่อนการรับหรือแลกเปลี่ยนไฟล์ CAD"
+        "NDA signed before any CAD is shared": "ลงนามข้อตกลงรักษาความลับก่อนการรับหรือแลกเปลี่ยนไฟล์ CAD",
+        "Where we run DFx / DFM": "สถานที่ดำเนินงานด้าน DFx / DFM (Where We Run DFx / DFM)",
+        "DFx collaboration is supported by engineering teams at Hana manufacturing sites, close to the production lines that will build the product.": "Hana สนับสนุนความร่วมมือด้าน DFx ผ่านทีมวิศวกรประจำโรงงานผลิตของ Hana ซึ่งตั้งอยู่ใกล้กับสายการผลิตที่จะใช้ในการผลิตผลิตภัณฑ์นั้น ๆ เพื่อให้การทำงานร่วมกันระหว่างทีมวิศวกรรมและฝ่ายผลิตเป็นไปอย่างใกล้ชิด",
+        "Frequently asked questions": "คำถามที่พบบ่อย (Frequently Asked Questions)",
+        "What does DFx / DFM cover?": "DFx / DFM ครอบคลุมการดำเนินงานด้านใดบ้าง?",
+        "Hana reviews designs for manufacturability (DFM), testability (DFT) and reliability (DFR), with the aim of identifying potential production issues before NPI.": "Hana ให้บริการตรวจสอบและประเมินการออกแบบผลิตภัณฑ์ในด้านความเหมาะสมต่อการผลิต (DFM) ความสามารถในการทดสอบ (DFT) และความน่าเชื่อถือ (DFR) โดยมีเป้าหมายเพื่อค้นหาและระบุปัญหาที่อาจเกิดขึ้นในกระบวนการผลิตก่อนเข้าสู่ขั้นตอนการผลิตผลิตภัณฑ์ใหม่ (NPI)",
+        "When should we engage Hana for DFx?": "ควรเริ่มประสานงานกับ Hana เพื่อดำเนินการ DFx ตั้งแต่เมื่อใด?",
+        "Ideally during the design stage, before tooling and NPI. Earlier engagement provides more opportunity to resolve manufacturing, sourcing or test issues without affecting the production schedule.": "ควรเริ่มตั้งแต่ขั้นตอนการออกแบบผลิตภัณฑ์ ก่อนการจัดทำเครื่องมือหรืออุปกรณ์สำหรับการผลิต และก่อนเข้าสู่กระบวนการ NPI การประสานงานตั้งแต่ระยะแรกจะช่วยเพิ่มโอกาสในการแก้ไขปัญหาด้านการผลิต การจัดหาวัสดุ และการทดสอบ โดยไม่ส่งผลกระทบต่อตารางเวลาการผลิต",
+        "What do we receive from the review?": "ลูกค้าจะได้รับอะไรจากการตรวจสอบและประเมินการออกแบบ?",
+        "A written DFM / DFx report identifying and ranking issues, together with engineering recommendations or options for discussion with your design team.": "ลูกค้าจะได้รับรายงาน DFM / DFx เป็นลายลักษณ์อักษร ซึ่งระบุประเด็นปัญหาที่ตรวจพบ พร้อมจัดลำดับความสำคัญของแต่ละประเด็น รวมถึงข้อเสนอแนะหรือแนวทางทางวิศวกรรม เพื่อใช้หารือและพิจารณาร่วมกับทีมออกแบบของลูกค้า",
+        "How is our design protected?": "Hana มีวิธีปกป้องข้อมูลการออกแบบของลูกค้าอย่างไร?",
+        "An NDA is signed before CAD, BOM or other design information is shared. Customer IP is also secured under ISO 27001.": "Hana จะจัดทำข้อตกลงไม่เปิดเผยข้อมูล (NDA) ก่อนที่ลูกค้าจะส่งข้อมูล CAD, BOM หรือข้อมูลการออกแบบอื่น ๆ นอกจากนี้ ทรัพย์สินทางปัญญาของลูกค้ายังได้รับการรักษาความปลอดภัยภายใต้มาตรฐาน ISO 27001"
       }
     },
     "/capabilities/dfx-jdm/jdm": {
@@ -285,7 +296,18 @@
         "Long-term engineering partnership": "ความร่วมมือด้านวิศวกรรมในระยะยาว",
         "Shared program objectives": "เป้าหมายโครงการที่กำหนดร่วมกัน",
         "Roadmap continuity across revisions": "ความต่อเนื่องของแผนการพัฒนาผลิตภัณฑ์ในแต่ละรุ่น",
-        "NDA signed before any design is shared": "ลงนามข้อตกลงรักษาความลับก่อนการเปิดเผยแบบผลิตภัณฑ์"
+        "NDA signed before any design is shared": "ลงนามข้อตกลงรักษาความลับก่อนการเปิดเผยแบบผลิตภัณฑ์",
+        "Where we run JDM": "สถานที่ดำเนินงานด้าน JDM",
+        "Joint development is supported by engineering teams at Hana manufacturing sites, alongside the production operations that will ultimately build the product.": "การพัฒนาผลิตภัณฑ์ร่วมกัน ได้รับการสนับสนุนจากทีมวิศวกรประจำโรงงานผลิตของ Hana โดยทำงานร่วมกับฝ่ายผลิต ณ โรงงานที่จะเป็นผู้ผลิตผลิตภัณฑ์นั้นโดยตรง",
+        "Frequently asked questions": "คำถามที่พบบ่อย (Frequently Asked Questions)",
+        "What is the Joint Development Model?": "รูปแบบการพัฒนาผลิตภัณฑ์ร่วมกัน (Joint Development Model) คืออะไร?",
+        "JDM is a collaborative development model in which customer and Hana engineering teams define requirements and develop the product and manufacturing process together, with a common roadmap from prototype to volume.": "JDM เป็นรูปแบบการพัฒนาผลิตภัณฑ์ที่เน้นความร่วมมือ โดยทีมวิศวกรรมของลูกค้าและ Hana จะร่วมกันกำหนดข้อกำหนด พัฒนาผลิตภัณฑ์ และกระบวนการผลิต พร้อมวางแผนการดำเนินงานร่วมกันตั้งแต่ขั้นตอนการสร้างต้นแบบ (Prototype) ไปจนถึงการผลิตในปริมาณมาก",
+        "How is JDM different from a normal build-to-print program?": "JDM แตกต่างจากโครงการผลิตตามแบบของลูกค้า (Build-to-Print) ทั่วไปอย่างไร?",
+        "A build-to-print program begins with a substantially completed customer design. In JDM, manufacturing engineering is involved earlier, allowing product design and production process decisions to develop in parallel.": "โครงการแบบ Build-to-Print จะเริ่มต้นจากแบบผลิตภัณฑ์ของลูกค้าที่พัฒนาเสร็จสมบูรณ์เป็นส่วนใหญ่แล้ว แต่สำหรับ JDM ทีมวิศวกรรมการผลิตจะเข้ามามีส่วนร่วมตั้งแต่ระยะเริ่มต้น ทำให้สามารถพัฒนาการออกแบบผลิตภัณฑ์และการตัดสินใจเกี่ยวกับกระบวนการผลิตควบคู่กันไปได้",
+        "Who owns the IP in a joint program?": "ใครเป็นเจ้าของทรัพย์สินทางปัญญา (IP) ในโครงการที่พัฒนาร่วมกัน?",
+        "IP ownership is defined in the program agreement. Customer information and IP are protected under NDA and secured through Hana’s ISO 27001 framework.": "กรรมสิทธิ์ในทรัพย์สินทางปัญญาจะถูกกำหนดไว้ในข้อตกลงของโครงการ โดยข้อมูลและทรัพย์สินทางปัญญาของลูกค้าจะได้รับการคุ้มครองภายใต้ข้อตกลงไม่เปิดเผยข้อมูล (NDA) และระบบการรักษาความปลอดภัยตามมาตรฐาน ISO 27001 ของ Hana",
+        "Is JDM only for large programs?": "JDM เหมาะสำหรับโครงการขนาดใหญ่เท่านั้นหรือไม่?",
+        "No fixed program size is specified. JDM is most relevant where product and manufacturing decisions are closely connected and both parties expect an ongoing engineering relationship.": "ไม่จำกัดขนาดของโครงการ โดย JDM เหมาะอย่างยิ่งสำหรับโครงการที่การตัดสินใจด้านการออกแบบผลิตภัณฑ์และกระบวนการผลิตมีความเชื่อมโยงกันอย่างใกล้ชิด และทั้งสองฝ่ายคาดหวังที่จะทำงานร่วมกันด้านวิศวกรรมอย่างต่อเนื่อง"
       }
     },
     "/capabilities/dfx-jdm/npi": {
@@ -321,7 +343,18 @@
         "Smart Factory & Real-Time Traceability": "Smart Factory & Real-Time Traceability (โรงงานอัจฉริยะและระบบตรวจสอบย้อนกลับแบบเรียลไทม์)",
         ": Fully integrated MES tracking unit-level serialization.": ": ผสานระบบบริหารจัดการการผลิต (Manufacturing Execution System: MES) เข้ากับกระบวนการผลิตอย่างครบวงจร รองรับการติดตามข้อมูลการผลิตแบบรายชิ้น (Unit-level Tracking) ด้วยระบบกำหนดรหัสประจำตัวเฉพาะให้กับผลิตภัณฑ์แต่ละชิ้น (Serialization) ช่วยให้สามารถตรวจสอบและเรียกดูประวัติการผลิตได้แบบเรียลไทม์ เพิ่มความโปร่งใสและความแม่นยำในการควบคุมคุณภาพ",
         "Flexible Automation": "Flexible Automation (ระบบอัตโนมัติที่ยืดหยุ่นตามปริมาณและความต้องการในการผลิต)",
-        ": Custom automation design for different production volumes and lower labor costs.": ": ออกแบบและพัฒนาระบบอัตโนมัติเฉพาะตามลักษณะผลิตภัณฑ์และปริมาณการผลิต (Production Volume) เพื่อให้สามารถปรับเปลี่ยนกำลังการผลิตได้อย่างยืดหยุ่น รองรับทั้งการผลิตในปริมาณน้อยและปริมาณมาก พร้อมลดการพึ่งพาแรงงานในกระบวนการผลิต ลดต้นทุนด้านแรงงาน และเพิ่มประสิทธิภาพการดำเนินงานโดยรวม"
+        ": Custom automation design for different production volumes and lower labor costs.": ": ออกแบบและพัฒนาระบบอัตโนมัติเฉพาะตามลักษณะผลิตภัณฑ์และปริมาณการผลิต (Production Volume) เพื่อให้สามารถปรับเปลี่ยนกำลังการผลิตได้อย่างยืดหยุ่น รองรับทั้งการผลิตในปริมาณน้อยและปริมาณมาก พร้อมลดการพึ่งพาแรงงานในกระบวนการผลิต ลดต้นทุนด้านแรงงาน และเพิ่มประสิทธิภาพการดำเนินงานโดยรวม",
+        "We run NPI at all of our sites": "เราดำเนินงาน NPI ในทุกโรงงานของ Hana",
+        "NPI is available at every Hana manufacturing site, using production-representative processes. The site is selected according to the complexity of the project scope.": "Hana ให้บริการด้านการนำผลิตภัณฑ์ใหม่เข้าสู่กระบวนการผลิต (NPI) ในทุกโรงงาน โดยใช้กระบวนการที่เป็นตัวแทนของการผลิตจริง (Production-representative Processes) ทั้งนี้ โรงงานที่จะดำเนินโครงการจะได้รับการคัดเลือกตามระดับความซับซ้อนและขอบเขตของโครงการ",
+        "Frequently asked questions": "คำถามที่พบบ่อย (Frequently Asked Questions)",
+        "What does NPI cover?": "NPI ครอบคลุมกระบวนการใดบ้าง?",
+        "NPI covers prototype and first-article builds, process qualification and a controlled ramp into volume production.": "NPI ครอบคลุมการผลิตชิ้นงานต้นแบบ (Prototype) และชิ้นงานแรกเพื่อยืนยันกระบวนการ การรับรองกระบวนการผลิต และการเพิ่มกำลังการผลิตเข้าสู่การผลิตในปริมาณมากอย่างเป็นระบบและมีการควบคุม",
+        "Is NPI run on the production process?": "NPI ดำเนินการบนกระบวนการผลิตจริงหรือไม่?",
+        "NPI uses production-representative lines and processes. The qualified manufacturing process can then carry forward into volume production, reducing the need to establish a new process during ramp.": "NPI ใช้สายการผลิตและกระบวนการที่เป็นตัวแทนของการผลิตจริง เมื่อกระบวนการผลิตผ่านการรับรองแล้ว ก็สามารถนำไปใช้ต่อเนื่องในการผลิตปริมาณมากได้ ช่วยลดความจำเป็นในการจัดตั้งกระบวนการใหม่ในช่วงเพิ่มกำลังการผลิต",
+        "Can an NPI product be qualified at a second Hana site?": "ผลิตภัณฑ์ที่ผ่าน NPI แล้ว สามารถรับรองกระบวนการผลิตที่โรงงาน Hana แห่งที่สองได้หรือไม่?",
+        "Yes. The manufacturing process is documented during qualification, so where a program needs a second source, the product can be qualified at another Hana site in a different country through first-article qualification. Each site is qualified separately against the customer's requirements.": "ได้ ในระหว่างการรับรองกระบวนการผลิต จะมีการจัดทำเอกสารรายละเอียดของกระบวนการไว้ ดังนั้น หากโครงการจำเป็นต้องมีแหล่งผลิตสำรอง (Second Source) ก็สามารถนำผลิตภัณฑ์ไปดำเนินการรับรองที่โรงงาน Hana อีกแห่งในต่างประเทศได้ โดยผ่านกระบวนการรับรองชิ้นงานแรก (First Article Qualification) ทั้งนี้ โรงงานแต่ละแห่งจะต้องผ่านการรับรองแยกกันตามข้อกำหนดของลูกค้า",
+        "How does NPI fit within Hana’s wider capabilities?": "NPI มีบทบาทอย่างไรเมื่อเทียบกับความสามารถในการให้บริการโดยรวมของ Hana?",
+        "NPI is the production-introduction stage within Hana’s broader EMS and OSAT offering, providing the transition from product development into repeatable volume manufacturing.": "NPI เป็นขั้นตอนการนำผลิตภัณฑ์เข้าสู่กระบวนการผลิต ภายใต้บริการ EMS และ OSAT ที่ครอบคลุมของ Hana โดยทำหน้าที่เชื่อมต่อจากขั้นตอนการพัฒนาผลิตภัณฑ์ไปสู่การผลิตในปริมาณมากอย่างต่อเนื่องและมีมาตรฐาน"
       }
     },
     "/capabilities/microelectronic-assembly": {
@@ -386,7 +419,9 @@
         "Can Hana test and calibrate sensors during production?": "Hana สามารถทดสอบและสอบเทียบเซนเซอร์ระหว่างกระบวนการผลิตได้หรือไม่?",
         "Electrical and functional test can be integrated into the manufacturing process, including gas and MEMS functional test for medical sensor assemblies. Test and calibration requirements are defined per program.": "Hana สามารถผสานกระบวนการทดสอบทางไฟฟ้า (Electrical Test) และการทดสอบการทำงาน (Functional Test) เข้ากับกระบวนการผลิตได้ รวมถึงการทดสอบการทำงานของเซนเซอร์ก๊าซ (Gas Sensor Functional Test) และเซนเซอร์ MEMS สำหรับชุดประกอบอุปกรณ์ทางการแพทย์\nสำหรับข้อกำหนดด้านการทดสอบและการสอบเทียบ (Test and Calibration Requirements) จะกำหนดให้เหมาะสมกับผลิตภัณฑ์และข้อกำหนดของแต่ละโครงการ (Program)",
         "What quality systems apply?": "Hana ใช้ระบบมาตรฐานด้านคุณภาพใดในการควบคุมกระบวนการผลิต?",
-        "ISO 9001 applies group-wide, with ISO 13485 for medical sensors and IATF 16949 for automotive sensors, in ESD-controlled areas meeting ANSI/ESD S20.20.": "Hana ดำเนินงานภายใต้ระบบมาตรฐานด้านคุณภาพและการควบคุมกระบวนการ ดังนี้\nISO 9001 — ระบบบริหารจัดการคุณภาพที่ใช้ครอบคลุมการดำเนินงานของกลุ่มบริษัท\nISO 13485 — มาตรฐานระบบบริหารคุณภาพสำหรับอุปกรณ์และผลิตภัณฑ์ทางการแพทย์ ใช้กับผลิตภัณฑ์เซนเซอร์ทางการแพทย์\nIATF 16949 — มาตรฐานระบบบริหารคุณภาพสำหรับอุตสาหกรรมยานยนต์ ใช้กับผลิตภัณฑ์เซนเซอร์ยานยนต์\nANSI/ESD S20.20 — มาตรฐานการควบคุมและป้องกันความเสียหายจากไฟฟ้าสถิต (ESD) โดยดำเนินงานในพื้นที่ผลิตที่มีการควบคุมไฟฟ้าสถิต"
+        "ISO 9001 applies group-wide, with ISO 13485 for medical sensors and IATF 16949 for automotive sensors, in ESD-controlled areas meeting ANSI/ESD S20.20.": "Hana ดำเนินงานภายใต้ระบบมาตรฐานด้านคุณภาพและการควบคุมกระบวนการ ดังนี้\nISO 9001 — ระบบบริหารจัดการคุณภาพที่ใช้ครอบคลุมการดำเนินงานของกลุ่มบริษัท\nISO 13485 — มาตรฐานระบบบริหารคุณภาพสำหรับอุปกรณ์และผลิตภัณฑ์ทางการแพทย์ ใช้กับผลิตภัณฑ์เซนเซอร์ทางการแพทย์\nIATF 16949 — มาตรฐานระบบบริหารคุณภาพสำหรับอุตสาหกรรมยานยนต์ ใช้กับผลิตภัณฑ์เซนเซอร์ยานยนต์\nANSI/ESD S20.20 — มาตรฐานการควบคุมและป้องกันความเสียหายจากไฟฟ้าสถิต (ESD) โดยดำเนินงานในพื้นที่ผลิตที่มีการควบคุมไฟฟ้าสถิต",
+        "Where we run MEMS & Sensor": "สถานที่ดำเนินงานด้านการประกอบ MEMS และเซนเซอร์",
+        "MEMS and sensor assembly runs at our microelectronic assembly sites; volume mix per site varies.": "กระบวนการประกอบอุปกรณ์ MEMS และเซนเซอร์ ดำเนินการภายในโรงงานประกอบชิ้นส่วนไมโครอิเล็กทรอนิกส์ของ Hana โดยสัดส่วนปริมาณการผลิตจะแตกต่างกันไปตามแต่ละโรงงาน"
       }
     },
     "/capabilities/microelectronic-assembly/micro-assembly": {
@@ -548,7 +583,9 @@
         "Can the package have an optical window?": "แพ็กเกจสามารถออกแบบให้มีหน้าต่างสำหรับรับหรือส่งผ่านแสง (Optical Window) ได้หรือไม่?",
         "Yes. TO-56 takes a window lens, and TO-8B in 16 leads is used where the MEMS mirror requires an optical path through the package. Ceramic bodies can carry an epoxy-dispensed diffuser instead.": "ได้ โดยแพ็กเกจ TO-56 สามารถติดตั้งเลนส์หน้าต่างโปร่งใส (Window Lens) ได้ ส่วนแพ็กเกจ TO-8B แบบ 16 ขา รองรับการใช้งานกับกระจกสะท้อนแสงชนิด MEMS (MEMS Mirror) ซึ่งจำเป็นต้องมีเส้นทางการเดินทางของแสง (Optical Path) ผ่านตัวแพ็กเกจ\nนอกจากนี้ แพ็กเกจเซรามิก (Ceramic Package) ยังสามารถติดตั้งวัสดุกระจายแสง (Diffuser) ที่จ่ายและขึ้นรูปด้วยอีพ็อกซี (Epoxy Dispensing) ได้อีกด้วย",
         "What kinds of device do you seal?": "Hana รองรับการปิดผนึกแพ็กเกจสำหรับอุปกรณ์ประเภทใดบ้าง?",
-        "Laser diodes and VCSELs, MEMS mirrors, avalanche photodiodes with their TIA, RF power transistors, PIN diodes and pulse transformers.": "Hana รองรับการประกอบและปิดผนึกแพ็กเกจสำหรับอุปกรณ์เซมิคอนดักเตอร์และไมโครอิเล็กทรอนิกส์หลากหลายประเภท ได้แก่\nLaser Diodes and VCSELs — เลเซอร์ไดโอดและอุปกรณ์เลเซอร์ชนิด VCSEL\nMEMS Mirrors — กระจกสะท้อนแสงชนิด MEMS\nAvalanche Photodiodes (APD) with TIA — โฟโตไดโอดชนิด Avalanche ที่ประกอบร่วมกับวงจรขยายสัญญาณทรานส์อิมพีแดนซ์ (Transimpedance Amplifier: TIA)\nRF Power Transistors — ทรานซิสเตอร์กำลังสำหรับวงจรความถี่วิทยุ (RF)\nPIN Diodes — ไดโอดชนิด PIN\nPulse Transformers — หม้อแปลงพัลส์สำหรับการส่งผ่านสัญญาณแบบพัลส์"
+        "Laser diodes and VCSELs, MEMS mirrors, avalanche photodiodes with their TIA, RF power transistors, PIN diodes and pulse transformers.": "Hana รองรับการประกอบและปิดผนึกแพ็กเกจสำหรับอุปกรณ์เซมิคอนดักเตอร์และไมโครอิเล็กทรอนิกส์หลากหลายประเภท ได้แก่\nLaser Diodes and VCSELs — เลเซอร์ไดโอดและอุปกรณ์เลเซอร์ชนิด VCSEL\nMEMS Mirrors — กระจกสะท้อนแสงชนิด MEMS\nAvalanche Photodiodes (APD) with TIA — โฟโตไดโอดชนิด Avalanche ที่ประกอบร่วมกับวงจรขยายสัญญาณทรานส์อิมพีแดนซ์ (Transimpedance Amplifier: TIA)\nRF Power Transistors — ทรานซิสเตอร์กำลังสำหรับวงจรความถี่วิทยุ (RF)\nPIN Diodes — ไดโอดชนิด PIN\nPulse Transformers — หม้อแปลงพัลส์สำหรับการส่งผ่านสัญญาณแบบพัลส์",
+        "Where we run it": "สถานที่ดำเนินงานด้านการประกอบแพ็กเกจแบบปิดผนึกสนิทและแพ็กเกจเซรามิก",
+        "Hermetic and ceramic packaging is available across our OSAT network; production mix varies by site.": "Hana ให้บริการประกอบแพ็กเกจแบบปิดผนึกสนิท และแพ็กเกจเซรามิก (Ceramic Packaging) ผ่านเครือข่ายโรงงาน OSAT ของบริษัท โดยประเภทและสัดส่วนผลิตภัณฑ์ที่ผลิตจะแตกต่างกันไปตามแต่ละโรงงาน"
       }
     },
     "/capabilities/osat/optical-packaging": {
@@ -603,7 +640,9 @@
         "What limits how thin an optical package can go?": "ปัจจัยใดเป็นข้อจำกัดในการลดความหนาของแพ็กเกจสำหรับอุปกรณ์เซนเซอร์เชิงแสง?",
         "The die must be ground thin enough to fit while remaining suitable for handling, and the clear compound above it must maintain the optical path. Each reduction in package thickness requires qualification of the revised construction.": "ชิป (Die) ต้องผ่านการเจียรลดความหนาให้บางเพียงพอที่จะติดตั้งภายในแพ็กเกจได้ โดยยังต้องคงความเหมาะสมต่อการจัดการและการเคลื่อนย้ายในกระบวนการผลิต ขณะเดียวกัน วัสดุโปร่งใสที่ใช้ขึ้นรูปเหนือชิปต้องสามารถรักษาเส้นทางการเดินทางของแสง (Optical Path) ได้อย่างมีประสิทธิภาพ ทั้งนี้ การลดความหนาของแพ็กเกจในแต่ละระดับจำเป็นต้องผ่านการทดสอบและรับรองคุณสมบัติของโครงสร้างแพ็กเกจที่ปรับเปลี่ยนใหม่ (Qualification)",
         "What happens if no standard optical body fits?": "หากไม่มีแพ็กเกจมาตรฐานสำหรับอุปกรณ์เชิงแสงที่มีขนาดเหมาะสมกับผลิตภัณฑ์ของเรา Hana สามารถพัฒนาแบบเฉพาะได้หรือไม่?",
-        "We can design one: leadframe, outline and footprint, with thermal and warpage simulation before tooling is cut. If a standard footprint already fits, we build to that instead.": "ได้ Hana สามารถออกแบบแพ็กเกจตามความต้องการเฉพาะของลูกค้า (Custom Package) ครอบคลุมการออกแบบโครงสร้าง Leadframe รูปทรงและขนาดภายนอกของแพ็กเกจ (Package Outline) รวมถึงพื้นที่ติดตั้งบนแผงวงจร (Footprint) พร้อมดำเนินการจำลองทางวิศวกรรมด้านการระบายความร้อน (Thermal Simulation) และการโก่งงอของแพ็กเกจ (Warpage Simulation) ก่อนเริ่มผลิตเครื่องมือ (Tooling) อย่างไรก็ตาม หากสามารถใช้รูปแบบ Footprint มาตรฐานที่มีอยู่ได้ Hana จะเลือกใช้รูปแบบมาตรฐานดังกล่าวแทน"
+        "We can design one: leadframe, outline and footprint, with thermal and warpage simulation before tooling is cut. If a standard footprint already fits, we build to that instead.": "ได้ Hana สามารถออกแบบแพ็กเกจตามความต้องการเฉพาะของลูกค้า (Custom Package) ครอบคลุมการออกแบบโครงสร้าง Leadframe รูปทรงและขนาดภายนอกของแพ็กเกจ (Package Outline) รวมถึงพื้นที่ติดตั้งบนแผงวงจร (Footprint) พร้อมดำเนินการจำลองทางวิศวกรรมด้านการระบายความร้อน (Thermal Simulation) และการโก่งงอของแพ็กเกจ (Warpage Simulation) ก่อนเริ่มผลิตเครื่องมือ (Tooling) อย่างไรก็ตาม หากสามารถใช้รูปแบบ Footprint มาตรฐานที่มีอยู่ได้ Hana จะเลือกใช้รูปแบบมาตรฐานดังกล่าวแทน",
+        "Where we run it": "สถานที่ดำเนินงานด้านการประกอบแพ็กเกจสำหรับผลิตภัณฑ์ Clear และ Optical",
+        "Clear and optical packaging is available across our OSAT network; production mix varies by site.": "Hana ให้บริการประกอบแพ็กเกจสำหรับผลิตภัณฑ์ประเภท Clear และ Optical ผ่านเครือข่ายโรงงาน OSAT ของบริษัท โดยประเภทและสัดส่วนผลิตภัณฑ์ที่ผลิตจะแตกต่างกันไปตามแต่ละโรงงาน"
       }
     },
     "/capabilities/osat/package-design": {
@@ -690,7 +729,9 @@
         "What are IGBT, SiC and GaN power packages used for?": "แพ็กเกจกำลังสำหรับ IGBT, SiC และ GaN นิยมนำไปใช้ในระบบใดบ้าง?",
         "EV and hybrid drivetrains, rail traction, solar and wind inverters, industrial drives, and data center power.": "แพ็กเกจสำหรับอุปกรณ์กำลังเหล่านี้รองรับการใช้งานในระบบต่าง ๆ ได้แก่\nระบบขับเคลื่อนรถยนต์ไฟฟ้าและรถยนต์ไฮบริด (EV and Hybrid Drivetrains)\nระบบขับเคลื่อนด้วยไฟฟ้าสำหรับระบบราง (Rail Traction)\nระบบอินเวอร์เตอร์สำหรับพลังงานแสงอาทิตย์และพลังงานลม (Solar and Wind Inverters)\nระบบขับเคลื่อนมอเตอร์ในภาคอุตสาหกรรม (Industrial Drives)\nระบบจ่ายและแปลงพลังงานไฟฟ้าสำหรับศูนย์ข้อมูล (Data Center Power)",
         "Can you build a module footprint that isn't one of the standards?": "Hana สามารถพัฒนาโมดูลที่มีรูปแบบพื้นที่ติดตั้ง (Module Footprint) นอกเหนือจากมาตรฐานที่มีอยู่ได้หรือไม่?",
-        "Yes. SiC on DBC assembled into a custom SiP. If the outline itself has to be drawn, that runs through package design and simulation before any tooling is cut.": "ได้ Hana รองรับการประกอบอุปกรณ์ SiC บนแผ่นฐานรองเซรามิกชนิด DBC ให้เป็นแพ็กเกจแบบ System in Package (Custom SiP) ตามความต้องการเฉพาะของลูกค้า\nในกรณีที่จำเป็นต้องออกแบบรูปทรงและขนาดภายนอกของแพ็กเกจ (Package Outline) ขึ้นใหม่ จะดำเนินการผ่านกระบวนการออกแบบและจำลองทางวิศวกรรม (Package Design and Simulation) ก่อนเริ่มผลิตเครื่องมือ (Tooling) เพื่อให้มั่นใจว่าโครงสร้างแพ็กเกจมีความเหมาะสมกับข้อกำหนดของผลิตภัณฑ์"
+        "Yes. SiC on DBC assembled into a custom SiP. If the outline itself has to be drawn, that runs through package design and simulation before any tooling is cut.": "ได้ Hana รองรับการประกอบอุปกรณ์ SiC บนแผ่นฐานรองเซรามิกชนิด DBC ให้เป็นแพ็กเกจแบบ System in Package (Custom SiP) ตามความต้องการเฉพาะของลูกค้า\nในกรณีที่จำเป็นต้องออกแบบรูปทรงและขนาดภายนอกของแพ็กเกจ (Package Outline) ขึ้นใหม่ จะดำเนินการผ่านกระบวนการออกแบบและจำลองทางวิศวกรรม (Package Design and Simulation) ก่อนเริ่มผลิตเครื่องมือ (Tooling) เพื่อให้มั่นใจว่าโครงสร้างแพ็กเกจมีความเหมาะสมกับข้อกำหนดของผลิตภัณฑ์",
+        "Where we run it": "สถานที่ดำเนินงาน",
+        "Power package assembly is available across our OSAT network; production mix varies by site.": "Hana ให้บริการประกอบชิ้นส่วนอิเล็กทรอนิกส์กำลัง ผ่านเครือข่ายโรงงาน OSAT ของบริษัท โดยประเภทและสัดส่วนผลิตภัณฑ์ที่ผลิตจะแตกต่างกันไปตามแต่ละโรงงาน"
       }
     },
     "/capabilities/osat/qfn-dfn-lga": {
@@ -739,7 +780,15 @@
         "What is the difference between the two wettable flank cuts?": "การตัด Wettable Flank ทั้ง 2 รูปแบบมีความแตกต่างกันอย่างไร?",
         "The step cut suits a full-lead QFN, where material is removed to form a step that supports solder wetting along the lead edge. The single cut suits a dimple-on-lead design and uses de-burr chemistry to leave the lead clean.": "เทคโนโลยีทั้งสองรูปแบบได้รับการออกแบบให้เหมาะสมกับโครงสร้างขาแพ็กเกจที่แตกต่างกัน\nStep Cut: เหมาะสำหรับแพ็กเกจ Full-lead QFN โดยใช้วิธีตัดเนื้อวัสดุออกเพื่อสร้างขอบลักษณะขั้นบันได (Step) ช่วยให้ตะกั่วบัดกรีสามารถเปียกตัวและยึดเกาะตามแนวขอบขาแพ็กเกจได้\nSingle Cut: เหมาะสำหรับแพ็กเกจ Dimple-on-lead QFN โดยใช้กระบวนการตัดเพียงขั้นตอนเดียว ร่วมกับการกำจัดครีบโลหะด้วยสารเคมี (De-burr Chemistry) เพื่อให้พื้นผิวขาแพ็กเกจสะอาดและพร้อมสำหรับกระบวนการบัดกรี",
         "Does a thinner body change what you can put inside it?": "การลดความหนาของตัวแพ็กเกจส่งผลต่อขนาดหรือการจัดวางชิปภายในหรือไม่?",
-        "It changes the die thickness and the loop clearance; the package family stays the same. The thickness ladder runs from 0.37 mm to 1.35 mm in eight classes, with film-assist molding used to control planarity and warpage in thin package bodies.": "การลดความหนาของตัวแพ็กเกจส่งผลต่อความหนาของชิป (Die Thickness) และระยะห่างสำหรับการจัดวางลวดบอนด์ (Wire Loop Clearance) แต่ยังคงใช้ตระกูลแพ็กเกจ (Package Family) เดิมได้\nHana รองรับความหนาของแพ็กเกจตั้งแต่ 0.37–1.35 มม. แบ่งเป็น 8 ระดับ พร้อมใช้เทคโนโลยีการขึ้นรูปโดยใช้ฟิล์มช่วย (Film-assist Molding) เพื่อควบคุมความเรียบของพื้นผิว (Planarity) และลดการโก่งงอของตัวแพ็กเกจ (Warpage) ในโครงสร้างแพ็กเกจแบบบาง"
+        "It changes the die thickness and the loop clearance; the package family stays the same. The thickness ladder runs from 0.37 mm to 1.35 mm in eight classes, with film-assist molding used to control planarity and warpage in thin package bodies.": "การลดความหนาของตัวแพ็กเกจส่งผลต่อความหนาของชิป (Die Thickness) และระยะห่างสำหรับการจัดวางลวดบอนด์ (Wire Loop Clearance) แต่ยังคงใช้ตระกูลแพ็กเกจ (Package Family) เดิมได้\nHana รองรับความหนาของแพ็กเกจตั้งแต่ 0.37–1.35 มม. แบ่งเป็น 8 ระดับ พร้อมใช้เทคโนโลยีการขึ้นรูปโดยใช้ฟิล์มช่วย (Film-assist Molding) เพื่อควบคุมความเรียบของพื้นผิว (Planarity) และลดการโก่งงอของตัวแพ็กเกจ (Warpage) ในโครงสร้างแพ็กเกจแบบบาง",
+        "Unit-level traceability": "การตรวจสอบย้อนกลับได้ในระดับชิ้นงาน",
+        "Each unit is traceable through assembly and test, so a leadless package can be tied back to its lot, line and process record.": "ชิ้นงานแต่ละชิ้นสามารถตรวจสอบย้อนกลับได้ตลอดกระบวนการประกอบและการทดสอบ (Assembly & Test) ทำให้สามารถเชื่อมโยงข้อมูลของผลิตภัณฑ์ประเภทแพ็กเกจแบบไม่มีขา (Leadless Package) แต่ละชิ้นกลับไปยัง Lot การผลิต สายการผลิตและบันทึกข้อมูลกระบวนการผลิตที่เกี่ยวข้องได้อย่างครบถ้วน",
+        "The leadless bodies we list": "รูปแบบตัวแพ็กเกจแบบไม่มีขาที่เรานำเสนอ",
+        "Every DFN, QFN and LGA body in the portfolio, with the thickness table alongside it. Filter by size or lead count, or paste what you’re building.": "ครอบคลุมตัวแพ็กเกจแบบไม่มีขาทุกรุ่นในกลุ่มผลิตภัณฑ์ของ Hana ได้แก่ DFN, QFN และ LGA พร้อมแสดงตารางข้อมูลความหนาของแพ็กเกจ ผู้ใช้งานสามารถกรองข้อมูลตาม Size หรือ Lead Count หรือป้อนรายละเอียดของผลิตภัณฑ์ที่กำลังพัฒนา เพื่อค้นหารูปแบบแพ็กเกจที่ตรงตามความต้องการได้",
+        "Leadless package thickness": "ความหนาของแพ็กเกจแบบไม่มีขา",
+        "Wettable flanks and lead finishing": "ขอบด้านข้างที่สามารถบัดกรีได้ และกระบวนการเคลือบผิวขาแพ็กเกจ (Wettable Flanks and Lead Finishing)",
+        "Where we run it": "สถานที่ดำเนินงานด้านการประกอบแพ็กเกจแบบไม่มีขา",
+        "Leadless assembly is available across our OSAT network; production mix varies by site.": "Hana ให้บริการประกอบแพ็กเกจแบบไม่มีขา ผ่านเครือข่ายโรงงาน OSAT ของบริษัท โดยประเภทและสัดส่วนผลิตภัณฑ์ที่ผลิตจะแตกต่างกันไปตามแต่ละโรงงาน"
       }
     },
     "/capabilities/osat/system-in-package": {
@@ -789,7 +838,10 @@
         "Can you shield an RF SiP?": "Hana สามารถป้องกันสัญญาณรบกวนทางแม่เหล็กไฟฟ้าให้กับแพ็กเกจ RF SiP ได้หรือไม่?",
         "Yes. EMI shielding is available for RF SiP, together with transfer molding and package-level test.": "ได้ Hana รองรับเทคโนโลยีการป้องกันสัญญาณรบกวนทางแม่เหล็กไฟฟ้า (EMI Shielding) สำหรับแพ็กเกจ RF SiP พร้อมกระบวนการขึ้นรูปห่อหุ้มด้วยวัสดุเฉพาะ (Transfer Molding) และการทดสอบคุณสมบัติของผลิตภัณฑ์ในระดับแพ็กเกจ (Package-level Test)",
         "Why build a SiP instead of placing parts on the board?": "เหตุใดจึงควรเลือกใช้ SiP แทนการติดตั้งอุปกรณ์อิเล็กทรอนิกส์แยกชิ้นบนแผงวงจร?",
-        "A SiP can reduce board footprint, shorten interconnect paths, reduce the number of board-level placements and consolidate several functions into a single component.": "เทคโนโลยี SiP ช่วยลดพื้นที่ติดตั้งอุปกรณ์บนแผงวงจร (Board Footprint) ลดระยะทางการเชื่อมต่อสัญญาณ (Interconnect Paths) ลดจำนวนตำแหน่งการติดตั้งอุปกรณ์ในระดับแผงวงจร (Board-level Placements) และรวมฟังก์ชันการทำงานหลายรูปแบบไว้ภายในอุปกรณ์ชิ้นเดียว ช่วยให้การออกแบบระบบอิเล็กทรอนิกส์มีความกะทัดรัดและมีประสิทธิภาพมากยิ่งขึ้น"
+        "A SiP can reduce board footprint, shorten interconnect paths, reduce the number of board-level placements and consolidate several functions into a single component.": "เทคโนโลยี SiP ช่วยลดพื้นที่ติดตั้งอุปกรณ์บนแผงวงจร (Board Footprint) ลดระยะทางการเชื่อมต่อสัญญาณ (Interconnect Paths) ลดจำนวนตำแหน่งการติดตั้งอุปกรณ์ในระดับแผงวงจร (Board-level Placements) และรวมฟังก์ชันการทำงานหลายรูปแบบไว้ภายในอุปกรณ์ชิ้นเดียว ช่วยให้การออกแบบระบบอิเล็กทรอนิกส์มีความกะทัดรัดและมีประสิทธิภาพมากยิ่งขึ้น",
+        "Integration": "Integration การบูรณาการชิ้นส่วนอิเล็กทรอนิกส์",
+        "Where we run System in Package (SiP)": "สถานที่ดำเนินงานด้าน System in Package (SiP)",
+        "SiP integration runs at our OSAT sites in Thailand and China. Product and volume mix vary by site.": "กระบวนการบูรณาการเทคโนโลยี System in Package (SiP) ดำเนินการภายในโรงงาน OSAT ของ Hana ทั้งในประเทศไทยและประเทศจีน โดยประเภทผลิตภัณฑ์และสัดส่วนปริมาณการผลิต จะแตกต่างกันไปตามศักยภาพและความเชี่ยวชาญของแต่ละโรงงาน"
       }
     },
     "/capabilities/osat/ultra-small-packages": {
@@ -840,7 +892,13 @@
         "What is the smallest die you can handle?": "Hana สามารถรองรับชิป (Die) ที่มีขนาดเล็กที่สุดเท่าใด?",
         "10 × 10 mils, placed to ±10 µm, with bond pad pitch down to 45 µm. Below that the constraint is usually the pad pitch rather than the die.": "รองรับชิปขนาดเล็กที่สุด 10 × 10 mils โดยควบคุมความแม่นยำในการจัดวางชิป (Die Placement Accuracy) ได้ที่ระดับ ±10 µm และรองรับระยะห่างระหว่างจุดเชื่อมต่อบนชิป (Bond-pad Pitch) ต่ำสุด 45 µm ทั้งนี้ หากชิปมีขนาดเล็กกว่าระดับดังกล่าว ข้อจำกัดหลักโดยทั่วไปจะอยู่ที่ระยะห่างระหว่างจุดเชื่อมต่อ (Pad Pitch) มากกว่าขนาดของตัวชิปเอง",
         "What if our design doesn't match a standard footprint?": "หากการออกแบบผลิตภัณฑ์ของเราไม่ตรงกับรูปแบบพื้นที่ติดตั้งมาตรฐาน (Standard Footprint) Hana สามารถพัฒนาแพ็กเกจเฉพาะได้หรือไม่?",
-        "Hana can develop a custom package, including the leadframe, package outline, and footprint, with thermal and warpage simulation before tooling is cut. If a standard footprint already fits, we build to it.": "ได้ Hana สามารถพัฒนาแพ็กเกจตามข้อกำหนดเฉพาะของลูกค้า (Custom Package) ครอบคลุมการออกแบบโครงสร้าง Leadframe รูปทรงและขนาดภายนอกของแพ็กเกจ (Package Outline) รวมถึงพื้นที่ติดตั้งบนแผงวงจร (Footprint) พร้อมดำเนินการจำลองทางวิศวกรรมด้านการระบายความร้อน (Thermal Simulation) และการโก่งงอของแพ็กเกจ (Warpage Simulation) ก่อนเริ่มผลิตเครื่องมือ (Tooling) อย่างไรก็ตาม หากสามารถใช้รูปแบบ Footprint มาตรฐานที่มีอยู่ได้ Hana จะเลือกผลิตตามรูปแบบมาตรฐานดังกล่าว"
+        "Hana can develop a custom package, including the leadframe, package outline, and footprint, with thermal and warpage simulation before tooling is cut. If a standard footprint already fits, we build to it.": "ได้ Hana สามารถพัฒนาแพ็กเกจตามข้อกำหนดเฉพาะของลูกค้า (Custom Package) ครอบคลุมการออกแบบโครงสร้าง Leadframe รูปทรงและขนาดภายนอกของแพ็กเกจ (Package Outline) รวมถึงพื้นที่ติดตั้งบนแผงวงจร (Footprint) พร้อมดำเนินการจำลองทางวิศวกรรมด้านการระบายความร้อน (Thermal Simulation) และการโก่งงอของแพ็กเกจ (Warpage Simulation) ก่อนเริ่มผลิตเครื่องมือ (Tooling) อย่างไรก็ตาม หากสามารถใช้รูปแบบ Footprint มาตรฐานที่มีอยู่ได้ Hana จะเลือกผลิตตามรูปแบบมาตรฐานดังกล่าว",
+        "The bodies we list": "รูปแบบตัวแพ็กเกจแบบมีขาที่เรานำเสนอ",
+        "Every leaded body in the portfolio and the automotive-qualified packages that go with them, from 0.6 × 1.0 mm upward. Filter by size or grade, or paste what you’re building.": "ครอบคลุมตัวแพ็กเกจแบบมีขาทุกรุ่นในกลุ่มผลิตภัณฑ์ของ Hana พร้อมแสดงรายการแพ็กเกจที่ผ่านการรับรองสำหรับการใช้งานในอุตสาหกรรมยานยนต์ที่เกี่ยวข้อง โดยรองรับขนาดตั้งแต่ 0.6 × 1.0 มม. ขึ้นไป ผู้ใช้งานสามารถกรองข้อมูลตาม Size หรือ Grade หรือป้อนรายละเอียดของผลิตภัณฑ์ที่กำลังพัฒนา เพื่อค้นหารูปแบบแพ็กเกจที่ตรงตามความต้องการได้",
+        "The small end of the range": "แพ็กเกจขนาดเล็กในกลุ่มผลิตภัณฑ์",
+        "Every size we build can be searched above. Listed here are the leaded bodies at and below 1.2 mm.": "สามารถค้นหาขนาดแพ็กเกจทุกรุ่นที่ Hana ผลิตได้จากระบบค้นหาด้านบน โดยในส่วนนี้จะแสดงรายการตัวแพ็กเกจแบบมีขาที่มีขนาดไม่เกิน 1.2 มม.",
+        "Ultra-small packages are used where space is most confined, such as in wearables.": "Ultra-small Packages เหมาะสำหรับการใช้งานในผลิตภัณฑ์ที่มีข้อจำกัดด้านพื้นที่ติดตั้งอย่างมาก เช่น อุปกรณ์สวมใส่อัจฉริยะ",
+        "Small automotive-qualified packages are used in vehicle control units such as body control modules (BCM) and engine control units (ECU), and in the sensors and switches they connect to.": "แพ็กเกจเซมิคอนดักเตอร์ขนาดเล็กที่ผ่านการรับรองสำหรับการใช้งานในอุตสาหกรรมยานยนต์ ถูกนำไปใช้ในหน่วยควบคุมอิเล็กทรอนิกส์ของรถยนต์ เช่น โมดูลควบคุมระบบตัวถังรถยนต์ (BCM) และหน่วยควบคุมเครื่องยนต์ (ECU) รวมถึงเซนเซอร์และสวิตช์ต่าง ๆ ที่เชื่อมต่อกับหน่วยควบคุมเหล่านี้"
       }
     },
     "/capabilities/osat/wafer-level-packaging": {
@@ -884,7 +942,11 @@
         "When is WLCSP the right choice?": "WLCSP เหมาะสำหรับผลิตภัณฑ์ประเภทใด?",
         "WLCSP is suited to products where package footprint and profile are important, including mobile, wearable and other space-constrained applications.": "WLCSP เหมาะสำหรับผลิตภัณฑ์ที่ให้ความสำคัญกับการลดพื้นที่ติดตั้งบนแผงวงจร (Package Footprint) และความสูงหรือความหนาของแพ็กเกจ (Package Profile) เช่น อุปกรณ์เคลื่อนที่ (Mobile Devices) อุปกรณ์สวมใส่อัจฉริยะ (Wearables) และผลิตภัณฑ์อิเล็กทรอนิกส์อื่น ๆ ที่มีข้อจำกัดด้านพื้นที่ติดตั้ง",
         "How is WLP controlled?": "Hana ควบคุมกระบวนการผลิต Wafer-level Packaging (WLP) อย่างไร?",
-        "Processing takes place in cleanroom, ESD-controlled areas, with assembly qualified on first articles and per-unit traceability maintained through the flow.": "กระบวนการผลิตดำเนินการภายในห้องสะอาด (Cleanroom) และพื้นที่ควบคุมไฟฟ้าสถิต (ESD-controlled Areas) โดยกระบวนการประกอบจะได้รับการทดสอบและรับรองความเหมาะสมด้วยชิ้นงานตัวอย่างแรก (First Articles) พร้อมรักษาระบบการตรวจสอบย้อนกลับข้อมูลการผลิตในระดับรายชิ้น (Per-unit Traceability) อย่างต่อเนื่องตลอดกระบวนการผลิต"
+        "Processing takes place in cleanroom, ESD-controlled areas, with assembly qualified on first articles and per-unit traceability maintained through the flow.": "กระบวนการผลิตดำเนินการภายในห้องสะอาด (Cleanroom) และพื้นที่ควบคุมไฟฟ้าสถิต (ESD-controlled Areas) โดยกระบวนการประกอบจะได้รับการทดสอบและรับรองความเหมาะสมด้วยชิ้นงานตัวอย่างแรก (First Articles) พร้อมรักษาระบบการตรวจสอบย้อนกลับข้อมูลการผลิตในระดับรายชิ้น (Per-unit Traceability) อย่างต่อเนื่องตลอดกระบวนการผลิต",
+        "Wafer level capability": "ขีดความสามารถด้านการผลิตระดับเวเฟอร์",
+        "Wafer-level processing through to tape and reel, with dicing for wafers up to 12 inches.": "รองรับกระบวนการผลิตและแปรรูปเวเฟอร์ในระดับ Wafer Level ตั้งแต่กระบวนการเริ่มต้นจนถึงการบรรจุชิปในรูปแบบเทปและม้วน (Tape and Reel) พร้อมให้บริการตัดแยกชิป (Dicing) สำหรับเวเฟอร์ที่มีขนาดเส้นผ่านศูนย์กลางสูงสุด 12 นิ้ว",
+        "Where we run Wafer Level Packaging (WLCSP)": "สถานที่ดำเนินงานด้านการบรรจุชิประดับเวเฟอร์",
+        "Wafer-level packaging runs at our OSAT sites in Thailand and China. Product and volume mix vary by site.": "กระบวนการบรรจุชิปในระดับเวเฟอร์ ดำเนินการภายในโรงงาน OSAT ของ Hana ทั้งในประเทศไทยและประเทศจีน โดยประเภทผลิตภัณฑ์และสัดส่วนปริมาณการผลิตจะแตกต่างกันไปตามแต่ละโรงงาน"
       }
     },
     "/capabilities/osat/wafer-probe-final-test": {
@@ -935,7 +997,9 @@
         "Do you offer burn-in and programming?": "Hana ให้บริการทดสอบ Burn-in และการโปรแกรมอุปกรณ์ (Device Programming) หรือไม่?",
         "Yes. Burn-in is available for reliability screening, together with device programming and per-unit traceability.": "ให้บริการ โดยรองรับการทดสอบ Burn-in เพื่อคัดกรองความน่าเชื่อถือของผลิตภัณฑ์ (Reliability Screening) ควบคู่กับการโปรแกรมข้อมูลหรือกำหนดค่าการทำงานลงในอุปกรณ์เซมิคอนดักเตอร์ (Device Programming) พร้อมระบบตรวจสอบย้อนกลับข้อมูลการผลิตในระดับรายชิ้น (Per-unit Traceability)",
         "Why keep test in the same operation as assembly?": "เหตุใดจึงควรดำเนินการทดสอบภายในระบบการผลิตเดียวกันกับกระบวนการประกอบ (Assembly)?",
-        "Keeping test and assembly within the same OSAT operation avoids an additional supplier handoff and allows yield data to feed directly back into the manufacturing process.": "การดำเนินกระบวนการทดสอบและประกอบภายในระบบการผลิต OSAT เดียวกัน ช่วยลดขั้นตอนการส่งต่อชิ้นงานไปยังผู้ให้บริการภายนอก (Supplier Handoff) อีกทั้งยังช่วยให้สามารถส่งต่อข้อมูลอัตราผลผลิต (Yield Data) กลับเข้าสู่กระบวนการผลิตได้โดยตรง เพื่อสนับสนุนการติดตาม วิเคราะห์ และปรับปรุงประสิทธิภาพของกระบวนการผลิตอย่างต่อเนื่อง"
+        "Keeping test and assembly within the same OSAT operation avoids an additional supplier handoff and allows yield data to feed directly back into the manufacturing process.": "การดำเนินกระบวนการทดสอบและประกอบภายในระบบการผลิต OSAT เดียวกัน ช่วยลดขั้นตอนการส่งต่อชิ้นงานไปยังผู้ให้บริการภายนอก (Supplier Handoff) อีกทั้งยังช่วยให้สามารถส่งต่อข้อมูลอัตราผลผลิต (Yield Data) กลับเข้าสู่กระบวนการผลิตได้โดยตรง เพื่อสนับสนุนการติดตาม วิเคราะห์ และปรับปรุงประสิทธิภาพของกระบวนการผลิตอย่างต่อเนื่อง",
+        "Where we run Wafer Probe & Final Test": "สถานที่ดำเนินงานด้านการตรวจสอบเวเฟอร์และการทดสอบขั้นสุดท้าย",
+        "Wafer probe and final test run at our OSAT sites in Thailand and China. Product and volume mix vary by site.": "กระบวนการตรวจสอบและทดสอบทางไฟฟ้าบนเวเฟอร์และการทดสอบขั้นสุดท้าย ดำเนินการภายในโรงงาน OSAT ของ Hana ทั้งในประเทศไทยและประเทศจีน โดยประเภทผลิตภัณฑ์และสัดส่วนปริมาณการผลิตจะแตกต่างกันไปตามแต่ละโรงงาน"
       }
     },
     "/capabilities/osat/wafer-processing": {
@@ -974,7 +1038,19 @@
         "Can you handle thin and fragile wafers?": "Hana สามารถรองรับเวเฟอร์ที่มีความบางและเปราะบางสูงได้หรือไม่?",
         "Yes. Thinning includes post-grind stress relief and carrier-based handling, with dicing recipes adjusted to reduce chipping on brittle or thinned die.": "ได้ กระบวนการเจียรลดความหนาเวเฟอร์ (Wafer Thinning) ครอบคลุมขั้นตอนการลดความเค้นที่เกิดขึ้นหลังการเจียร (Post-grind Stress Relief) และการจัดการเวเฟอร์โดยใช้แผ่นรองรับ (Carrier-based Handling) นอกจากนี้ ยังมีการปรับสูตรและพารามิเตอร์การตัดแยกชิป (Dicing Recipe) ให้เหมาะสม เพื่อลดความเสียหายจากการบิ่น (Chipping) ของชิปที่มีความเปราะบางหรือผ่านการเจียรลดความหนาแล้ว",
         "Do you keep traceability from wafer to package?": "Hana สามารถตรวจสอบย้อนกลับข้อมูลการผลิตตั้งแต่ระดับเวเฟอร์จนถึงแพ็กเกจได้หรือไม่?",
-        "Yes. Wafer-map and lot data are carried through singulation into assembly, maintaining material and lot traceability.": "ได้ Hana รองรับการส่งต่อข้อมูลแผนผังตำแหน่งชิปบนเวเฟอร์ (Wafer Map) และข้อมูลประจำชุดการผลิต (Lot Data) ผ่านกระบวนการตัดแยกชิป (Singulation) ไปยังกระบวนการประกอบ (Assembly) อย่างต่อเนื่อง เพื่อคงความสามารถในการตรวจสอบย้อนกลับข้อมูลวัสดุ (Material Traceability) และประวัติการผลิตในระดับ Lot ได้ตลอดกระบวนการ"
+        "Yes. Wafer-map and lot data are carried through singulation into assembly, maintaining material and lot traceability.": "ได้ Hana รองรับการส่งต่อข้อมูลแผนผังตำแหน่งชิปบนเวเฟอร์ (Wafer Map) และข้อมูลประจำชุดการผลิต (Lot Data) ผ่านกระบวนการตัดแยกชิป (Singulation) ไปยังกระบวนการประกอบ (Assembly) อย่างต่อเนื่อง เพื่อคงความสามารถในการตรวจสอบย้อนกลับข้อมูลวัสดุ (Material Traceability) และประวัติการผลิตในระดับ Lot ได้ตลอดกระบวนการ",
+        "Wafer thinning": "Wafer Thinning - การลดความหนาของเวเฟอร์",
+        "Preparation and inspection": "การเตรียมความพร้อมและการตรวจสอบ",
+        "Mounting, release and post-dice inspection are completed with wafer-map data retained for downstream assembly.": "ดำเนินการติดตั้งเวเฟอร์ การปลดเวเฟอร์ออกจากอุปกรณ์ยึดจับ และการตรวจสอบหลังการตัดแยกชิป โดยมีการจัดเก็บข้อมูลแผนผังเวเฟอร์ (Wafer Map) เพื่อใช้เป็นข้อมูลอ้างอิงและสนับสนุนกระบวนการประกอบเซมิคอนดักเตอร์ในขั้นตอนถัดไป",
+        "Wafer-map handling into assembly": "การจัดการข้อมูล Wafer Map เพื่อส่งต่อเข้าสู่กระบวนการประกอบ",
+        "Full material and lot traceability": "การตรวจสอบย้อนกลับได้อย่างครบถ้วนทั้งด้านวัตถุดิบและ Lot การผลิต",
+        "Wafer process": "กระบวนการผลิตเวเฟอร์",
+        "From incoming wafer to inspected die, in six steps.": "ตั้งแต่การรับเวเฟอร์เข้าสู่กระบวนการผลิต ไปจนถึงการตรวจสอบชิปที่ผ่านการตัดแยกแล้ว ครบถ้วนใน 6 ขั้นตอน",
+        "Why run Wafer Processing with Hana": "ทำไมจึงควรเลือกใช้บริการ Wafer Processing กับ Hana",
+        "Where we run Wafer Processing": "สถานที่ดำเนินงานด้านกระบวนการผลิตเวเฟอร์",
+        "Wafer processing runs at our OSAT sites in Thailand and China. Product and volume mix vary by site.": "กระบวนการผลิตและแปรรูปเวเฟอร์ ดำเนินการภายในโรงงาน OSAT ของ Hana ทั้งในประเทศไทยและประเทศจีน โดยประเภทผลิตภัณฑ์และสัดส่วนปริมาณการผลิตจะแตกต่างกันไปตามแต่ละโรงงาน",
+        "How is wafer processing controlled?": "การควบคุมกระบวนการผลิตเวเฟอร์",
+        "Processing takes place in cleanroom, ESD-controlled areas, with device-specific process recipes qualified on first articles before volume production.": "กระบวนการผลิตดำเนินการภายในห้องสะอาดและพื้นที่ปฏิบัติงานที่มีการควบคุมไฟฟ้าสถิต โดยมีการกำหนดและรับรองสูตรและเงื่อนไขการผลิตเฉพาะสำหรับอุปกรณ์แต่ละประเภท ผ่านการผลิตและตรวจสอบชิ้นงานแรก ก่อนเริ่มการผลิตในปริมาณมาก"
       }
     },
     "/capabilities/pcba-box-build": {
@@ -1049,7 +1125,6 @@
         "Wireless, GSM/cellular, GPS, Bluetooth (IoT) and acoustic test": "การทดสอบระบบไร้สาย, เครือข่าย GSM/เซลลูลาร์, GPS, บลูทูธ (IoT) และการทดสอบด้านเสียง (Acoustic Test)",
         "Product-specific test rigs developed in-house": "ชุดอุปกรณ์ทดสอบเฉพาะรุ่น (Test Rigs) ที่พัฒนาขึ้นเองภายในองค์กร",
         "DFM and early-stage engineering collaboration": "การร่วมมือทางวิศวกรรมตั้งแต่ระยะเริ่มต้นและการออกแบบเพื่อการผลิต (DFM)",
-        "Share your design with our team for an initial manufacturability review. We will get back to you within two business days.": "ส่งแบบดีไซน์ของคุณให้ทีมงานเราประเมินความพร้อมในการผลิตเบื้องต้น เราจะติดต่อกลับภายใน 2 วันทำการ",
         "Our Box Build facilities": "ฐานการผลิตงาน Box Build ของเรา",
         "Box build is available at Lamphun in Thailand, Jiaxing in China and Koh Kong in Cambodia. Product and volume mix vary by site.": "บริการงานประกอบสำเร็จรูป (Box Build) พร้อมให้บริการที่โรงงานในจังหวัดลำพูน ประเทศไทย, เมืองเจียซิง ประเทศจีน และจังหวัดเกาะกง ประเทศกัมพูชา โดยประเภทของผลิตภัณฑ์และปริมาณการผลิตที่รองรับจะแตกต่างกันไปในแต่ละพื้นที่",
         "Frequently asked questions": "คำถามที่พบบ่อย",
@@ -1062,7 +1137,8 @@
         "Can Hana ship finished products directly?": "Hana สามารถจัดส่งผลิตภัณฑ์ที่ประกอบเสร็จสมบูรณ์แล้วโดยตรงเลยได้หรือไม่?",
         "Yes. Finished units can be drop-shipped on EXW, DDU or FOB terms.": "ผลิตภัณฑ์ที่ประกอบเสร็จสมบูรณ์แล้วสามารถจัดส่งตรงถึงลูกค้าหรือจุดหมายปลายทาง (Drop-shipped) ได้ ภายใต้เงื่อนไขการส่งมอบแบบ EXW, DDU หรือ FOB",
         "How is box build different from PCBA?": "Box Build แตกต่างจาก PCBA อย่างไร?",
-        "PCBA produces the populated circuit board. Box build integrates that board into the complete product, including enclosure, harnesses, mechanical parts, functional test and fulfillment.": "PCBA คือการผลิตและประกอบอุปกรณ์อิเล็กทรอนิกส์ลงบนแผ่นวงจรพิมพ์จนได้เป็นแผงวงจรที่พร้อมใช้งาน (Populated Circuit Board) ส่วน Box Build คือการนำแผงวงจรนั้นมาประกอบรวมเข้ากับส่วนประกอบอื่นๆ จนกลายเป็นผลิตภัณฑ์ที่เสร็จสมบูรณ์ ซึ่งครอบคลุมทั้งตัวกล่อง/โครงสร้างภายนอก (Enclosure), ชุดสายไฟ (Harnesses), ชิ้นส่วนกลไก (Mechanical Parts), การทดสอบการทำงาน (Functional Test) ไปจนถึงการจัดส่งถึงมือลูกค้า (Fulfillment)"
+        "PCBA produces the populated circuit board. Box build integrates that board into the complete product, including enclosure, harnesses, mechanical parts, functional test and fulfillment.": "PCBA คือการผลิตและประกอบอุปกรณ์อิเล็กทรอนิกส์ลงบนแผ่นวงจรพิมพ์จนได้เป็นแผงวงจรที่พร้อมใช้งาน (Populated Circuit Board) ส่วน Box Build คือการนำแผงวงจรนั้นมาประกอบรวมเข้ากับส่วนประกอบอื่นๆ จนกลายเป็นผลิตภัณฑ์ที่เสร็จสมบูรณ์ ซึ่งครอบคลุมทั้งตัวกล่อง/โครงสร้างภายนอก (Enclosure), ชุดสายไฟ (Harnesses), ชิ้นส่วนกลไก (Mechanical Parts), การทดสอบการทำงาน (Functional Test) ไปจนถึงการจัดส่งถึงมือลูกค้า (Fulfillment)",
+        "Capability overview": "ภาพรวมขีดความสามารถด้านการผลิต (Capability Overview)"
       }
     },
     "/capabilities/pcba-box-build/cob-assembly": {
@@ -1110,7 +1186,21 @@
         "Bond program qualified on first articles": "การพัฒนาและรับรอง Bond Program ด้วยชิ้นงานแรก (First Article Qualification)",
         "Pull and shear data provided as part of qualification": "จัดเตรียมข้อมูลผลการทดสอบแรงดึงและแรงเฉือน (Pull & Shear Test Data)",
         "Cleanroom-controlled bonding areas": "พื้นที่ปฏิบัติงาน Bonding ภายใต้การควบคุมสภาพแวดล้อมแบบ Cleanroom",
-        "NDA in place before die or CAD data is shared": "จัดทำข้อตกลงรักษาความลับ (NDA) ก่อนรับข้อมูล Die หรือ CAD"
+        "NDA in place before die or CAD data is shared": "จัดทำข้อตกลงรักษาความลับ (NDA) ก่อนรับข้อมูล Die หรือ CAD",
+        "Encapsulation": "Encapsulation (การห่อหุ้มชิป)",
+        "Where we run COB": "สถานที่ดำเนินงานด้านเทคโนโลยี Chip-on-Board (COB)",
+        "COB runs within Hana’s EMS operations, with capacity weighted toward high-volume programs.": "กระบวนการ COB ดำเนินการภายใต้หน่วยปฏิบัติการด้านบริการผลิตอุปกรณ์อิเล็กทรอนิกส์ (EMS) ของ Hana โดยขีดความสามารถในการผลิตส่วนใหญ่มุ่งเน้นไปที่โครงการผลิตสินค้าปริมาณมาก",
+        "Frequently asked questions": "Frequently Asked Questions (คำถามที่พบบ่อย)",
+        "When does COB make more sense than a packaged part?": "ควรเลือกใช้เทคโนโลยี COB แทนชิ้นส่วน IC แบบแพ็กเกจในกรณีใด?",
+        "COB is useful where assembly height, board area or unit cost at volume are important. Removing the separate IC package reduces stack height and package cost, making the process well suited to displays, sensors, RFID and other compact modules.": "เทคโนโลยี Chip-on-Board (COB) เหมาะสำหรับผลิตภัณฑ์ที่ให้ความสำคัญกับความสูงของชุดประกอบ พื้นที่ติดตั้งบนแผงวงจร หรือต้นทุนต่อหน่วยเมื่อผลิตในปริมาณมาก การติดตั้งชิปโดยตรงบนแผงวงจรโดยไม่ต้องใช้แพ็กเกจ IC แยกต่างหาก ช่วยลดความสูงโดยรวมของชุดประกอบและลดต้นทุนด้านแพ็กเกจ จึงเหมาะสำหรับผลิตภัณฑ์ประเภทจอแสดงผล เซนเซอร์ RFID และโมดูลอิเล็กทรอนิกส์ขนาดกะทัดรัดอื่น ๆ",
+        "What wire and pitch can you bond?": "Hana รองรับขนาดลวดบอนด์และระยะห่างระหว่างจุดเชื่อมต่อเท่าใด?",
+        "Hana supports gold ball bonding from 18 µm wire and aluminum wedge bonding for power devices, with bond pitch down to 60 µm. Bonds are pull- and shear-tested to MIL-STD-883 methods.": "Hana รองรับการเชื่อมต่อด้วยลวดทองคำแบบบอลบอนด์ โดยใช้ลวดขนาดเริ่มต้น 18 µm และการเชื่อมต่อด้วยลวดอะลูมิเนียมแบบเวดจ์บอนด์ สำหรับอุปกรณ์กำลัง โดยรองรับระยะห่างระหว่างจุดเชื่อมต่อ (Bond Pitch) ต่ำสุด 60 µm พร้อมตรวจสอบความแข็งแรงของจุดเชื่อมต่อด้วยการทดสอบแรงดึง (Pull Test) และแรงเฉือน (Shear Test) ตามวิธีการทดสอบที่กำหนดในมาตรฐาน MIL-STD-883",
+        "Can COB and SMT run on the same board?": "สามารถประกอบ COB และ SMT บนแผงวงจรเดียวกันได้หรือไม่?",
+        "Yes. Surface-mount components and chip-on-board die can be assembled on the same PCB, with the COB process integrated into the overall manufacturing flow.": "ได้ โดยสามารถประกอบอุปกรณ์อิเล็กทรอนิกส์แบบติดตั้งบนพื้นผิว (SMT) และชิปเปลือยที่ติดตั้งโดยตรงบนแผงวงจรด้วยเทคโนโลยี (COB) บนแผงวงจรพิมพ์ (PCB) แผ่นเดียวกันได้ โดยผสานกระบวนการ COB เข้ากับลำดับกระบวนการผลิตโดยรวม",
+        "What quality systems cover COB?": "ระบบบริหารจัดการคุณภาพใดบ้างที่ครอบคลุมกระบวนการ COB?",
+        "ISO 9001 applies group-wide, with IATF 16949 for automotive work and ISO 13485 for medical. Bonding runs in cleanroom-controlled, ESD-managed areas meeting ANSI/ESD S20.20.": "Hana ดำเนินงานภายใต้ระบบบริหารคุณภาพ ISO 9001 ซึ่งครอบคลุมการดำเนินงานในระดับกลุ่มบริษัท พร้อมรองรับมาตรฐาน IATF 16949 สำหรับผลิตภัณฑ์ยานยนต์ และ ISO 13485 สำหรับผลิตภัณฑ์ทางการแพทย์ นอกจากนี้ กระบวนการเชื่อมต่อด้วยลวดบอนด์ยังดำเนินการภายในพื้นที่ควบคุมสภาวะแวดล้อมของห้องสะอาด และพื้นที่ควบคุมไฟฟ้าสถิต ที่เป็นไปตามมาตรฐาน ANSI/ESD S20.20",
+        "Do you protect customer designs and IP?": "Hana มีมาตรการปกป้องแบบผลิตภัณฑ์และทรัพย์สินทางปัญญาของลูกค้าอย่างไร?",
+        "An NDA is signed before die, BOM or CAD files are shared. Build areas are access-controlled, and programs can be assigned to dedicated lines where required.": "Hana จัดทำข้อตกลงรักษาความลับ (Non-disclosure Agreement: NDA) ก่อนการรับหรือแลกเปลี่ยนข้อมูล Die, รายการวัสดุและอุปกรณ์ (BOM) หรือไฟล์ CAD ของลูกค้า พร้อมควบคุมสิทธิ์การเข้าถึงพื้นที่การผลิต และสามารถจัดสรรสายการผลิตเฉพาะสำหรับแต่ละโครงการ ตามข้อกำหนดของลูกค้า"
       }
     },
     "/capabilities/pcba-box-build/smt-assembly": {
@@ -1153,7 +1243,6 @@
         "DFM and early-stage engineering collaboration": "การทำงานร่วมกันด้านวิศวกรรมตั้งแต่ระยะเริ่มต้น รวมถึงการออกแบบเพื่อการผลิต (DFM)",
         "Integration from SMT through box build and drop-ship": "การบูรณาการจาก SMT ผ่าน Box Build และการจัดส่งโดยตรง",
         "Customer IP protected under ISO 27001": "ทรัพย์สินทางปัญญาของลูกค้าได้รับการคุ้มครองภายใต้มาตรฐาน ISO 27001",
-        "Share your design with our team for an initial manufacturability review. We will get back to you within two business days.": "ส่งแบบผลิตภัณฑ์ (Design) ของคุณให้ทีมวิศวกรของเรา เพื่อดำเนินการประเมินความเหมาะสมและความเป็นไปได้ในการผลิตเบื้องต้น (Initial Design for Manufacturability Review) ทีมงานจะติดต่อกลับภายใน 2 วันทำการ",
         "Why run SMT with Hana": "ทำไมต้องทำ SMT ที่ Hana",
         "SMT runs at four Hana sites. Product and volume mix vary by location.": "SMT มีอยู่ที่ Hana 4 แห่ง โดยประเภทผลิตภัณฑ์และปริมาณการผลิตจะแตกต่างกันไปตามแต่ละสถานที่ตั้ง",
         "Frequently asked questions": "คำถามที่พบบ่อย",
@@ -1164,7 +1253,14 @@
         "Can an SMT program be qualified at more than one Hana site?": "โครงการ SMT สามารถทำการ Qualify ที่ Hana ได้มากกว่า 1 แห่งได้หรือไม่?",
         "Yes. SMT is qualified in China, Thailand, Cambodia and the USA, so a program can be dual-sourced from multiple countries within the same company. Each site is qualified separately against the customer's requirements through documented first-article qualification.": "ใช่ สามารถ qualify โครงการ SMT ได้ในประเทศจีน, ไทย, กัมพูชา และสหรัฐอเมริกา ดังนั้นโครงการหนึ่งจึงสามารถจัดหาจากหลายประเทศภายในบริษัทเดียวกันได้ โดยแต่ละแห่งจะผ่านการประเมินคุณสมบัติตามข้อกำหนดของลูกค้าแยกจากกัน ผ่านกระบวนการตรวจสอบชิ้นงานตัวอย่างแรก (First-Article Qualification) ที่มีการจัดทำเอกสารรับรองไว้อย่างเป็นทางการ",
         "What board and panel sizes can Hana handle?": "Hana สามารถรองรับ PCB panel ขนาดเท่าไหร่และเป็น Board แบบใดได้บ้าง?",
-        "PCB panels up to 440 × 600 mm are supported, with convection reflow in air or nitrogen and vacuum nitrogen reflow available.": "รองรับแผง PCB ขนาดสูงสุด 440 × 600 มม. พร้อมตัวเลือกการบัดกรีแบบ Reflow ด้วยลมร้อน หรือไนโตรเจน และการบัดกรีแบบ Vacuum reflow"
+        "PCB panels up to 440 × 600 mm are supported, with convection reflow in air or nitrogen and vacuum nitrogen reflow available.": "รองรับแผง PCB ขนาดสูงสุด 440 × 600 มม. พร้อมตัวเลือกการบัดกรีแบบ Reflow ด้วยลมร้อน หรือไนโตรเจน และการบัดกรีแบบ Vacuum reflow",
+        "Capability overview": "ภาพรวมขีดความสามารถด้านการผลิต (Capability Overview)",
+        "SMT process": "กระบวนการผลิต SMT (SMT Process)",
+        "Fine-pitch capability": "ขีดความสามารถในการรองรับการประกอบชิ้นส่วนแบบระยะพิทช์ละเอียด (Fine-pitch Capability)",
+        "Traceability": "การตรวจสอบย้อนกลับ (Traceability)",
+        "Where we run SMT": "สถานที่ให้บริการ SMT",
+        "What quality and certification systems cover SMT?": "ระบบคุณภาพและมาตรฐานการรับรองใดบ้างที่ครอบคลุมกระบวนการ SMT?",
+        "Customer IP is protected under ISO 27001. Hana also operates dedicated medical and automotive assembly lines within fully ESD-controlled facilities.": "ข้อมูลและทรัพย์สินทางปัญญาของลูกค้า ได้รับการคุ้มครองภายใต้มาตรฐาน ISO 27001 นอกจากนี้ Hana ยังมีสายการผลิตเฉพาะสำหรับผลิตภัณฑ์ทางการแพทย์และยานยนต์ โดยดำเนินงานภายในโรงงานที่มีระบบควบคุมไฟฟ้าสถิต (ESD) อย่างครบถ้วน"
       }
     },
     "/capabilities/rfid-smart-tags": {
