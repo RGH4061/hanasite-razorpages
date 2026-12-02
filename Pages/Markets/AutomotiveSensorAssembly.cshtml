@@ -20,7 +20,7 @@
         new { img = "pressure-cavity-qfn", name = "Pressure sensor package",     pkg = "Cavity QFN",         size = "5 × 5 mm",    build = "Lid attach, with a port hole in the lid" }
     };
     var faq = new[] {
-        new { q = "Which automotive sensor packages has Hana built?", a = "Examples include open-cavity W185QFN LiDAR packages with a glass lid at 10 × 5.2 mm and 27 × 16 mm, a pre-molded W32 DFN oil pressure sensor package made with film-assisted molding, and a 5 × 5 mm cavity QFN pressure sensor package with a port hole in the lid. Humidity and temperature sensor packages built on the same open-cavity process are listed in the package finder." },
+        new { q = "Which automotive sensor packages has Hana built?", a = "Examples include open-cavity W185QFN LiDAR packages with a glass lid at 10 × 5.2 mm and 27 × 16 mm, a pre-molded W32 DFN oil pressure sensor package made with film-assisted molding, and a 5 × 5 mm cavity QFN pressure sensor package with a port hole in the lid. Humidity and temperature sensor packages built on the same open-cavity process are listed in the Package Finder." },
         new { q = "Where are automotive sensors assembled?", a = "Ayutthaya and Lamphun in Thailand are the principal sites for automotive sensor assembly, with further support from Jiaxing in China." }
     };
     var faqLd = string.Join(",\n        ", faq.Select(f =>
@@ -52,7 +52,7 @@
         <p style="font-size:16px; color:var(--ink-2); line-height:1.65; margin:0 0 22px; text-wrap:pretty;">Hana assembles MEMS, optical and related automotive sensor packages for ADAS, LiDAR, pressure measurement and in-cabin sensing.</p>
         <div class="auto-sens-ctas">
           <a href="#sensor-packages" class="auto-btn auto-btn--primary">See sensor packages <i data-lucide="arrow-down" style="width:13px;height:13px;"></i></a>
-          <a href="@finderUrl" class="auto-btn auto-btn--secondary">Open the package finder</a>
+          <a href="@finderUrl" class="auto-btn auto-btn--secondary">Open the Package Finder</a>
         </div>
       </div>
       <div class="auto-sens-hero-img"><img src="/images/mk-automotive-sensor-assembly-samples.webp" alt="A sample of assembled automotive sensor packages" width="494" height="330" /></div>
@@ -73,7 +73,7 @@
     <div class="auto-sens-card"><div class="img"><img src="/images/photos/mk-auto-sensor-@(s.img).webp" alt="@s.name, @s.pkg" loading="lazy" width="480" height="360" /></div><div class="body"><h3>@s.name</h3><dl><div><dt>Package</dt><dd>@s.pkg</dd></div><div><dt>Body size</dt><dd>@s.size</dd></div><div><dt>Construction</dt><dd>@s.build</dd></div></dl></div></div>
     }
   </div>
-  <p style="margin:18px 0 0;"><a href="@finderUrl" class="auto-sens-link">All sensor packages, including humidity and temperature, in the package finder <i data-lucide="arrow-right" style="width:12px;height:12px;"></i></a></p>
+  <p style="margin:18px 0 0;"><a href="@finderUrl" class="auto-sens-link">All sensor packages, including humidity and temperature, in the Package Finder <i data-lucide="arrow-right" style="width:12px;height:12px;"></i></a></p>
 </div>
 
 <!-- capabilities -->

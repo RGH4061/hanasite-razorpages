@@ -602,11 +602,32 @@
       /* One <tbody> per category, in reference order; the sort applies within each.
          A single category in scope gets no bar — it would only repeat the page. */
       /* Column labels repeat under each category bar, so they stay in view with it. */
-      const cols = solo => `<tr class="pf-cols${solo ? " pf-cols--solo" : ""}">
+      /* Within a category, a column with no value on any row (body size, thickness or lead
+         count) folds into the column before it, so power modules and the automotive list
+         give their notes room instead of showing columns of dashes (2 Dec 2026). */
+      const has = { bs: r => r.bs || r.die, thk: r => thkText(r), leads: r => r.leads.length };
+      /* Columns keep their positions in every category, so sizes line up down the page.
+         Where a category has no value in some columns, the longest run of empty columns
+         carries the row notes instead, under a "Notes" header (2 Dec 2026). */
+      const spans = g => {
+        const COLS = ["bs", ...(hasThk ? ["thk"] : []), ...(hasLeads ? ["leads"] : [])];
+        const on = COLS.map(c => g.items.some(has[c]));
+        let best = null;
+        for (let i = 0; i < COLS.length; i++) {
+          if (on[i] || (i && !on[i - 1])) continue;
+          let n = 0; while (i + n < COLS.length && !on[i + n]) n++;
+          if (!best || n > best.n) best = { i, n };
+        }
+        const notes = best && g.items.some(r => r.detail) ? best : null;
+        return { COLS, on, notes };
+      };
+      const cs = n => n > 1 ? ` colspan="${n}"` : "";
+      const LBL = { bs: `<th scope="col" data-k="area">Body size ${arr("area")}</th>`, thk: `<th scope="col">Thickness</th>`, leads: `<th scope="col">Leads</th>` };
+      const mid = (sp, cell, notes) => sp.COLS.map((c, i) => !sp.notes || i < sp.notes.i || i >= sp.notes.i + sp.notes.n ? cell(c, i)
+        : i === sp.notes.i ? notes(sp.notes.n) : "").join("");
+      const cols = (solo, sp) => `<tr class="pf-cols${solo ? " pf-cols--solo" : ""}">
         <th scope="col" data-k="pkg">Package ${arr("pkg")}</th>
-        <th scope="col" data-k="area">Body size ${arr("area")}</th>
-        ${hasThk ? `<th scope="col">Thickness</th>` : ""}
-        ${hasLeads ? `<th scope="col">Leads</th>` : ""}
+        ${mid(sp, c => LBL[c], n => `<th scope="col"${cs(n)}>Notes</th>`)}
         <th scope="col" data-k="grade">Auto grade ${arr("grade")}</th>
         ${hasGo ? `<th scope="col"></th>` : ""}
         <th scope="col" class="pf-sel-h">Inquiry</th></tr>`;
@@ -622,28 +643,39 @@
       /* Every table folds, including single-category ones such as QFN, DFN & LGA
          (Rupert, 24 Oct 2026). */
       const fold = folding;
-      const row = r => `<tr${picked.has(KEY.get(r)) ? ` class="is-sel"` : ""}>
-          <td class="pf-pk">${esc(r.pkg)}${r.detail ? `<span class="pf-det">${esc(r.detail)}</span>` : ""}</td>
-          <td class="pf-num" data-l="Body size">${esc(r.bs || "—")}${r.die ? `<span class="pf-die">Max die ${esc(r.die)}</span>` : ""}</td>
-          ${hasThk ? `<td class="pf-num" data-l="Thickness">${esc(thkText(r) || "—")}</td>` : ""}
-          ${hasLeads ? `<td class="pf-num" data-l="Leads">${r.leads.length ? esc(r.leads.join(", ")) : "—"}</td>` : ""}
+      /* Long sizes wrap: the metric figure stays on one line and an inch conversion in
+         brackets goes to the line below. */
+      const num = t => { t = (t || "").replace(/ × /g, "\u00a0×\u00a0"); const m = /^(.*?)\s*(\([^()]*\bin\))$/.exec(t);
+        return m ? `<span class="pf-mm">${esc(m[1])}</span> <span class="pf-in">${esc(m[2])}</span>` : `<span class="pf-mm">${esc(t)}</span>`; };
+      const CELL = {
+        bs: r => `<td class="pf-num" data-l="Body size">${num(r.bs || "—")}${r.die ? `<span class="pf-die">Max die ${esc(r.die)}</span>` : ""}</td>`,
+        thk: r => `<td class="pf-num" data-l="Thickness">${num(thkText(r) || "—")}</td>`,
+        leads: r => `<td class="pf-num" data-l="Leads">${r.leads.length ? esc(r.leads.join(", ")) : "—"}</td>` };
+      const row = (r, sp) => `<tr${picked.has(KEY.get(r)) ? ` class="is-sel"` : ""}>
+          <td class="pf-pk"><span class="pf-pkn">${esc(r.pkg)}</span>${r.detail ? `<span class="pf-det${sp.notes ? " pf-det--m" : ""}">${esc(r.detail)}</span>` : ""}</td>
+          ${mid(sp, (c, i) => sp.on[i] ? CELL[c](r) : `<td class="pf-blank"></td>`,
+            n => `<td class="pf-notes"${cs(n)}>${r.detail ? `<span class="pf-det">${esc(r.detail)}</span>` : ""}</td>`)}
           <td data-l="Auto grade">${r.grade ? `<span class="pf-grade">${esc(r.grade)}</span>` : "—"}</td>
           ${hasGo ? `<td>${goHref(r) ? `<a class="pf-go" href="${esc(goHref(r) + (ANCHORED.has(r.own) ? "#package-reference" : ""))}">Details &rarr;</a>` : ""}</td>` : ""}
           <td class="pf-sel">${addBtn(r)}</td>
         </tr>`;
       const body = g => {
-        if (!fold || g.items.length <= SHOW_ROWS) return g.items.map(row).join("");
+        const sp = spans(g), rowB = r => row(r, sp);
+        if (!fold || g.items.length <= SHOW_ROWS) return g.items.map(rowB).join("");
         const open = opened.has(g.cat);
         const shown = open ? g.items : g.items.slice(0, SHOW_ROWS);
-        return shown.map(row).join("") + `<tr class="pf-more"><td colspan="${span}">
+        return shown.map(rowB).join("") + `<tr class="pf-more"><td colspan="${span}">
           <button type="button" class="pf-more-b" data-more="${esc(g.cat)}" aria-expanded="${open}">${open
             ? "Show fewer"
             : `Show all ${g.items.length} packages`} <span aria-hidden="true">${open ? "&uarr;" : "&darr;"}</span></button></td></tr>`;
       };
-      outEl.innerHTML = askTwo(ask) + `<div class="pf-tablewrap"><table class="pf-table">
+      /* Fixed column widths: with folded cells starting at different columns per category,
+         automatic widths add up past the panel and push the right-hand columns out of it. */
+      const colgroup = `<colgroup><col class="pf-c-pkg"><col>${hasThk ? "<col>" : ""}${hasLeads ? "<col>" : ""}<col class="pf-c-grade">${hasGo ? `<col class="pf-c-go">` : ""}<col class="pf-c-sel"></colgroup>`;
+      outEl.innerHTML = askTwo(ask) + `<div class="pf-tablewrap"><table class="pf-table">${colgroup}
         ${groups.map(g => `<tbody>${groups.length > 1
           ? `<tr class="pf-grp"><th colspan="${span}" data-geo-theme="midnight">${esc(g.cat)}<span>${g.items.length}</span></th></tr>` : ""}
-        ${cols(groups.length < 2)}
+        ${cols(groups.length < 2, spans(g))}
         ${body(g)}</tbody>`).join("")}</table></div>`
         /* Power rows carry a maximum die size (PM package capabilities deck, Oct 2026). */
         + (rows.some(r => r.die) ? `<p class="pf-die-n">Maximum die size can be adjusted after design and process evaluation.</p>` : "")

@@ -212,7 +212,7 @@
             ? `<tr class="hs-sens-more-r"><td colspan="5"><button type="button" class="hs-sens-more" data-more="${g.rows.length - SENSOR_SHOW}">Show ${g.rows.length - SENSOR_SHOW} more</button></td></tr>` : ""}</tbody>`).join("")}
       </table>
       <div class="hs-cert-f">
-        <p><a href="${finder("cat=Sensor%20packages")}">Open sensor packages in the package finder &rarr;</a></p>
+        <p><a href="${finder("cat=Sensor%20packages")}">Open sensor packages in the Package Finder &rarr;</a></p>
         <p class="hs-src">Packages from our OSAT reference. Tell us the sensor and package you are working to.</p>
       </div></section>`;
   }
@@ -259,7 +259,7 @@
       </table>
       ${thkOptions(m.rows)}
       <div class="hs-cert-f">
-        <p>${m.rows.length > 6 ? `Showing 6 of ${m.rows.length}. ` : ""}<a href="${esc(finder)}">Open in the package finder &rarr;</a></p>
+        <p>${m.rows.length > 6 ? `Showing 6 of ${m.rows.length}. ` : ""}<a href="${esc(finder)}">Open in the Package Finder &rarr;</a></p>
         <p class="hs-src">Filter the full reference by size, category and thickness.</p>
       </div>
       <div class="hs-pkg-band" data-hana-geo="band" data-geo-theme="midnight">
@@ -433,7 +433,7 @@
       list.innerHTML = (res.cert ? `<a class="hs-mnav-s hs-mnav-s--cert" href="/search?q=${encodeURIComponent(q)}">
           <b>${esc(res.cert.full)}</b><small>Direct answer · which plants hold it</small></a>` : "")
         + (res.pkg ? `<a class="hs-mnav-s hs-mnav-s--cert" href="/capabilities/osat/package-finder?q=${encodeURIComponent(q)}">
-          <b>${res.pkg.rows.length} package${res.pkg.rows.length === 1 ? "" : "s"} match</b><small>Direct answer · open in the package finder</small></a>` : "")
+          <b>${res.pkg.rows.length} package${res.pkg.rows.length === 1 ? "" : "s"} match</b><small>Direct answer · open in the Package Finder</small></a>` : "")
         + top.map(({ r, section }) => {
             const f = href(r.p.u);
             return `<a class="hs-mnav-s" ${f ? `href="${esc(f)}"` : `href="/search?q=${encodeURIComponent(q)}"`}>
@@ -474,7 +474,7 @@
       <div class="cap-find-pkgs">${shown.map(r => `<a class="cap-find-pkgr" href="${esc(finder)}">
         <b>${esc(r.pkg)}</b><span>${esc(r.bs || "—")}</span>
         <small>${r.leads.length ? esc(r.leads.slice(0, 3).join(", ")) + (r.leads.length > 3 ? "+" : "") + "L" : ""}${r.grade ? (r.leads.length ? " &middot; " : "") + esc(r.grade) : ""}</small></a>`).join("")}</div>
-      <a class="cap-find-all" href="${esc(finder)}">${m.rows.length > 4 ? `All ${m.rows.length} matching packages` : "Open"} in the package finder &rarr;</a></div>`;
+      <a class="cap-find-all" href="${esc(finder)}">${m.rows.length > 4 ? `All ${m.rows.length} matching packages` : "Open"} in the Package Finder &rarr;</a></div>`;
   }
 
   function initScoped() {

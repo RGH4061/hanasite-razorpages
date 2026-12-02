@@ -7,9 +7,9 @@
 .pf-paste:focus-within .pf-ico{color:var(--hana-blue)}
 .pf-q{flex:1;min-width:0;border:0;outline:0;background:none;font-family:var(--font-text);font-size:17px;color:var(--ink)}
 .pf-q::placeholder{color:var(--ink-3);font-size:16px}
-.pf-hint{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.pf-hint{font-size:12px;color:var(--ink-3);white-space:nowrap}
 .pf-hint b{font-family:var(--font-mono);font-weight:500;color:var(--ink-2)}
-.pf-label{display:block;font-family:var(--font-text);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.pf-label{display:block;font-family:var(--font-text);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
 .pf-parse{display:none}
 .pf-parse.on{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px 0}
 .pf-parse .pf-label{margin:0}
@@ -24,13 +24,13 @@
 .pf-fside:not(:has(.pf-grades)){grid-template-columns:auto auto auto}
 .pf-fside:not(:has(.pf-grades)) .pf-clear{align-self:center}
 .pf-chips{display:flex;flex-wrap:wrap;gap:6px}
-.pf-chip{white-space:nowrap;border:1px solid var(--line);background:var(--white);border-radius:4px;padding:5px 10px;font-family:var(--font-text);font-size:12.5px;color:var(--ink-2);cursor:pointer;transition:border-color var(--dur-base,.18s) var(--ease,ease-out),background var(--dur-base,.18s) var(--ease,ease-out),color var(--dur-base,.18s) var(--ease,ease-out)}
+.pf-chip{white-space:nowrap;border:1px solid var(--line);background:var(--white);border-radius:4px;padding:5px 10px;font-family:var(--font-text);font-size:13px;color:var(--ink-2);cursor:pointer;transition:border-color var(--dur-base,.18s) var(--ease,ease-out),background var(--dur-base,.18s) var(--ease,ease-out),color var(--dur-base,.18s) var(--ease,ease-out)}
 .pf-chip:hover{border-color:var(--hana-blue)}
 .pf-chip.on{background:var(--hana-blue);border-color:var(--hana-blue);color:#fff}
 .pf-range{display:flex;align-items:center;gap:9px}
 .pf-size{width:150px;accent-color:var(--hana-blue)}
-.pf-rv{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-2);min-width:64px}
-.pf-clear{white-space:nowrap;margin-left:auto;align-self:center;background:none;border:0;color:var(--hana-blue);font-family:var(--font-text);font-size:12.5px;cursor:pointer;text-decoration:underline;padding:0}
+.pf-rv{font-family:var(--font-mono);font-size:13px;color:var(--ink-2);min-width:64px}
+.pf-clear{white-space:nowrap;margin-left:auto;align-self:center;background:none;border:0;color:var(--hana-blue);font-family:var(--font-text);font-size:13px;cursor:pointer;text-decoration:underline;padding:0}
 .pf-clear:hover{color:var(--hana-blue-deep)}
 .pf-count{margin:26px 0 8px;font-size:15px;color:var(--ink-2)}
 .pf-count b{font-weight:600;color:var(--ink)}
@@ -59,7 +59,7 @@
 .pf-table th{color:#fff;text-align:left;font-family:var(--font-text);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;padding:11px 12px;white-space:nowrap}
 .pf-table th[data-k]{cursor:pointer}
 .pf-table th[data-k]:hover{color:#fff}
-.pf-arr{opacity:.5;font-size:10px;margin-left:5px}
+.pf-arr{opacity:.5;font-size:11px;margin-left:5px}
 .pf-table td{padding:11px 12px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-2);vertical-align:top}
 .pf-table tbody tr:hover{background:var(--bg)}
 /* Category bars — one per <tbody>, Midnight fill from hana-geo-motion, no shapes. */
@@ -69,15 +69,15 @@
 .pf-pk{font-weight:600;color:var(--ink)}
 .pf-det{display:block;font-size:12px;font-weight:400;color:var(--ink-3);margin-top:2px}
 .pf-num{font-family:var(--font-mono);font-size:13px;white-space:nowrap;color:var(--ink)}
-.pf-cat{font-size:12.5px;color:var(--ink-3)}
-.pf-grade{display:inline-block;font-family:var(--font-text);font-size:10px;font-weight:600;letter-spacing:.06em;padding:3px 7px;border-radius:3px;background:var(--hana-blue-tint);color:var(--hana-blue-deep);white-space:nowrap}
-.pf-go{color:var(--hana-blue);font-size:12.5px;text-decoration:none;white-space:nowrap}
+.pf-cat{font-size:13px;color:var(--ink-3)}
+.pf-grade{display:inline-block;font-family:var(--font-text);font-size:11px;font-weight:600;letter-spacing:.06em;padding:3px 7px;border-radius:3px;background:var(--hana-blue-tint);color:var(--hana-blue-deep);white-space:nowrap}
+.pf-go{color:var(--hana-blue);font-size:13px;text-decoration:none;white-space:nowrap}
 .pf-go:hover{color:var(--hana-blue-deep)}
 .pf-near{background:var(--white);border:1px solid var(--line);border-radius:var(--pf-radius);padding:18px 22px;margin:0 0 16px}
 .pf-nearrow{display:flex;gap:18px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .pf-nearrow:first-of-type{border-top:0}
 .pf-nearrow b{min-width:130px;color:var(--ink)}
-.pf-nearrow .pf-d{color:var(--ink-3);font-size:12.5px;margin-left:auto;font-family:var(--font-mono)}
+.pf-nearrow .pf-d{color:var(--ink-3);font-size:13px;margin-left:auto;font-family:var(--font-mono)}
 /* embedded on the pages that own these rows */
 .pf--embed .pf-count{margin-top:20px;font-size:14px}
 .pf--embed .pf-ask{padding:18px 22px}
@@ -94,7 +94,7 @@
 .pf-thk{margin:26px 0 0;padding-top:24px;border-top:1px solid var(--line)}
 .pf-thk-h{font-family:var(--font-display);font-size:18px;font-weight:600;letter-spacing:-.02em;color:var(--ink);margin:0 0 6px}
 .pf-thk-s{font-size:14px;line-height:1.55;color:var(--ink-2);margin:0 0 14px;max-width:62ch}
-.pf-thk-n{font-size:12.5px;line-height:1.55;color:var(--ink-3);margin:12px 0 0;max-width:62ch}
+.pf-thk-n{font-size:13px;line-height:1.55;color:var(--ink-3);margin:12px 0 0;max-width:62ch}
 .pf-table--thk{min-width:0}
 .pf-table--thk th{width:50%}
 /* Sticky bars. .pf-tablewrap's overflow-x makes it a scroll container, which a sticky cell
@@ -130,7 +130,7 @@
   .pf-table tbody,.pf-table tr,.pf-table td{display:block}
   .pf-table tr{background:var(--white);border:1px solid var(--line);border-radius:var(--pf-radius);padding:14px 16px;margin-bottom:10px}
   .pf-table td{border:0;padding:2px 0}
-  .pf-table td:before{content:attr(data-l);display:inline-block;min-width:96px;font-family:var(--font-text);font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+  .pf-table td:before{content:attr(data-l);display:inline-block;min-width:96px;font-family:var(--font-text);font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
   .pf-table tr.pf-grp{background:none;border:0;padding:0;margin:20px 0 10px}
   .pf-table tr.pf-grp:first-child{margin-top:0}
   .pf-table tr.pf-cols{display:none}
@@ -140,14 +140,14 @@
 }
 
 /* Power package update (23 Oct 2026): maximum die size under the body size, and the die-size footnote below the table. */
-.pf-die{display:block;margin-top:3px;font-family:var(--font-text);font-size:11.5px;color:var(--ink-3);white-space:nowrap}
-.pf-die-n{margin:10px 0 0;font-size:12.5px;color:var(--ink-3)}
+.pf-die{display:block;margin-top:3px;font-family:var(--font-text);font-size:12px;color:var(--ink-3);white-space:nowrap}
+.pf-die-n{margin:10px 0 0;font-size:13px;color:var(--ink-3)}
 
 /* Server-rendered package table (_PackageReferenceTable) — what crawlers and no-JS visitors
    see inside an embedded finder before package-finder.js replaces it. */
 .pf-static .pf-table{width:100%;border-collapse:collapse;margin:0 0 22px;font-family:var(--font-text)}
 .pf-static caption{text-align:left;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--hana-blue);padding:0 0 8px}
-.pf-static th{text-align:left;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);padding:0 14px 8px 0;border-bottom:1px solid var(--line)}
+.pf-static th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);padding:0 14px 8px 0;border-bottom:1px solid var(--line)}
 .pf-static td{font-size:13px;color:var(--ink-2);padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .pf-static td:first-child{color:var(--ink);font-weight:600}
 @media(max-width:680px){.pf-static .pf-table{display:block;overflow-x:auto}}
@@ -177,10 +177,10 @@
 .pf-rows .pf-chip{padding:4px 9px;font-size:12px}
 .pf-rows .pf-chip.pf-all{font-weight:600}
 .pf-rows .pf-chip:disabled,.pf-seg button:disabled{opacity:.38;cursor:default;border-color:var(--line)}
-.pf-rows .pf-n{margin-left:5px;font-size:10.5px;color:var(--ink-3)}
+.pf-rows .pf-n{margin-left:5px;font-size:11px;color:var(--ink-3)}
 .pf-rows .pf-chip.on .pf-n,.pf-seg button.on .pf-n{color:rgba(255,255,255,.8)}
 .pf-rows .pf-div{width:1px;align-self:stretch;margin:2px 6px;background:var(--line)}
-.pf-rows .pf-sub{align-self:center;font-size:11.5px;color:var(--ink-2);margin-right:2px;white-space:nowrap}
+.pf-rows .pf-sub{align-self:center;font-size:12px;color:var(--ink-2);margin-right:2px;white-space:nowrap}
 .pf-rows .pf-grades--app{flex:0 1 auto;padding-left:14px;border-left:1px solid var(--line)}
 .pf-rows .pf-grades--app[hidden]{display:none}
 .pf-seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;flex:none}
@@ -194,7 +194,7 @@
 .pf-sz + .pf-sz{margin-left:14px}
 .pf-szl{font-family:var(--font-text);font-size:12px;color:var(--ink-2);white-space:nowrap}
 .pf-rows .pf-edges{flex:none;gap:4px}
-.pf-rows .pf-edges .pf-chip{padding:4px 8px;font-size:11.5px}
+.pf-rows .pf-edges .pf-chip{padding:4px 8px;font-size:12px}
 .pf-rows .pf-thkr{width:120px}
 .pf-rows .pf-rv{min-width:58px}
 .pf-rows .pf-reset{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:4px;padding:5px 11px;text-decoration:none;font-size:12px;color:var(--ink-2);background:var(--white)}
@@ -241,7 +241,7 @@
 .pf-tray-in{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:16px;color:#fff;border:1px solid rgba(78,155,218,.35);border-radius:var(--pf-radius,8px);box-shadow:0 14px 40px rgba(3,10,23,.45);background:radial-gradient(80% 140% at 85% 50%,#072c4d 0%,#030a17 70%)}
 .pf-tray-n{font-family:var(--font-text);font-size:14px;color:rgba(229,238,245,.85);white-space:nowrap}
 .pf-tray-n b{color:#fff}
-.pf-tray-badge{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;margin-right:4px;border-radius:999px;background:var(--warm-accent,#FF883E);color:#0E1116 !important;font-size:12.5px}
+.pf-tray-badge{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;margin-right:4px;border-radius:999px;background:var(--warm-accent,#FF883E);color:#0E1116 !important;font-size:13px}
 .pf-tray-list{display:flex;flex-direction:column;align-items:stretch;gap:6px}
 .pf-tray .pf-tokx{justify-content:flex-start;gap:8px;padding:5px 8px 5px 10px;border-radius:4px;background:var(--hana-blue-tint,#E5EEF5);border-color:var(--hana-blue-tint,#E5EEF5);color:var(--ink);font-weight:600}
 .pf-tray .pf-tokx:hover{background:#fff;border-color:#fff}
@@ -267,7 +267,7 @@
 .pf-num,.pf-rv,.pf-hint b,.pf-grp th span,.pf-nearrow .pf-d,.pf-rows .pf-n,.pf-rows .pf-edges .pf-chip,.pf-tray-bs,.pf-tray-badge{
   font-family:var(--font-text);font-variant-numeric:tabular-nums}
 .pf-num{font-size:14px}
-.pf-grp th{font-family:var(--font-text);font-size:14.5px;letter-spacing:0}
+.pf-grp th{font-family:var(--font-text);font-size:15px;letter-spacing:0}
 
 /* Phones: filters fold behind a "Filters" button, size presets wrap */
 .pf-ftoggle{display:none}
@@ -323,10 +323,10 @@
   .pf-table tbody tr:not(.pf-grp):not(.pf-cols):not(.pf-more) > td{padding:0;min-width:0}
   .pf-table tbody tr:not(.pf-grp):not(.pf-cols):not(.pf-more) > td.pf-pk{grid-column:1/-1;margin:0;font-size:16px;line-height:1.3}
   .pf .pf-table tbody tr:not(.pf-grp):not(.pf-cols):not(.pf-more) > td.pf-pk{padding-right:34px}
-  .pf-table td.pf-pk .pf-det{margin-top:3px;font-size:12.5px;font-weight:400;line-height:1.4}
+  .pf-table td.pf-pk .pf-det{margin-top:3px;font-size:13px;font-weight:400;line-height:1.4}
   .pf-table tbody tr:not(.pf-grp):not(.pf-cols):not(.pf-more) > td[data-l]{display:flex;flex-direction:column;align-items:flex-start;gap:3px;white-space:normal;font-size:14px;color:var(--ink)}
-  .pf-table tbody tr:not(.pf-grp):not(.pf-cols):not(.pf-more) > td[data-l]:before{display:block;min-width:0;font-size:10px;line-height:1.2}
-  .pf-table td.pf-num .pf-die{flex:none;padding-left:0;margin-top:1px;font-size:11.5px;line-height:1.4}
+  .pf-table tbody tr:not(.pf-grp):not(.pf-cols):not(.pf-more) > td[data-l]:before{display:block;min-width:0;font-size:11px;line-height:1.2}
+  .pf-table td.pf-num .pf-die{flex:none;padding-left:0;margin-top:1px;font-size:12px;line-height:1.4}
   .pf-table tbody tr:not(.pf-grp):not(.pf-cols):not(.pf-more) > td:not([data-l]):not(.pf-pk):not(.pf-sel){grid-column:1/-1;display:flex;justify-content:flex-end;padding-top:10px;border-top:1px solid var(--line)}
   .pf-table tbody tr:not(.pf-grp):not(.pf-cols):not(.pf-more) > td:not([data-l]):not(.pf-pk):not(.pf-sel):empty{display:none}
   .pf-table td .pf-go{font-size:13px;font-weight:600}
@@ -345,7 +345,7 @@
 @media(max-width:860px){
   .pf-table tbody tr:not(.pf-grp):not(.pf-cols):not(.pf-more){position:relative;padding-bottom:14px}
   .pf-table tbody tr:not(.pf-grp):not(.pf-cols):not(.pf-more) > td:not([data-l]):not(.pf-pk):not(.pf-sel){position:absolute;right:0;bottom:14px;text-align:right;padding:0;border-top:0;display:block}
-  .pf-table td .pf-go{font-size:12.5px;line-height:22px;white-space:nowrap}
+  .pf-table td .pf-go{font-size:13px;line-height:22px;white-space:nowrap}
 }
 @media(max-width:359px){
   .pf-table tbody tr:not(.pf-grp):not(.pf-cols):not(.pf-more) > td:not([data-l]):not(.pf-pk):not(.pf-sel){position:static;grid-column:1/-1;margin-top:-4px}
@@ -361,7 +361,7 @@
 
 /* "+ Add" / "✓ Added" in the last column, replacing the tick boxes (Rupert, 12 Nov 2026) */
 .pf .pf-table .pf-sel-h,.pf .pf-table td.pf-sel{width:1%;padding-left:6px;padding-right:14px;text-align:right;white-space:nowrap}
-.pf-add{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:1px solid var(--hana-blue);border-radius:4px;background:#fff;color:var(--hana-blue);font-family:var(--font-text);font-size:12.5px;font-weight:600;line-height:1.3;cursor:pointer;white-space:nowrap}
+.pf-add{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:1px solid var(--hana-blue);border-radius:4px;background:#fff;color:var(--hana-blue);font-family:var(--font-text);font-size:13px;font-weight:600;line-height:1.3;cursor:pointer;white-space:nowrap}
 .pf-add:hover{background:#E6F0FA}
 .pf-add.on{background:var(--hana-blue);color:#fff}
 .pf-add.on:hover{background:var(--hana-blue-deep,#0E4A7C);border-color:var(--hana-blue-deep,#0E4A7C)}
@@ -412,7 +412,7 @@
 .pf-ask--empty{padding:26px 28px;gap:16px 32px}
 .pf-ask--empty .pf-ask-txt{flex:1 1 380px;min-width:0}
 .pf-ask--empty .pf-ask-t{font-size:22px}
-.pf-ask--empty .pf-ask-s{font-size:14.5px;line-height:1.6;margin-top:6px;color:rgba(255,255,255,.92)}
+.pf-ask--empty .pf-ask-s{font-size:15px;line-height:1.6;margin-top:6px;color:rgba(255,255,255,.92)}
 @media(max-width:860px){
   .pf-ask--empty{padding:18px 20px}
   .pf-ask--empty .pf-ask-t{font-size:18px}
@@ -472,4 +472,45 @@
   .pf-tray--open .pf-tray-list{display:flex;grid-column:1/-1;grid-row:1;max-height:min(45vh,320px);overflow-y:auto;padding-bottom:4px;border-bottom:1px solid rgba(229,238,245,.15)}
   .pf-tray--open .pf-tray-n,.pf-tray--open .pf-tray-clear,.pf-tray--open .pf-copy{grid-row:2}
   .pf-tray--open .pf-tray-go{grid-row:3}
+}
+
+/* --- Readability pass (2 Dec 2026) ---
+   Hana blue (#1283DD) is 3.95:1 on white, under the 4.5:1 WCAG AA minimum for small text.
+   Small blue text and filled blue chips/buttons use a deeper blue (5.8:1 on white, 5.3:1 on
+   the page band). Borders, focus rings and the slider keep the brand blue. */
+.pf,.pf-top{--pf-link:#0B68B0}
+.pf-go,.pf-more-b,.pf-clear,.pf-xall,.pf-found a,.pf-tokx span,.pf-ftoggle .pf-fcount{color:var(--pf-link)}
+.pf-add{color:var(--pf-link);border-color:var(--pf-link)}
+.pf-chip.on,.pf-seg button.on,.pf-add.on{background:var(--pf-link);border-color:var(--pf-link);color:#fff}
+.pf-rows .pf-chip.on .pf-n,.pf-seg button.on .pf-n{color:rgba(255,255,255,.9)}
+.pf-go:hover,.pf-more-b:hover,.pf-clear:hover,.pf-found a:hover,.pf-add:hover{color:var(--hana-blue-deep)}
+.pf-chip:hover,.pf-seg button:hover{color:var(--pf-link)}
+/* Small labels: grade badges and counts up to 12px; grey helper text darker. */
+.pf-grade{font-size:12px;padding:3px 8px}
+.pf-rows .pf-n{color:var(--ink-2)}
+.pf-die-n,.pf-thk-n,.pf-det,.pf-die{color:var(--ink-2)}
+.pf-top .hs-eyebrow{font-size:11px;color:var(--ink-2)}
+.pf-top .hs-eyebrow a{color:var(--ink-2) !important}
+.pf-top .hs-eyebrow span{color:var(--pf-link) !important}
+
+/* --- Notes column (2 Dec 2026): columns keep their positions in every category; where a
+   category has empty columns, the row notes sit in them. On phones the notes stay under
+   the package name and the empty cells are hidden. --- */
+.pf-table td.pf-notes .pf-det{display:block;margin-top:0;font-size:13px;line-height:1.45}
+@media(min-width:861px){.pf-table .pf-det--m{display:none}}
+@media(max-width:860px){
+  .pf-table tbody tr:not(.pf-grp):not(.pf-cols):not(.pf-more) > td.pf-notes,
+  .pf-table tbody tr:not(.pf-grp):not(.pf-cols):not(.pf-more) > td.pf-blank{display:none !important}
+}
+@media(min-width:861px){
+  .pf-out .pf-table{table-layout:fixed}
+  .pf-out .pf-table .pf-c-pkg{width:22%}
+  .pf-out .pf-table .pf-c-grade{width:112px}
+  .pf-out .pf-table .pf-c-go{width:96px}
+  .pf-out .pf-table .pf-c-sel{width:96px}
+  .pf--embed .pf-out .pf-table .pf-c-pkg{width:26%}
+}
+@media(min-width:861px){
+  .pf-out .pf-table td.pf-num,.pf-out .pf-table td.pf-num .pf-die{white-space:normal;overflow-wrap:anywhere}
+  .pf-out .pf-table td.pf-num .pf-in{display:block;font-size:12px;color:var(--ink-2)}
 }
