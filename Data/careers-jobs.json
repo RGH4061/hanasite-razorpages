@@ -481,6 +481,49 @@
         "Able to communicate in English.",
         "Computer skills: Microsoft Office (Excel: VLOOKUP, PivotTables, SUMIF)."
       ]
+    },
+    {
+      "slug": "purchasing-supervisor-koh-kong", "sourceJobId": 38,
+      "title": "Purchasing Supervisor",
+      "plant": "kohkong", "department": "Supply Chain", "type": "Full Time", "payBasis": "Monthly", "posted": "2026-11-18",
+      "responsibilities": [
+        "Source vendors and suppliers for new purchasing requirements, and develop additional sources for existing purchasing requirements.",
+        "Provide requestors with detailed information on products that have not been purchased before, so they have correct information before raising a purchase requisition. The details required from suppliers are unit price, delivery, lead time and a negotiated, reasonable price.",
+        "Check purchase requisitions to ensure the necessary information is included, such as official approval, quality required, the price of each line item and the total cost.",
+        "Negotiate and monitor prices, terms, conditions and lead times with vendors and suppliers.",
+        "Place orders.",
+        "Follow up and expedite delivery of purchased goods from suppliers or vendors.",
+        "Coordinate with the Material and Quality departments to evaluate vendors on delivery and quality performance.",
+        "Maintain good business relationships with vendors and suppliers."
+      ],
+      "qualifications": [
+        "Bachelor's degree in Banking & Finance or equivalent.",
+        "Diploma in Commerce or equivalent, or experience in purchasing.",
+        "At least 2 years of experience in industry.",
+        "Purchasing and procurement.",
+        "Cost analysis.",
+        "Sourcing potential vendors.",
+        "Good written and spoken English; Thai is an advantage.",
+        "Computer skills (MS Office)."
+      ]
+    },
+    {
+      "slug": "pmc-officer-koh-kong", "sourceJobId": 15,
+      "title": "Production and Material Control (PMC) Officer",
+      "plant": "kohkong", "department": "Supply Chain", "type": "Full Time", "payBasis": "Monthly", "posted": "2026-11-18",
+      "responsibilities": [
+        "Check all forecast updates against the build sheet to ensure the material set (direct material, spare parts, indirect material and consigned material) is enough to support the forecast and PO.",
+        "Contact vendors and purchasing to pull in and expedite shipments when demand increases, or to push out or cancel orders to keep a suitable inventory level when actual loading is lower than the forecast.",
+        "Check the actual loading to prepare material, check material inventory status, and confirm all forecasts for PC and Marketing so the loading can be confirmed to the customer.",
+        "Keep the manager informed of potential problems related to direct and indirect material."
+      ],
+      "qualifications": [
+        "Bachelor's degree or related skills.",
+        "At least 3 years of experience in material planning or related work.",
+        "Good analytical thinking, planning and problem-solving skills.",
+        "Able to speak English; Thai is an advantage.",
+        "Computer skills: Word, Excel, PowerPoint and email."
+      ]
     }
   ]
 }
