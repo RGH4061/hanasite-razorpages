@@ -306,6 +306,15 @@
       </div>`;
       setSt();
     };
+    /* The pinned count line fades out once the table has scrolled past, so it does not
+       sit over the thickness section and footnotes (2 Dec 2026). */
+    if (FULL) {
+      let ticking = false;
+      const offCheck = () => { ticking = false;
+        const st = root.querySelector(".pf-status"), tw = outEl.querySelector(".pf-tablewrap");
+        if (st) st.classList.toggle("pf-status--off", !!tw && tw.getBoundingClientRect().bottom < st.getBoundingClientRect().bottom + 8); };
+      addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(offCheck); } }, { passive: true });
+    }
     /* --pf-st: height of the pinned line, so the table's sticky bars sit under it.
        --pf-hdr: height of the site header where it is pinned (phones), so the line sits under that. */
     const setSt = () => requestAnimationFrame(() => {
