@@ -937,7 +937,7 @@ main a:not([class]):hover{color:var(--hana-blue-deep)}
 }
 
 /* ── Back-to-top button (js/back-to-top.js, every page; 2 Dec 2026) ──
-   Navy circle, bottom right, shown after about 1.5 screens of scrolling. The script lifts it
+   Navy circle, bottom right, shown once the page is 50% scrolled. The script lifts it
    above the package inquiry tray when that is on the page. */
 .to-top{position:fixed;right:24px;bottom:24px;z-index:39;width:44px;height:44px;border-radius:50%;border:0;padding:0;background:var(--hana-blue-deep,#0E4A7C);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(7,31,53,.22);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease,transform .2s ease,background .15s ease}
 .to-top.on{opacity:1;visibility:visible}

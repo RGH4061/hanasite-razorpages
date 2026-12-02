@@ -1,6 +1,5 @@
 // Back-to-top button, on every page (loaded from _Layout). Added 2 Dec 2026.
-// Hidden near the top; fades in after about one and a half screens of scrolling, so short
-// pages never show it. Sits in the bottom-right corner and moves up above the package
+// Hidden in the top half of the page; fades in once the page is 50% scrolled. Sits in the bottom-right corner and moves up above the package
 // inquiry trays (.inq, .pf-tray) when one is on the page. Styles: .to-top in css/_components.css.
 (function () {
   var th = document.documentElement.lang === 'th';
@@ -23,7 +22,9 @@
 
   var GAP = 12, BASE = parseFloat(getComputedStyle(btn).bottom) || 24;
   function update() {
-    btn.classList.toggle('on', window.scrollY > window.innerHeight * 1.5);
+    // Shown once the visitor is halfway down the page (Rupert, 2 Dec 2026).
+    var room = document.documentElement.scrollHeight - window.innerHeight;
+    btn.classList.toggle('on', room > 0 && window.scrollY >= room * 0.5);
     // Clear the inquiry trays in the same corner: the site-wide tab/card (.inq) and the
     // Package Finder's own list (.pf-tray). Lift above whichever reaches highest.
     var lift = 0;
