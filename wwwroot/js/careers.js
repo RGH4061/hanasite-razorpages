@@ -286,3 +286,52 @@ checkboxes.forEach(cb => cb.addEventListener('change', applyFilters));
   draw();
   window.addEventListener('resize', () => { resize(); draw(); });
 })();
+// ── Hear from our team: sideways story carousel with slow auto-advance ──
+// Arrows move one card; autoplay moves one card every data-autoplay ms and
+// loops to the start. Autoplay pauses on hover, keyboard focus, touch, while
+// the story lightbox is open, when the band is off-screen or the tab hidden,
+// and is off entirely for prefers-reduced-motion.
+document.querySelectorAll('.stories-carousel').forEach(car => {
+  const track = car.querySelector('.stories-track');
+  const prev = car.querySelector('.stories-prev');
+  const next = car.querySelector('.stories-next');
+  if (!track) return;
+  const step = () => {
+    const c = track.querySelector('.story-card');
+    return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 16) : track.clientWidth;
+  };
+  const atEnd = () => track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+  const update = () => {
+    if (prev) prev.classList.toggle('hidden', track.scrollLeft < 4);
+    if (next) next.classList.toggle('hidden', atEnd());
+  };
+  const go = dir => track.scrollBy({ left: dir * step(), behavior: 'smooth' });
+  let timer = null, hold = false, visible = false;
+  const delay = parseInt(car.dataset.autoplay, 10) || 7000;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lightboxOpen = () => { const lb = document.getElementById('story-lightbox'); return lb && lb.classList.contains('open'); };
+  const tick = () => {
+    if (hold || !visible || document.hidden || lightboxOpen()) return;
+    if (atEnd()) track.scrollTo({ left: 0, behavior: 'smooth' }); else go(1);
+  };
+  const start = () => { if (!reduce && !timer) timer = setInterval(tick, delay); };
+  const restart = () => { clearInterval(timer); timer = null; start(); };
+  if (prev) prev.addEventListener('click', () => { go(-1); restart(); });
+  if (next) next.addEventListener('click', () => { go(1); restart(); });
+  track.addEventListener('scroll', update, { passive: true });
+  car.addEventListener('mouseenter', () => { hold = true; });
+  car.addEventListener('mouseleave', () => { hold = false; restart(); });
+  car.addEventListener('focusin', () => { hold = true; });
+  car.addEventListener('focusout', () => { hold = false; });
+  track.addEventListener('touchstart', () => { hold = true; }, { passive: true });
+  track.addEventListener('touchend', () => { hold = false; restart(); }, { passive: true });
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); go(-1); }
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0.4 }).observe(car);
+  } else visible = true;
+  window.addEventListener('resize', update);
+  update(); start();
+});
