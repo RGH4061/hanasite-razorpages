@@ -381,3 +381,6 @@ body:has(.mk-spoke-grid.is-collapsed) .hana-footer .mm-strip{margin-left:56px}
 .mk-card-links .more{margin-top:0;padding:11px 18px;font-size:12.5px;border:1px solid var(--hana-blue);border-radius:4px;text-decoration:none;transition:background .15s,color .15s}
 .mk-card-links .more:hover{background:var(--hana-blue);color:#fff}
 @media(max-width:760px){.mk-card--wide{grid-template-columns:1fr}.mk-card--wide .mk-ph{border-right:0;border-bottom:1px solid var(--line);min-height:220px}.mk-card--wide .body{padding:24px}}
+/* Studio CTA (Dec 2026), all Markets pages: the Automotive hub's near-black navy with cyan flow lines */
+.mk-cta.mk-cta--studio{background:#040a16}
+.mk-cta.mk-cta--studio>.hana-bg-layer{background:radial-gradient(70% 120% at 85% 50%,#111d31 0%,#08111f 55%,#040a16 100%)!important}

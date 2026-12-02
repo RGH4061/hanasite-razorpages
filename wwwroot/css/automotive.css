@@ -588,3 +588,6 @@ body:has(.auto-spoke-grid.is-collapsed) .hana-footer .mm-strip{margin-left:56px}
 .auto-moreinfo h2{font-family:var(--font-display);font-size:21px;font-weight:600;color:#fff;letter-spacing:-0.01em;margin:0 0 6px}
 .auto-moreinfo p{font-size:14px;color:rgba(255,255,255,.75);line-height:1.55;margin:0}
 .auto-moreinfo .acts{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
+/* Automotive sub-pages: same studio CTA as the hub and the other Markets pages (Dec 2026) */
+.auto-cta.auto-cta--spoke{background:#040a16!important}
+.auto-cta.auto-cta--spoke .hana-bg-layer{background:radial-gradient(70% 120% at 85% 50%,#111d31 0%,#08111f 55%,#040a16 100%)!important}
