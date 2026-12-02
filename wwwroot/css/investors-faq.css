@@ -514,6 +514,9 @@
   details.faq {
     border-bottom: 1px solid var(--line);
   }
+  /* No rule under the last row: the divider below (section rule or "See also") already closes it,
+     and two lines read as a double divider (2 Dec 2026). */
+  .faqgroup details.faq:last-child { border-bottom: 0; }
   details.faq summary {
     list-style: none;
     cursor: pointer;
@@ -694,3 +697,14 @@ details.faq .a p.divnote { margin-top: var(--s-2); font-size: 12.5px; line-heigh
   position: relative; z-index: 1; margin: 0; max-width: 420px; text-align: center;
   font-size: 15px; line-height: 1.5; color: rgba(255,255,255,0.82);
 }
+
+/* Even spacing around section dividers and the "See also" rule: about 40px of space
+   above and below each line on the IR pages (2 Dec 2026). The h2 sits 14px into its
+   section, so 26px of margin gives 40px below the divider. */
+section.doc { padding-bottom: 40px; margin-bottom: 26px; }
+section.doc:last-child { margin-bottom: 0; padding-bottom: var(--s-4); }
+.related { margin-top: 40px; }
+/* Closing panel: no grey rule above it, and the same space above and below (about 64px)
+   on the IR pages (2 Dec 2026). The content area already ends with 64px of padding. */
+.layout-bg { border-bottom: 0; }
+.page-end { margin-top: 0; }

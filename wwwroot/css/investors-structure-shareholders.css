@@ -357,8 +357,10 @@
     vertical-align: top;
     line-height: 1.4;
   }
+  /* No rule under the last row: the section divider (or the "See also" rule) below it
+     already closes the table, and two lines read as a double divider. */
   .doctable tbody tr:last-child td {
-    border-bottom: 1px solid var(--line);
+    border-bottom: 0;
   }
 
   .doctable .c-doc {
@@ -816,3 +818,14 @@
 /* <figure> keeps the browser's 40px side margins unless reset: the chart sat 80px narrower
    than its column and the legend note was clipped on phones */
 .gs { margin-left: 0; margin-right: 0; }
+
+/* Even spacing around section dividers and the "See also" rule: about 40px of space
+   above and below each line on the IR pages (2 Dec 2026). The h2 sits 14px into its
+   section, so 26px of margin gives 40px below the divider. */
+section.doc { padding-bottom: 40px; margin-bottom: 26px; }
+section.doc:last-child { margin-bottom: 0; padding-bottom: var(--s-4); }
+.related { margin-top: 40px; }
+/* Closing panel: no grey rule above it, and the same space above and below (about 64px)
+   on the IR pages (2 Dec 2026). The content area already ends with 64px of padding. */
+.layout-bg { border-bottom: 0; }
+.page-end { margin-top: 0; }

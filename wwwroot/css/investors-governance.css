@@ -328,6 +328,9 @@
     border-bottom: 1px solid var(--line);
     vertical-align: top; line-height: 1.4;
   }
+  /* No rule under the last row: the divider below (section rule or "See also") already closes it,
+     and two lines read as a double divider (2 Dec 2026). */
+  .doctable tbody tr:last-child td { border-bottom: 0; }
   .doctable .c-doc { color: var(--ink); padding-left: var(--s-4); }
   .doctable .c-doc a {
     color: var(--ink); font-weight: 500; text-decoration: none; letter-spacing: -0.005em;
@@ -508,3 +511,14 @@
 }
 .sectionnav .footer-link a:hover,
 .sidenav .footer-link a:hover { color: var(--hana-blue-deep); border-bottom-color: var(--hana-blue); background: none; }
+
+/* Even spacing around section dividers and the "See also" rule: about 40px of space
+   above and below each line on the IR pages (2 Dec 2026). The h2 sits 14px into its
+   section, so 26px of margin gives 40px below the divider. */
+section.doc { padding-bottom: 40px; margin-bottom: 26px; }
+section.doc:last-child { margin-bottom: 0; padding-bottom: var(--s-4); }
+.related { margin-top: 40px; }
+/* Closing panel: no grey rule above it, and the same space above and below (about 64px)
+   on the IR pages (2 Dec 2026). The content area already ends with 64px of padding. */
+.layout-bg { border-bottom: 0; }
+.page-end { margin-top: 0; }
