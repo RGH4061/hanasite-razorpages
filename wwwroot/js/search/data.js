@@ -217,7 +217,7 @@ const CERTS = [
   sites:[
    {s:"ayt",num:"TH06/3318 IATF0534357",body:"SGS"},
    {s:"lpn",num:"TH10/5266.01 · TH10/5266.02",body:"SGS"},
-   {s:"jx",num:"CN038585-IATF / 430177",body:"Bureau Veritas"},
+   {s:"jx",num:"CN052049-IATF / 0545089",body:"Bureau Veritas"},
    {s:"kk",num:"—",body:"—"},
    {s:"oh",num:"—",body:"—"}]},
 
@@ -226,21 +226,21 @@ const CERTS = [
   sites:[
    {s:"ayt",num:"TH21/14373",body:"SGS"},
    {s:"lpn",num:"TH10/5267 · TH18/11250",body:"SGS"},
-   {s:"jx",num:"CNBJ314315-U",body:"Bureau Veritas"},
+   {s:"jx",num:"CN051400",body:"Bureau Veritas"},
    {s:"kk",num:"TAQ24527",body:"Best ISO"},
    {s:"oh",num:"C0865043-IS2",body:"NSF-ISR"}]},
 
  {id:"ISO 14001", full:"ISO 14001:2015", scope:"Environmental management",
   alias:"14001 environmental",
   sites:[
-   {s:"ayt",num:"TH016510",body:"Bureau Veritas"},
+   {s:"ayt",num:"TH022782",body:"Bureau Veritas"},
    {s:"lpn",num:"TH08/1526 · TH15/9027",body:"SGS"},
    {s:"jx",num:"3148-2006-AE-RGC-RvA",body:"DNV"}]},
 
  {id:"ISO 45001", full:"ISO 45001:2018", scope:"Occupational health and safety",
   alias:"45001 health safety",
   sites:[
-   {s:"ayt",num:"TH018896",body:"Bureau Veritas"},
+   {s:"ayt",num:"TH025308",body:"Bureau Veritas"},
    {s:"lpn",num:"TH08/1527 · TH15/9028",body:"SGS"},
    {s:"jx",num:"185471-2015-ASA-RGC-RvA",body:"DNV"}]},
 

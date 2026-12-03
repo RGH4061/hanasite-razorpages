@@ -25,8 +25,8 @@
         { "name": "", "certs": [
           { "std": "iso9001", "body": "SGS", "number": "TH21/14373", "doc": 848, "logo": "/images/certifications/ayutthaya-iso9001.webp" },
           { "std": "iatf", "body": "SGS", "number": "TH06/3318 IATF0534357", "doc": 849, "logo": "/images/certifications/ayutthaya-iatf.webp" },
-          { "std": "iso14001", "body": "Bureau Veritas", "number": "TH016510", "doc": 850, "logo": "/images/certifications/ayutthaya-iso14001.webp" },
-          { "std": "iso45001", "body": "Bureau Veritas", "number": "TH018896", "doc": 851, "logo": "/images/certifications/ayutthaya-iso45001.webp" },
+          { "std": "iso14001", "body": "Bureau Veritas", "number": "TH022782", "doc": 850, "logo": "/images/certifications/ayutthaya-iso14001.webp" },
+          { "std": "iso45001", "body": "Bureau Veritas", "number": "TH025308", "doc": 851, "logo": "/images/certifications/ayutthaya-iso45001.webp" },
           { "std": "esd", "body": "SGS", "number": "TH18/11154", "doc": 852, "logo": "/images/certifications/ayutthaya-esd.webp" },
           { "std": "iso27001", "body": "Bureau Veritas", "number": "TH025675", "doc": 853, "logo": "/images/certifications/ayutthaya-iso27001.webp" },
           { "std": "iso13485", "body": "SGS", "number": "TH21/14457", "doc": 1346, "logo": "/images/certifications/ayutthaya-iso13485.webp" },
@@ -61,8 +61,8 @@
       "location": "/locations/jiaxing", "page": "/locations/jiaxing/certifications",
       "sites": [
         { "name": "", "certs": [
-          { "std": "iso9001", "body": "Bureau Veritas", "number": "CNBJ314315-U", "doc": 869, "logo": "/images/certifications/jiaxing-iso9001.webp" },
-          { "std": "iatf", "body": "Bureau Veritas", "number": "CN038585-IATF / 430177", "doc": 870, "logo": "/images/certifications/jiaxing-iatf.webp" },
+          { "std": "iso9001", "body": "Bureau Veritas", "number": "CN051400", "doc": 869, "logo": "/images/certifications/jiaxing-iso9001.webp" },
+          { "std": "iatf", "body": "Bureau Veritas", "number": "CN052049-IATF / 0545089", "doc": 870, "logo": "/images/certifications/jiaxing-iatf.webp" },
           { "std": "iso13485", "body": "DNV", "number": "249057-2017-AQ-RGC-NA-PS", "doc": 871, "logo": "/images/certifications/jiaxing-iso13485.webp" },
           { "std": "iso14001", "body": "DNV", "number": "3148-2006-AE-RGC-RvA", "doc": 872, "logo": "/images/certifications/jiaxing-iso14001.webp" },
           { "std": "iso45001", "body": "DNV", "number": "185471-2015-ASA-RGC-RvA", "doc": 873, "logo": "/images/certifications/jiaxing-iso45001.webp" },
