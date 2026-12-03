@@ -10,7 +10,7 @@ What changed in the Razor Pages site, newest first. Moved here from README.md on
 - **Links kept** — the header link (EN and TH, and the phone menu foot) and the `/sitemap` page entry stay and lead to the coming-soon page. No footer or homepage link pointed to Insights. Site search does not index Insights.
 - **Thai** — `/th/insights` shows the panel in English until the Thai lines are translated: "Coming soon", "Articles coming soon", the paragraph, and the three link titles and descriptions.
 - **To switch Insights back on** — set `InsightsLive` to `true` in `Services/SiteFlags.cs` and restart the server; re-add `- [Insights](https://www.hanagroup.com/insights): process explainers and industry commentary.` under "## Company" in `wwwroot/llms.txt`; check that `ARTICLES` in `js/insights-hub.js` and the `<noscript>` list in `Pages/Insights/Index.cshtml` hold only finished articles. The same steps are in the comments at the top of both files.
-- **HTML preview** — not yet republished. The preview keeps its own `js/insights-hub.js` (`KEEP_HTML_JS` in `publish-preview.py`) and has no server-side redirect, so the article .html files need handling when the preview is next published.
+- **HTML preview** — published 3 Dec 2026 (HTML 12db8dd). A static host cannot redirect, so the publish follows the 302 and each article file under `insights/` holds the coming-soon page. When Insights is switched back on, the next publish restores the articles; the preview keeps its own `js/insights-hub.js` (`KEEP_HTML_JS` in `publish-preview.py`), which then needs porting by hand.
 
 ## Earlier changes (26 Nov 2026 — Contact email source tag)
 
