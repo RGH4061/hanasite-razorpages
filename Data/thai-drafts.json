@@ -249,7 +249,7 @@
         "An NDA is signed before CAD, BOM or other design information is shared. Customer IP is also secured under ISO 27001.": "Hana จะจัดทำข้อตกลงไม่เปิดเผยข้อมูล (NDA) ก่อนที่ลูกค้าจะส่งข้อมูล CAD, BOM หรือข้อมูลการออกแบบอื่น ๆ นอกจากนี้ ทรัพย์สินทางปัญญาของลูกค้ายังได้รับการรักษาความปลอดภัยภายใต้มาตรฐาน ISO 27001"
       }
     },
-    "/capabilities/dfx-jdm/jdm": {
+    "/capabilities/dfx-jdm/joint-development-manufacturing": {
       "h1": {
         "en": "Joint Development Model (JDM)",
         "th": "รูปแบบความร่วมมือในการพัฒนาผลิตภัณฑ์ร่วมกัน (Joint Development Model: JDM)",
@@ -311,7 +311,7 @@
         "No fixed program size is specified. JDM is most relevant where product and manufacturing decisions are closely connected and both parties expect an ongoing engineering relationship.": "ไม่จำกัดขนาดของโครงการ โดย JDM เหมาะอย่างยิ่งสำหรับโครงการที่การตัดสินใจด้านการออกแบบผลิตภัณฑ์และกระบวนการผลิตมีความเชื่อมโยงกันอย่างใกล้ชิด และทั้งสองฝ่ายคาดหวังที่จะทำงานร่วมกันด้านวิศวกรรมอย่างต่อเนื่อง"
       }
     },
-    "/capabilities/dfx-jdm/npi": {
+    "/capabilities/dfx-jdm/new-product-introduction": {
       "h1": {
         "en": "New Product Introduction (NPI)",
         "th": "การนำผลิตภัณฑ์ใหม่เข้าสู่กระบวนการผลิต (New Product Introduction: NPI)",
@@ -1142,7 +1142,7 @@
         "Capability overview": "ภาพรวมขีดความสามารถด้านการผลิต (Capability Overview)"
       }
     },
-    "/capabilities/pcba-box-build/cob-assembly": {
+    "/capabilities/pcba-box-build/chip-on-board": {
       "h1": {
         "en": "Chip-on-board assembly",
         "th": "การประกอบชิปบนแผงวงจรโดยตรง (chip-on-board: COB)",
@@ -1264,7 +1264,7 @@
         "Customer IP is protected under ISO 27001. Hana also operates dedicated medical and automotive assembly lines within fully ESD-controlled facilities.": "ข้อมูลและทรัพย์สินทางปัญญาของลูกค้า ได้รับการคุ้มครองภายใต้มาตรฐาน ISO 27001 นอกจากนี้ Hana ยังมีสายการผลิตเฉพาะสำหรับผลิตภัณฑ์ทางการแพทย์และยานยนต์ โดยดำเนินงานภายในโรงงานที่มีระบบควบคุมไฟฟ้าสถิต (ESD) อย่างครบถ้วน"
       }
     },
-    "/capabilities/rfid-smart-tags": {
+    "/capabilities/rfid": {
       "h1": {
         "en": "RFID manufacturing and design",
         "th": "การผลิตและการออกแบบ RFID",
@@ -1714,7 +1714,7 @@
       "title": "บริการการผลิตอุปกรณ์อิเล็กทรอนิกส์สำหรับยานยนต์",
       "description": "Hana คือผู้ผลิตชิ้นส่วนอิเล็กทรอนิกส์ยานยนต์ (Automotive Electronics) ระดับสากล ครอบคลุมผลิตภัณฑ์ที่หลากหลาย ตั้งแต่ชุดประกอบเซนเซอร์อัจฉริยะ…"
     },
-    "/markets/automotive/automotive-pcba": {
+    "/markets/automotive/pcba": {
       "h1": {
         "en": "Automotive PCBA on IATF 16949 qualified lines",
         "th": "สายการผลิต PCBA สำหรับอุตสาหกรรมยานยนต์ที่ผ่านการรับรองมาตรฐานสากล IATF 16949",
@@ -1770,7 +1770,7 @@
       "title": "เซนเซอร์อัจฉริยะสำหรับระบบช่วยเหลือผู้ขับขี่ (ADAS) และระบบตรวจจับภายในห้องโดยสาร (In-Cabin Sensing)",
       "description": "Hana ประกอบแพ็กเกจเซนเซอร์ MEMS เซนเซอร์เชิงแสง และเซนเซอร์ยานยนต์ที่เกี่ยวข้อง สำหรับระบบช่วยเหลือผู้ขับขี่ขั้นสูง (ADAS) LiDAR การวัดความดัน…"
     },
-    "/markets/consumer": {
+    "/markets/consumer-electronics": {
       "h1": {
         "en": "Consumer Electronics Manufacturing and Sensor Packaging",
         "th": "การผลิตผลิตภัณฑ์อิเล็กทรอนิกส์สำหรับผู้บริโภคและแพ็กเกจเซนเซอร์",
@@ -1784,7 +1784,7 @@
       "title": "การผลิตผลิตภัณฑ์อิเล็กทรอนิกส์สำหรับผู้บริโภคและแพ็กเกจเซนเซอร์",
       "description": "Hana ผลิตแพ็กเกจเซนเซอร์ ชุดประกอบเซนเซอร์ขนาดจิ๋ว PCBA ปริมาณสูง และโมดูลอิเล็กทรอนิกส์ที่ใช้ในสมาร์ทโฟน อุปกรณ์สวมใส่ (wearables)…"
     },
-    "/markets/consumer/smt-sensors": {
+    "/markets/consumer-electronics/smt-sensors": {
       "h1": {
         "en": "PCBA and sensor packaging for consumer electronics",
         "th": "การประกอบ PCBA และแพ็กเกจเซนเซอร์ในผลิตภัณฑ์อิเล็กทรอนิกส์สำหรับผู้บริโภค",
@@ -1798,7 +1798,7 @@
       "title": "การประกอบ PCBA และแพ็กเกจเซนเซอร์ในผลิตภัณฑ์อิเล็กทรอนิกส์สำหรับผู้บริโภค",
       "description": "Hana ประกอบ PCBA ความหนาแน่นสูงสำหรับผลิตภัณฑ์ผู้บริโภคและชุดประกอบเซนเซอร์ขนาดจิ๋วบนสายการผลิต SMT ระยะละเอียด (fine-pitch) โดยมีการตรวจสอบตลอดกระบวนการ…"
     },
-    "/markets/consumer/wireless-charging": {
+    "/markets/consumer-electronics/wireless-charging": {
       "h1": {
         "en": "Wireless charging module assembly",
         "th": "การประกอบโมดูลชาร์จแบบไร้สาย",

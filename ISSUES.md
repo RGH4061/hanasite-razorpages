@@ -251,7 +251,7 @@ A screenshot or the prototype filename it should match is ideal but not required
 
 ### 3 Dec 2026 — redirects from the old site built in
 
-- **For the developer / KSC:** the redirect list is `Data/redirects.json` (85 entries), read by
+- **For the developer / KSC:** the redirect list is `Data/redirects.json` (93 entries since the 3 Dec page renames), read by
   `Services/Redirects.cs`; `Program.cs` keeps the matching code and the trailing-slash rule. Deploy
   the JSON file with the site. Redirects run inside the app, so IIS / Plesk needs no URL Rewrite
   rules for them. Do not add an IIS rule that lowercases addresses or strips slashes as well: it

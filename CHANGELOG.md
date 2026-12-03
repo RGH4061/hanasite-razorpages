@@ -2,7 +2,21 @@
 
 What changed in the Razor Pages site, newest first. Moved here from README.md on 26 Oct 2026, wording unchanged.
 
-## Latest changes (3 Dec 2026 — redirects from the old site)
+## Latest changes (3 Dec 2026 — eight page addresses renamed)
+
+- **Addresses now match the SEO master's URL Structure tab** (task T34; Rupert, 3 Dec 2026). Only the `@page` routes changed; the page files keep their names.
+  - `/markets/consumer` → `/markets/consumer-electronics`, and its two sub-pages (`/smt-sensors`, `/wireless-charging`)
+  - `/markets/automotive/automotive-pcba` → `/markets/automotive/pcba`
+  - `/capabilities/pcba-box-build/cob-assembly` → `/capabilities/pcba-box-build/chip-on-board`
+  - `/capabilities/rfid-smart-tags` → `/capabilities/rfid`
+  - `/capabilities/dfx-jdm/jdm` → `/capabilities/dfx-jdm/joint-development-manufacturing`
+  - `/capabilities/dfx-jdm/npi` → `/capabilities/dfx-jdm/new-product-introduction`
+- **Updated with them** — 141 references in 51 files: header and footer (EN and TH), sidebars, hub and homepage cards, plant pages, the site map page, `Seo.cs` breadcrumb labels, `Data/thai-drafts.json` keys (the Thai pages follow at `/th/…`), `js/site-search.js`, `js/insights-hub.js`, `js/automotive-cutaway.js` and `wwwroot/llms.txt`. `js/page-refs.js` keeps each page's contact code (C06, C07, C28, C30, M05, M09–M11). Internal identifiers (`CapSlug`, sidebar group keys) and image filenames are unchanged.
+- **Redirects** — a 301 from each old address, added to the Redirect Map and `Data/redirects.json` (now 93 redirects). The old Thai addresses have no redirect: they were only ever on staging and the preview.
+- **HTML preview** — `publish-preview.py` keeps the five old preview filenames for the renamed Capabilities and Automotive pages, so preview links already shared still open (the Consumer Electronics pages already had their new names as filenames). The preview's own `js/site-search.js` and `js/insights-hub.js` link by filename, so the publish script's "port by hand" note needs no action for this change.
+- **Checked on the local build** — the eight pages and their Thai versions return 200 with matching canonical and hreflang tags and breadcrumbs, and are in `sitemap.xml`; the old addresses are not. All 93 redirects pass (279 checks), and no internal link on the 217 sitemap pages redirects or fails.
+
+## Earlier changes (3 Dec 2026 — redirects from the old site)
 
 - **85 permanent (301) redirects** — the list moves out of `Program.cs` into `Data/redirects.json`, read by the new `Services/Redirects.cs` (re-read when the file changes, like the certificate register). It is generated from the rebuilt Redirect Map tab of the SEO master workbook (`5. Website Redesign/tools/redirects-to-json.py`, which refuses to write a list with a loop, a chain or a repeated row). It covers 71 old www.hanagroup.com addresses confirmed live on 3 Dec 2026 (`/Home`, `/AboutUs/*`, `/Contact*`, `/Career*`, `/Investor/*`, `/Manufacturing/*`) and 14 new-site addresses retired during the rebuild: the 12 that were in `Program.cs` before, plus `/why-hana` and `/capabilities/osat/die-attach-wire-bond`.
 - **Matching** — case is ignored and so is a trailing slash. `/Career/Plant?name=ayt` (and bkk, jx, kk, lpn, ohio) matches on the `name` value too. Old query parameters (`?id=`, `?itemNo=`, `?subId=`) are dropped; tracking parameters (`utm_*`, `gclid`, `fbclid`, `msclkid`) are kept. Every redirect reaches the final page in one step.

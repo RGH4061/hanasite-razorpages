@@ -367,6 +367,16 @@
       "group": "Locations"
     },
     {
+      "from": "/capabilities/dfx-jdm/jdm",
+      "to": "/capabilities/dfx-jdm/joint-development-manufacturing",
+      "group": "Retired during rebuild"
+    },
+    {
+      "from": "/capabilities/dfx-jdm/npi",
+      "to": "/capabilities/dfx-jdm/new-product-introduction",
+      "group": "Retired during rebuild"
+    },
+    {
       "from": "/capabilities/microelectronic-assembly/flip-chip-micro",
       "to": "/capabilities/microelectronic-assembly/precision-flip-chip",
       "group": "Retired during rebuild"
@@ -374,6 +384,16 @@
     {
       "from": "/capabilities/osat/die-attach-wire-bond",
       "to": "/capabilities/osat/flip-chip",
+      "group": "Retired during rebuild"
+    },
+    {
+      "from": "/capabilities/pcba-box-build/cob-assembly",
+      "to": "/capabilities/pcba-box-build/chip-on-board",
+      "group": "Retired during rebuild"
+    },
+    {
+      "from": "/capabilities/rfid-smart-tags",
+      "to": "/capabilities/rfid",
       "group": "Retired during rebuild"
     },
     {
@@ -392,8 +412,28 @@
       "group": "Retired during rebuild"
     },
     {
+      "from": "/markets/automotive/automotive-pcba",
+      "to": "/markets/automotive/pcba",
+      "group": "Retired during rebuild"
+    },
+    {
       "from": "/markets/automotive/rfid-tire-tags",
       "to": "/markets/rfid/rfid-tire-tags",
+      "group": "Retired during rebuild"
+    },
+    {
+      "from": "/markets/consumer",
+      "to": "/markets/consumer-electronics",
+      "group": "Retired during rebuild"
+    },
+    {
+      "from": "/markets/consumer/smt-sensors",
+      "to": "/markets/consumer-electronics/smt-sensors",
+      "group": "Retired during rebuild"
+    },
+    {
+      "from": "/markets/consumer/wireless-charging",
+      "to": "/markets/consumer-electronics/wireless-charging",
       "group": "Retired during rebuild"
     },
     {

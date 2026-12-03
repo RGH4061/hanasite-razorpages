@@ -76,7 +76,7 @@ public static class Seo
         ["/markets"] = "Markets",
         ["/markets/access-control"] = "Access Control",
         ["/markets/automotive"] = "Automotive",
-        ["/markets/consumer"] = "Consumer Electronics",
+        ["/markets/consumer-electronics"] = "Consumer Electronics",
         ["/markets/data-centers"] = "Data Centers",
         ["/markets/industrial-iot"] = "Industrial & IoT",
         ["/markets/medical"] = "Medical",

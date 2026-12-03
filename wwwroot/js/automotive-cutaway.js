@@ -10,9 +10,9 @@
   // Each family's product page. The address is taken from the matching product card on the page,
   // so it stays correct after publishing to the static preview (where links are rewritten to
   // flat .html files); the Razor route is the fallback.
-  var SLUGS = { '1': 'power-modules', '2': 'automotive-pcba', '3': 'led-lighting',
+  var SLUGS = { '1': 'power-modules', '2': 'pcba', '3': 'led-lighting',
                 '4': 'rfid-tire-tags', '5': 'sensor-assembly' };
-  var ROUTES = { '1': '/markets/automotive/power-modules', '2': '/markets/automotive/automotive-pcba',
+  var ROUTES = { '1': '/markets/automotive/power-modules', '2': '/markets/automotive/pcba',
                  '3': '/markets/automotive/led-lighting', '4': '/markets/rfid/rfid-tire-tags',
                  '5': '/markets/automotive/sensor-assembly' };
   function productHref(n) {
