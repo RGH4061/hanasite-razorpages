@@ -153,7 +153,8 @@ details.cf-acc-item[open] > summary .cf-acc-chevron { transform: rotate(180deg);
   .ch-hero .ch-hero-inner { grid-template-columns: 1fr; gap: 32px; }
   .ch-hero-text .cf-hero-sub { max-width: none; }
   .ch-hero-text { padding-bottom: 0; }
-  .ch-bar-grid { grid-template-columns: 1fr; gap: 28px; }
+  /* minmax(0, …): the tab row must not widen the column past the screen */
+  .ch-bar-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
 @media (max-width: 560px) {
   .ch-hero .ch-hero-inner { padding-top: 44px; padding-bottom: 0; gap: 26px; }
@@ -169,6 +170,11 @@ details.cf-acc-item[open] > summary .cf-acc-chevron { transform: rotate(180deg);
   .ch-tablist [role="tab"] { padding: 13px 8px 11px; }
   .ch-panel { padding: 20px 18px 18px; }
   .ch-panel .ch-btn { width: 100%; }
+}
+/* phones: the five tabs fit the card without sideways scrolling */
+@media (max-width: 420px) {
+  .ch-tablist { padding: 0 4px; }
+  .ch-tablist [role="tab"] { padding: 13px 4px 11px; font-size: 13px; }
 }
 
 /* Link button under an office (Hana Technologies → Hana RFID contact page), 17 Nov 2026 */
