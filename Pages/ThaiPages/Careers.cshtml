@@ -728,7 +728,7 @@
 
 <div class="story-lightbox" id="story-lightbox" role="dialog" aria-modal="true" aria-label="Expanded story photo">
   <button class="story-lightbox-close" type="button" aria-label="ปิด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-  <img alt="Expanded story photo" src="" />
+  <img alt="Expanded story photo" />
 </div>
 
 @section Scripts {
@@ -794,7 +794,7 @@ window.CAREERS_L10N = { roles: ' ตำแหน่ง', cards: {
       if(!lb) return;
       var img = lb.querySelector('img');
       function open(src){ img.src = src; lb.classList.add('open'); }
-      function close(){ lb.classList.remove('open'); img.src=''; }
+      function close(){ lb.classList.remove('open'); img.removeAttribute('src'); }
       document.querySelectorAll('.story-photo .zoom-btn').forEach(function(b){
         b.addEventListener('click', function(){ open(b.getAttribute('data-full')); });
       });
