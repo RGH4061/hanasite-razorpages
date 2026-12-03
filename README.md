@@ -28,7 +28,8 @@ Run it from the repo root, then browse to the address it prints. Static assets (
 ```
 HanaSite.csproj          net8.0 web project
 Directory.Build.props    keeps docs/ out of the build (read the comment inside)
-Program.cs               minimal Razor Pages host + redirects for retired pages
+Program.cs               minimal Razor Pages host + redirect and trailing-slash rules
+Data/                    JSON data: redirects, certifications, careers jobs, Thai drafts
 Services/                C# helpers (Seo.cs: titles, meta tags, sitemap)
 Pages/
   _ViewStart.cshtml      applies _Layout to every page

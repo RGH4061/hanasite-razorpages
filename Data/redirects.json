@@ -1,0 +1,430 @@
+{
+  "_about": "Permanent (301) redirects: old hanagroup.com addresses and pages retired during the rebuild, each with the page that replaced it. Generated from the Redirect Map tab of the SEO master workbook (3 Dec 2026). Read by Services/Redirects.cs; the file is re-read when it changes. A \"from\" matches case-insensitively, with or without a trailing slash; one with ?name=value also needs that query value. Program.cs adds one site-wide rule: an address ending in / goes to the same address without it.",
+  "redirects": [
+    {
+      "from": "/Home",
+      "to": "/",
+      "group": "Home"
+    },
+    {
+      "from": "/Home/Index",
+      "to": "/",
+      "group": "Home"
+    },
+    {
+      "from": "/index",
+      "to": "/",
+      "group": "Home"
+    },
+    {
+      "from": "/AboutUs/Awards",
+      "to": "/about/quality#recognition",
+      "group": "About"
+    },
+    {
+      "from": "/AboutUs/CodeOfConduct",
+      "to": "/investor-relations/governance",
+      "group": "About"
+    },
+    {
+      "from": "/AboutUs/CompanyProfile",
+      "to": "/about",
+      "group": "About"
+    },
+    {
+      "from": "/AboutUs/Directors",
+      "to": "/about/leadership#board-of-directors",
+      "group": "About"
+    },
+    {
+      "from": "/AboutUs/Executives",
+      "to": "/about/leadership#executive-team",
+      "group": "About"
+    },
+    {
+      "from": "/AboutUs/History",
+      "to": "/about/history",
+      "group": "About"
+    },
+    {
+      "from": "/AboutUs/ManagementStructure",
+      "to": "/investor-relations/governance",
+      "group": "About"
+    },
+    {
+      "from": "/AboutUs/Privacy",
+      "to": "/privacy-policy",
+      "group": "About"
+    },
+    {
+      "from": "/AboutUs/VisionMission",
+      "to": "/about#wh-vm",
+      "group": "About"
+    },
+    {
+      "from": "/Contact",
+      "to": "/contact",
+      "group": "Contact"
+    },
+    {
+      "from": "/Contact/AnomContact",
+      "to": "/contact/anonymous",
+      "group": "Contact"
+    },
+    {
+      "from": "/Contact/Index",
+      "to": "/contact",
+      "group": "Contact"
+    },
+    {
+      "from": "/contact/rfq",
+      "to": "/contact#sales",
+      "group": "Contact"
+    },
+    {
+      "from": "/Career",
+      "to": "/careers",
+      "group": "Careers"
+    },
+    {
+      "from": "/Career/Index",
+      "to": "/careers",
+      "group": "Careers"
+    },
+    {
+      "from": "/Career/JobDetail",
+      "to": "/careers",
+      "group": "Careers"
+    },
+    {
+      "from": "/Career/Knowus",
+      "to": "/careers/stories",
+      "group": "Careers"
+    },
+    {
+      "from": "/Career/Plant?name=ayt",
+      "to": "/careers",
+      "group": "Careers"
+    },
+    {
+      "from": "/Career/Plant?name=bkk",
+      "to": "/careers",
+      "group": "Careers"
+    },
+    {
+      "from": "/Career/Plant?name=jx",
+      "to": "/careers",
+      "group": "Careers"
+    },
+    {
+      "from": "/Career/Plant?name=kk",
+      "to": "/careers",
+      "group": "Careers"
+    },
+    {
+      "from": "/Career/Plant?name=lpn",
+      "to": "/careers",
+      "group": "Careers"
+    },
+    {
+      "from": "/Career/Plant?name=ohio",
+      "to": "/careers",
+      "group": "Careers"
+    },
+    {
+      "from": "/Career/Search",
+      "to": "/careers",
+      "group": "Careers"
+    },
+    {
+      "from": "/Investor/Annual",
+      "to": "/investor-relations/annual#annual-report",
+      "group": "Investor Relations"
+    },
+    {
+      "from": "/Investor/AntiCorruption",
+      "to": "/investor-relations/governance#anti-corruption",
+      "group": "Investor Relations"
+    },
+    {
+      "from": "/Investor/Article",
+      "to": "/investor-relations/governance#articles-of-association",
+      "group": "Investor Relations"
+    },
+    {
+      "from": "/Investor/CGrelated",
+      "to": "/investor-relations/governance#cg-policies",
+      "group": "Investor Relations"
+    },
+    {
+      "from": "/Investor/Charters",
+      "to": "/investor-relations/governance#charters",
+      "group": "Investor Relations"
+    },
+    {
+      "from": "/Investor/FinancialInfo",
+      "to": "/investor-relations/news#financial-data",
+      "group": "Investor Relations"
+    },
+    {
+      "from": "/Investor/GroupStructure",
+      "to": "/investor-relations/structure#group-structure",
+      "group": "Investor Relations"
+    },
+    {
+      "from": "/Investor/IRContact",
+      "to": "/investor-relations/contact",
+      "group": "Investor Relations"
+    },
+    {
+      "from": "/Investor/PressReleases",
+      "to": "/investor-relations/news#press-releases",
+      "group": "Investor Relations"
+    },
+    {
+      "from": "/Investor/Report",
+      "to": "/investor-relations/annual#annual-report",
+      "group": "Investor Relations"
+    },
+    {
+      "from": "/Investor/SETNews",
+      "to": "/investor-relations/news#set-news",
+      "group": "Investor Relations"
+    },
+    {
+      "from": "/Investor/Shareholding",
+      "to": "/investor-relations/structure#major-shareholders",
+      "group": "Investor Relations"
+    },
+    {
+      "from": "/Investor/Stock",
+      "to": "/investor-relations",
+      "group": "Investor Relations"
+    },
+    {
+      "from": "/Investor/Sustainability",
+      "to": "/investor-relations/esg",
+      "group": "Investor Relations"
+    },
+    {
+      "from": "/Manufacturing/Ayt",
+      "to": "/locations/ayutthaya",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/AytProduct",
+      "to": "/locations/ayutthaya",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/AytQty",
+      "to": "/locations/ayutthaya/certifications",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/AytCsr",
+      "to": "/locations/ayutthaya/rba-csr-policy",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/AytCsrStd",
+      "to": "/locations/ayutthaya/rba-csr-policy#rba-csr-standard",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/AytNews",
+      "to": "/locations/ayutthaya",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/Activity",
+      "to": "/locations/ayutthaya",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/AytContact",
+      "to": "/contact",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/AytRequest",
+      "to": "/contact#sales",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/Lpn",
+      "to": "/locations/lamphun",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/LpnProduct",
+      "to": "/locations/lamphun",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/LpnQty",
+      "to": "/locations/lamphun/certifications",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/LpnNews",
+      "to": "/locations/lamphun",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/LpnContact",
+      "to": "/contact",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/LpnRequest",
+      "to": "/contact#sales",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/Jx",
+      "to": "/locations/jiaxing",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/JxProduct",
+      "to": "/locations/jiaxing",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/JxQty",
+      "to": "/locations/jiaxing/certifications",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/JxNews",
+      "to": "/locations/jiaxing",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/JxContact",
+      "to": "/contact",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/JxRequest",
+      "to": "/contact#sales",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/Kk",
+      "to": "/locations/koh-kong",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/KkProduct",
+      "to": "/locations/koh-kong",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/KkQty",
+      "to": "/locations/koh-kong/certifications",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/KkNews",
+      "to": "/locations/koh-kong",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/KkContact",
+      "to": "/contact",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/KkRequest",
+      "to": "/contact#sales",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/Ohio",
+      "to": "/locations/ohio",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/OhioQty",
+      "to": "/locations/ohio/certifications",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/OhioContact",
+      "to": "/contact",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/OhioRequest",
+      "to": "/contact#sales",
+      "group": "Locations"
+    },
+    {
+      "from": "/Manufacturing/Bkk",
+      "to": "/locations",
+      "group": "Locations"
+    },
+    {
+      "from": "/capabilities/microelectronic-assembly/flip-chip-micro",
+      "to": "/capabilities/microelectronic-assembly/precision-flip-chip",
+      "group": "Retired during rebuild"
+    },
+    {
+      "from": "/capabilities/osat/die-attach-wire-bond",
+      "to": "/capabilities/osat/flip-chip",
+      "group": "Retired during rebuild"
+    },
+    {
+      "from": "/capabilities/rfid-smart-tags/rfid-inlays",
+      "to": "/markets/rfid/rfid-tags-inlays",
+      "group": "Retired during rebuild"
+    },
+    {
+      "from": "/capabilities/rfid-smart-tags/rfid-tire-tags",
+      "to": "/markets/rfid/rfid-tire-tags",
+      "group": "Retired during rebuild"
+    },
+    {
+      "from": "/insights/commentary",
+      "to": "/insights",
+      "group": "Retired during rebuild"
+    },
+    {
+      "from": "/markets/automotive/rfid-tire-tags",
+      "to": "/markets/rfid/rfid-tire-tags",
+      "group": "Retired during rebuild"
+    },
+    {
+      "from": "/markets/industrial-iot/power-modules",
+      "to": "/markets/power-management#industrial",
+      "group": "Retired during rebuild"
+    },
+    {
+      "from": "/markets/industrial-iot/rfid-asset-tracking",
+      "to": "/markets/rfid/rfid-tags-inlays#asset-tracking",
+      "group": "Retired during rebuild"
+    },
+    {
+      "from": "/markets/optical-sensors/mems-sensors",
+      "to": "/capabilities/microelectronic-assembly/mems-sensor-assembly",
+      "group": "Retired during rebuild"
+    },
+    {
+      "from": "/markets/power-management/igbt-sic-modules",
+      "to": "/capabilities/osat/power-packages#power-modules",
+      "group": "Retired during rebuild"
+    },
+    {
+      "from": "/markets/power-management/power-discrete",
+      "to": "/capabilities/osat/power-packages#power-discretes",
+      "group": "Retired during rebuild"
+    },
+    {
+      "from": "/why-hana",
+      "to": "/about",
+      "group": "Retired during rebuild"
+    }
+  ]
+}

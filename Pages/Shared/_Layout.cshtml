@@ -26,12 +26,16 @@
       ~/css/hana-geo-motion.css + ~/js/hana-geo-motion.js   [data-hana-geo] Midnight strips (util bar, footer)
       ~/js/mega-menu.js           header hover mega-menus
       ~/js/mobile-nav.js          ≤900px compact bar + slide-in accordion
+      Google Tag Manager          live hosts only (Services/Analytics.cs)
 *@
 @using HanaSite.Services
 @using Microsoft.AspNetCore.Html
 @inject IEnumerable<Microsoft.AspNetCore.Routing.EndpointDataSource> EndpointSources
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 <!DOCTYPE html>
 @{
+    // Google Tag Manager container for this request, or null off the live hosts (Services/Analytics.cs).
+    var gtmId = Analytics.GtmIdFor(Context, Configuration);
     // Thai draft pages (Services/ThaiDrafts.cs): /th/<route> runs the English page with a Thai overlay.
     var requestPath = Seo.Normalize(Context.Request.Path.Value);
     var isThaiDraft = ThaiDrafts.TryGetForThaiPath(requestPath, out var draftEnPath, out var draftPage);
@@ -107,6 +111,11 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    @if (gtmId != null)
+    {
+        @* Google Tag Manager, as high in <head> as possible (Google's placement). *@
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','@gtmId');</script>
+    }
     <title>@fullTitle</title>
 
     <meta name="description" content="@description" />
@@ -152,6 +161,11 @@
     <script type="application/ld+json">@Html.Raw(seo.JsonLd)</script>
 </head>
 <body style="margin:0; background:#fff; font-family:var(--font-text); -webkit-font-smoothing:antialiased;">
+    @if (gtmId != null)
+    {
+        @* Google Tag Manager for visitors without JavaScript, straight after <body>. *@
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=@gtmId" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    }
 
     @if (lang == "th")
     {

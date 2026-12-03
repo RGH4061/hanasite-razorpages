@@ -15,6 +15,13 @@ A screenshot or the prototype filename it should match is ideal but not required
 
 ## Open
 
+- [ ] **Cookie consent for Google Tag Manager — decide before launch (3 Dec 2026).** GTM
+  (GTM-W64VWS6N, `Services/Analytics.cs`) loads on www.hanagroup.com, and the site has no consent
+  banner, so analytics cookies are set on the first page view. UK/EU rules and Thailand's PDPA
+  expect visitors to opt in to analytics cookies first. Usual fix: a consent banner wired to Google
+  Consent Mode v2, with the consent defaults set before the GTM script in `_Layout.cshtml`. The
+  "Managing cookies" section of `/cookie-policy` would then need to describe the banner. The old
+  site shows a cookie notice.
 - [ ] **Share price is static — go-live blocker (IR / Finance).** The header and footer show
   "฿24.50 +1.24%" on every page and never change; the IR hub panel shows 39.20 on the same page.
   Wire both to one live SET feed (or remove the figure) before launch.
@@ -242,6 +249,20 @@ A screenshot or the prototype filename it should match is ideal but not required
 
 ## Fixed
 
+### 3 Dec 2026 — redirects from the old site built in
+
+- **For the developer / KSC:** the redirect list is `Data/redirects.json` (85 entries), read by
+  `Services/Redirects.cs`; `Program.cs` keeps the matching code and the trailing-slash rule. Deploy
+  the JSON file with the site. Redirects run inside the app, so IIS / Plesk needs no URL Rewrite
+  rules for them. Do not add an IIS rule that lowercases addresses or strips slashes as well: it
+  would add a second hop.
+- **Still open (Task T35 in the SEO master):** 33 old document links of the form
+  `/File/ViewPDF?filename=/Files/…pdf` (annual reports 2008–2020, 56-1 reports, One Reports,
+  group structure, articles, anti-corruption, conflict minerals) work on the old site and return
+  404 on staging. They need the old `/File/ViewPDF` handler on the server, reading the same
+  `/Files` folder, or a redirect from each file to its `/File/ViewDoc/{id}` address.
+- Details and the test results are in CHANGELOG.md (3 Dec 2026).
+
 ### 3 Nov 2026 — flip chip throughput figures removed (Rupert's decision)
 
 - **`/capabilities/microelectronic-assembly/precision-flip-chip`:** the "Mounting time per shot"
@@ -362,7 +383,7 @@ step) and Consumer SMT & Sensor Assembly (meta description, intro, FAQ). The tec
 - **One tire-tag page.** `/markets/rfid/rfid-tire-tags` is the only tire-tag page. It absorbed
   the Automotive page's specifics (cure above 150°C, ISO 18000-63, antenna co-design FAQ) and the
   capability page's quality FAQ. Tire tags are built in Lamphun and Ohio only (Rupert, 22 Oct).
-- **Permanent (301) redirects, new in `Program.cs`** — the developer must keep this block:
+- **Permanent (301) redirects, new in `Program.cs`** (moved to `Data/redirects.json` on 3 Dec 2026):
   - `/capabilities/rfid-smart-tags/rfid-tire-tags` → `/markets/rfid/rfid-tire-tags`
   - `/capabilities/rfid-smart-tags/rfid-inlays` → `/markets/rfid/rfid-tags-inlays`
   - `/markets/automotive/rfid-tire-tags` → `/markets/rfid/rfid-tire-tags`

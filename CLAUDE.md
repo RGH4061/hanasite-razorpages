@@ -27,8 +27,8 @@ The ASP.NET Core 8 Razor Pages version of the Hana Microelectronics marketing si
 - Static asset paths use the `~/` prefix.
 - Design tokens live only in `wwwroot/css/_tokens.css`. No hard-coded colours elsewhere.
 - No React, JSX, npm or build step. Vanilla JS only, one small script per job.
-- No external CDNs for fonts or scripts; self-host in `wwwroot/`.
-- When a page is retired, add a permanent redirect in `Program.cs` and remove its links from the header, footer and sidebars.
+- No external CDNs for fonts or scripts; self-host in `wwwroot/`. The one exception is Google Tag Manager (`Services/Analytics.cs`), which Google serves only from its own domain.
+- When a page is retired, add a permanent redirect and remove its links from the header, footer and sidebars. Redirects live in `Data/redirects.json`, which is generated from the Redirect Map tab of the SEO master workbook by `5. Website Redesign/tools/redirects-to-json.py` (Hana EU workspace): add the row to the workbook and regenerate, so the next run does not drop a hand edit. `Program.cs` holds only the matching code and the site-wide trailing-slash rule.
 - Every English page with a Thai version (`Pages/ThaiPages/`) needs the same structural change in both.
 - Markets, Capabilities and Locations pages get their Thai version from `Data/thai-drafts.json` (`Services/ThaiDrafts.cs`), not from a copied page: `/th/<route>` runs the English page with a Thai H1, blurb, SEO title and description and Thai breadcrumb/sidebar labels. When you change the H1 or opening blurb of one of those pages, update its `"en"` and `"th"` in the JSON, or the Thai page shows that line in English. Check with `/th/<route>?review=1`.
 

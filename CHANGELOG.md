@@ -2,7 +2,16 @@
 
 What changed in the Razor Pages site, newest first. Moved here from README.md on 26 Oct 2026, wording unchanged.
 
-## Latest changes (3 Dec 2026 — Insights coming soon)
+## Latest changes (3 Dec 2026 — redirects from the old site)
+
+- **85 permanent (301) redirects** — the list moves out of `Program.cs` into `Data/redirects.json`, read by the new `Services/Redirects.cs` (re-read when the file changes, like the certificate register). It is generated from the rebuilt Redirect Map tab of the SEO master workbook (`5. Website Redesign/tools/redirects-to-json.py`, which refuses to write a list with a loop, a chain or a repeated row). It covers 71 old www.hanagroup.com addresses confirmed live on 3 Dec 2026 (`/Home`, `/AboutUs/*`, `/Contact*`, `/Career*`, `/Investor/*`, `/Manufacturing/*`) and 14 new-site addresses retired during the rebuild: the 12 that were in `Program.cs` before, plus `/why-hana` and `/capabilities/osat/die-attach-wire-bond`.
+- **Matching** — case is ignored and so is a trailing slash. `/Career/Plant?name=ayt` (and bkk, jx, kk, lpn, ohio) matches on the `name` value too. Old query parameters (`?id=`, `?itemNo=`, `?subId=`) are dropped; tracking parameters (`utm_*`, `gclid`, `fbclid`, `msclkid`) are kept. Every redirect reaches the final page in one step.
+- **`/Contact` → `/contact`** — the old Contact address differs from the new one only in case. The redirect is skipped when the address asked for is already the target, so `/contact` loads normally and `/Contact` redirects.
+- **Trailing slash** — `Program.cs` now 301s any address ending in `/` to the same address without it, keeping the query (GET and HEAD only; the homepage `/` is excluded). Before, only addresses on the redirect list ignored the slash.
+- **Checked on the local build** — every list entry as written, with a trailing slash and in capitals (255 checks): one 301 to the expected address, which returns 200 with its `#section` present. Edge cases (tracking parameters, unknown `?name=` values, `/th/`, static files, the 404 page, `//` addresses, POST, the Insights 302) behave as intended. No internal link on the 217 sitemap pages redirects.
+- **Not covered** — old document links of the form `/File/ViewPDF?filename=/Files/…` (33 live files) need a handler on the server, not a redirect (see ISSUES.md). PHP-era addresses (`*.php`, gone since 2022) are left out on purpose.
+
+## Earlier changes (3 Dec 2026 — Insights coming soon)
 
 - **Insights launches as a coming-soon section** — no articles are ready for launch (Rupert, 3 Dec 2026). One switch, `SiteFlags.InsightsLive` in the new `Services/SiteFlags.cs`, is set to `false`. While it is off, `/insights` and `/th/insights` keep the hero, breadcrumb and contact band, and show an "Articles coming soon" panel with links to Capabilities, Markets and Locations in place of the featured article, updates box, filters and card grid. `js/insights-hub.js` and the Blog JSON-LD are not loaded.
 - **Articles unreachable** — `Program.cs` redirects every address below `/insights/` (and `/th/insights/`) to the coming-soon page with a temporary 302, so the six commentary drafts and the automotive PCBA draft cannot be opened and nothing caches the redirect. The page files stay in `Pages/Insights/`.
@@ -11,6 +20,14 @@ What changed in the Razor Pages site, newest first. Moved here from README.md on
 - **Thai** — `/th/insights` shows the panel in English until the Thai lines are translated: "Coming soon", "Articles coming soon", the paragraph, and the three link titles and descriptions.
 - **To switch Insights back on** — set `InsightsLive` to `true` in `Services/SiteFlags.cs` and restart the server; re-add `- [Insights](https://www.hanagroup.com/insights): process explainers and industry commentary.` under "## Company" in `wwwroot/llms.txt`; check that `ARTICLES` in `js/insights-hub.js` and the `<noscript>` list in `Pages/Insights/Index.cshtml` hold only finished articles. The same steps are in the comments at the top of both files.
 - **HTML preview** — published 3 Dec 2026 (HTML 12db8dd). A static host cannot redirect, so the publish follows the 302 and each article file under `insights/` holds the coming-soon page. When Insights is switched back on, the next publish restores the articles; the preview keeps its own `js/insights-hub.js` (`KEEP_HTML_JS` in `publish-preview.py`), which then needs porting by hand.
+
+## Earlier changes (3 Dec 2026 — Google Tag Manager)
+
+- **Google Tag Manager on the live site** — `Pages/Shared/_Layout.cshtml` now loads GTM container GTM-W64VWS6N, the container the old www.hanagroup.com uses, so Google Analytics history carries on after the switch. The script sits straight after the viewport meta tag and the `<noscript>` iframe straight after `<body>`, as Google specifies. Every page uses this layout, so English and Thai pages, Insights articles and the error pages are covered.
+- **Live hosts only** — `Services/Analytics.cs` renders the snippet only when the request's host is www.hanagroup.com or hanagroup.com. Localhost, the HTML preview and staging.hanagroup.com do not load it, so test visits stay out of the live reports. To test tags on staging, add its host in configuration (`Analytics__Hosts__0=staging.hanagroup.com`, or an `Analytics:Hosts` list in appsettings.json); configured hosts are added to the two live hosts, and `"*"` allows any host. `Analytics:GtmContainerId` changes the container, and an empty value turns GTM off.
+- **For IT** — if the live server sits behind a proxy that rewrites the Host header, the host check will not match and GTM will not load: set `Analytics:Hosts` to `"*"` there. After go-live, view the source of any page on www.hanagroup.com and check that it contains GTM-W64VWS6N.
+- **Exception to the self-hosting rule** — GTM loads from googletagmanager.com, because Google serves it only from its own domain.
+- **Not covered here** — the site has no cookie consent banner yet (see ISSUES.md). Tags and triggers inside the container that match old-site URLs or page elements are edited in GTM, not in this repo.
 
 ## Earlier changes (26 Nov 2026 — Contact email source tag)
 
