@@ -72,6 +72,13 @@ app.Use(async (context, next) =>
         context.Response.Redirect(location, permanent: true);
         return;
     }
+    // Insights coming soon (3 Dec 2026): while SiteFlags.InsightsLive is false, article
+    // addresses go to the coming-soon page. 302, not 301, so nothing caches it once Insights is on.
+    if (!HanaSite.Services.SiteFlags.InsightsLive && HanaSite.Services.SiteFlags.IsInsightsArticle(path))
+    {
+        context.Response.Redirect(path.StartsWith("/th/", StringComparison.OrdinalIgnoreCase) ? "/th/insights" : "/insights", permanent: false);
+        return;
+    }
     await next();
 });
 app.UseStaticFiles();   // serves /wwwroot (css, js, fonts, images, robots.txt, llms.txt)

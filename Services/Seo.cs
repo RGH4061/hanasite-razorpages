@@ -10,7 +10,7 @@
 //  and its own FAQ markup — so the structured data cannot drift away from
 //  the visible copy. A page only needs ViewData overrides for exceptions:
 //    ViewData["Canonical"]  full canonical URL (default: this route)
-//    ViewData["Robots"]     e.g. "noindex" (default: none, or NoIndex below)
+//    ViewData["Robots"]     e.g. "noindex" (default: none, or IsNoIndex below)
 //    ViewData["OgImage"]    share image path (default: first content photo)
 // =============================================================
 
@@ -47,6 +47,11 @@ public static class Seo
     "/404",                  // error pages (23 Nov 2026)
     "/error",
     };
+
+    // NoIndex plus, while Insights is switched off (SiteFlags.InsightsLive), the Insights
+    // coming-soon page and every address below it.
+    public static bool IsNoIndex(string path) =>
+        NoIndex.Contains(path) || (!SiteFlags.InsightsLive && SiteFlags.IsInsightsPath(path));
 
     // Visible names of section pages, used for the breadcrumb trail of the pages below them.
     static readonly Dictionary<string, string> SectionNames = new(StringComparer.OrdinalIgnoreCase)
@@ -107,7 +112,7 @@ public static class Seo
         var name = PageName(shortTitle ?? fullTitle);
 
         // A page that writes its own robots or hreflang tags keeps them.
-        if (robots == null && NoIndex.Contains(path) && !headHtml.Contains("name=\"robots\"")) robots = "noindex";
+        if (robots == null && IsNoIndex(path) && !headHtml.Contains("name=\"robots\"")) robots = "noindex";
         if (headHtml.Contains("name=\"robots\"")) robots = null;
         var alternates = headHtml.Contains("hreflang=") ? new List<(string, string)>() : Alternates(path, routes);
 
@@ -456,7 +461,7 @@ public static class Seo
         var thai = path == "/th" || path.StartsWith("/th/", StringComparison.OrdinalIgnoreCase);
         var en = thai ? (path == "/th" ? "/" : path[3..]) : path;
         var th = path == "/" ? "/th" : thai ? path : "/th" + path;
-        if (!routes.Contains(en) || !routes.Contains(th) || NoIndex.Contains(en)) return new();
+        if (!routes.Contains(en) || !routes.Contains(th) || IsNoIndex(en)) return new();
         return new() { ("en", Abs(en)), ("th", Abs(th)), ("x-default", Abs(en)) };
     }
 
@@ -466,7 +471,7 @@ public static class Seo
         var sb = new StringBuilder();
         sb.Append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
         sb.Append("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n");
-        foreach (var route in routes.Where(r => !NoIndex.Contains(r)).OrderBy(r => r, StringComparer.Ordinal))
+        foreach (var route in routes.Where(r => !IsNoIndex(r)).OrderBy(r => r, StringComparer.Ordinal))
         {
             sb.Append("  <url>\n    <loc>").Append(Abs(route)).Append("</loc>\n");
             foreach (var (lang, href) in Alternates(route, routes))

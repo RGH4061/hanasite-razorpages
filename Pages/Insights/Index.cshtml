@@ -1,11 +1,26 @@
 @page "/insights"
+@using HanaSite.Services
+@*
+    Insights hub. Coming soon since 3 Dec 2026 (Rupert): no articles were ready for launch.
+    SiteFlags.InsightsLive (Services/SiteFlags.cs) switches the whole section:
+      false  this page shows the coming-soon panel; article addresses redirect here (302);
+             /insights, /th/insights and the articles are noindex and out of sitemap.xml
+      true   the article cards, filters and updates box below, drawn by js/insights-hub.js
+    To switch back on: set InsightsLive = true, restart the server, re-add the Insights line
+    to wwwroot/llms.txt, and check ARTICLES in js/insights-hub.js and the <noscript> list below
+    hold only finished articles. Full steps in Services/SiteFlags.cs and CHANGELOG.md (3 Dec 2026).
+*@
 @{
     ViewData["Title"] = "Insights";
     ViewData["Motion"] = "page";
-    ViewData["Description"] = "Process explainers and industry commentary from Hana Microelectronics on EMS and OSAT manufacturing for automotive, power, optical and RFID applications.";
+    ViewData["Description"] = SiteFlags.InsightsLive
+        ? "Process explainers and industry commentary from Hana Microelectronics on EMS and OSAT manufacturing for automotive, power, optical and RFID applications."
+        : "Technical articles from Hana Microelectronics on EMS and OSAT manufacturing will be published on this page.";
 }
 
 @section Head {
+@if (SiteFlags.InsightsLive)
+{
 <script type="application/ld+json">
 {
   "@@context": "https://schema.org",
@@ -15,6 +30,7 @@
   "publisher": { "@@type": "Organization", "name": "Hana Microelectronics" }
 }
 </script>
+}
 <script type="application/ld+json">
 {
   "@@context": "https://schema.org",
@@ -47,6 +63,26 @@
     </div>
   </section>
 
+  @if (!SiteFlags.InsightsLive)
+  {
+  <!-- coming soon: replaces the lead band and the card grid while SiteFlags.InsightsLive is false -->
+  <div class="ins-featured-bg" data-hana-bg="pcb" data-variant="light" data-accent="cyan" data-fade="none">
+    <div class="hana-wrap ins-soon">
+      <div class="ins-soon-text">
+        <span class="ins-klabel">Coming soon</span>
+        <h2>Articles coming soon</h2>
+        <p>We are preparing technical articles on EMS and OSAT manufacturing, including process explainers, packaging guides and commentary on component and market changes. They will be published on this page.</p>
+      </div>
+      <nav class="ins-soon-links" aria-label="Explore Hana">
+        <a href="/capabilities"><span><strong>Capabilities</strong><small>OSAT, microelectronic assembly, PCBA and box build</small></span><i data-lucide="arrow-right" aria-hidden="true"></i></a>
+        <a href="/markets"><span><strong>Markets</strong><small>Automotive, power, optical, RFID, medical and more</small></span><i data-lucide="arrow-right" aria-hidden="true"></i></a>
+        <a href="/locations"><span><strong>Locations</strong><small>Plants in Thailand, China, Cambodia and the USA</small></span><i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      </nav>
+    </div>
+  </div>
+  }
+  else
+  {
   <!-- lead band: featured evergreen + latest industry updates -->
   <div class="ins-featured-bg" data-hana-bg="pcb" data-variant="light" data-accent="cyan" data-fade="none">
     <div class="hana-wrap ins-lead">
@@ -95,6 +131,7 @@
       </div>
     </div>
   </div>
+  }
 
   <!-- page-end CTA — contact only -->
   <section class="ins-page-end" aria-label="Contact Hana" data-hana-bg="grid" data-variant="dark" data-accent="cyan" data-fade="none">
@@ -110,5 +147,8 @@
   </section>
 
 @section Scripts {
-    <script src="~/js/insights-hub.js" asp-append-version="true"></script>
+    @if (SiteFlags.InsightsLive)
+    {
+        <script src="~/js/insights-hub.js" asp-append-version="true"></script>
+    }
 }

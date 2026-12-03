@@ -2,7 +2,17 @@
 
 What changed in the Razor Pages site, newest first. Moved here from README.md on 26 Oct 2026, wording unchanged.
 
-## Latest changes (26 Nov 2026 — Contact email source tag)
+## Latest changes (3 Dec 2026 — Insights coming soon)
+
+- **Insights launches as a coming-soon section** — no articles are ready for launch (Rupert, 3 Dec 2026). One switch, `SiteFlags.InsightsLive` in the new `Services/SiteFlags.cs`, is set to `false`. While it is off, `/insights` and `/th/insights` keep the hero, breadcrumb and contact band, and show an "Articles coming soon" panel with links to Capabilities, Markets and Locations in place of the featured article, updates box, filters and card grid. `js/insights-hub.js` and the Blog JSON-LD are not loaded.
+- **Articles unreachable** — `Program.cs` redirects every address below `/insights/` (and `/th/insights/`) to the coming-soon page with a temporary 302, so the six commentary drafts and the automotive PCBA draft cannot be opened and nothing caches the redirect. The page files stay in `Pages/Insights/`.
+- **Not indexed** — `Seo.IsNoIndex` adds `/insights`, `/th/insights` and the articles to the noindex list while the switch is off, so they carry `noindex`, have no hreflang pair and are left out of `sitemap.xml`. The Insights line is removed from `wwwroot/llms.txt`.
+- **Links kept** — the header link (EN and TH, and the phone menu foot) and the `/sitemap` page entry stay and lead to the coming-soon page. No footer or homepage link pointed to Insights. Site search does not index Insights.
+- **Thai** — `/th/insights` shows the panel in English until the Thai lines are translated: "Coming soon", "Articles coming soon", the paragraph, and the three link titles and descriptions.
+- **To switch Insights back on** — set `InsightsLive` to `true` in `Services/SiteFlags.cs` and restart the server; re-add `- [Insights](https://www.hanagroup.com/insights): process explainers and industry commentary.` under "## Company" in `wwwroot/llms.txt`; check that `ARTICLES` in `js/insights-hub.js` and the `<noscript>` list in `Pages/Insights/Index.cshtml` hold only finished articles. The same steps are in the comments at the top of both files.
+- **HTML preview** — not yet republished. The preview keeps its own `js/insights-hub.js` (`KEEP_HTML_JS` in `publish-preview.py`) and has no server-side redirect, so the article .html files need handling when the preview is next published.
+
+## Earlier changes (26 Nov 2026 — Contact email source tag)
 
 - **Sales email subject carries a page reference** — new `wwwroot/js/contact-source.js`, loaded on `/contact` and `/th/contact`, appends "(Ref C26)" to the subject of the info-request@hanaus.com links when the visitor arrived from another page on the site. Codes are a section letter plus a number (H home, M Markets, C Capabilities, L Locations, A About, I Investor relations, J Careers, N Insights, S other; 00 = the hub), listed in `wwwroot/js/page-refs.js`, which `5. Website Redesign/tools/sync-page-refs.py` generates and keeps stable. Thai pages add "T" (C26T). A page with no code yet shows its address instead ("from /new/page"). Lets incoming enquiry emails be credited to the page that produced them. Reads `document.referrer` only; no cookies or storage, so no consent needed. Regional office emails and the Copy address button are unchanged. Run the sync script after adding or renaming a page.
 
