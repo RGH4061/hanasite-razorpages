@@ -2,6 +2,10 @@
 
 What changed in the Razor Pages site, newest first. Moved here from README.md on 26 Oct 2026, wording unchanged.
 
+## Latest changes (4 Dec 2026 — IR News: SET announcement titles)
+
+- **IR News** (`/investor-relations/news` and `/th/investor-relations/news`) — from the IR team's "List of IR Document Error 2 (4 Dec 2026)" sheets 2 and 3: the appended date is removed from five SET announcement titles on both pages. 2019: Audit Committee form (27 Dec and 11 Jun 2019), Interim Dividend Payment (10 Oct 2019). 2018: Interim Dividend Payment (10 Oct 2018), Audit Committee form (2 May 2018). Documents and links are unchanged; the 2019 list now shows two identical Audit Committee titles, as the IR team asked. Not done: 17 dated titles in other years (not reviewed by IR) and the 2019 Thai COVID-19 AGM notice moving to 2021 (tied to IT-AYT's re-upload). Sheet 1 documents are being re-uploaded by IR and are left as they are.
+
 ## Latest changes (4 Dec 2026 — IR events: 2026 dates)
 
 - **Investor Events & Contact** (`/investor-relations/contact` and `/th/investor-relations/contact`) — the 2026 calendar from Corporate Affairs: four analyst meetings (6 Mar, 21 May, 20 Aug and 17 Nov 2026, all online) and four SET Opportunity Days (13 Mar, 28 May, 26 Aug and 25 Nov 2026). All eight are listed under Past Events, newest first. The Q2 and Q3 analyst meetings were "To be confirmed" and the 25 Nov call was still marked "Upcoming".
