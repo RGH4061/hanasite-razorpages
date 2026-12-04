@@ -313,7 +313,7 @@
   .status.tbc      { color: #8A6D1F; background: #FBF4E0; border-color: #EFE2BC; }
   /* Column layout (4 Dec 2026, Rupert): date | event | time | place | status, with a header row. */
   .eventlist--cols .event,
-  .eventlist--cols .ev-head { grid-template-columns: 88px minmax(0,1fr) 128px 156px 56px; align-items: center; }
+  .eventlist--cols .ev-head { grid-template-columns: 80px minmax(0,1fr) 124px 152px 112px; align-items: center; }
   .eventlist--cols .ev-head {
     display: grid; gap: var(--s-5); padding: var(--s-3) 0;
     border-bottom: 1px solid var(--line);
