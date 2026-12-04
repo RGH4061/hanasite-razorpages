@@ -321,10 +321,6 @@
     font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3);
   }
   .eventlist--cols .ev-body h3 { margin: 0; }
-  .eventlist--cols .date-block .wd {
-    display: block; margin-top: 3px;
-    font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3);
-  }
   .ev-time, .ev-place {
     font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-size: 12px; color: var(--ink-2); letter-spacing: -0.005em;
