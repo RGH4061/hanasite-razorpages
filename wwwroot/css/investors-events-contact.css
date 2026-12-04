@@ -256,6 +256,8 @@
     transition: background 0.12s;
   }
   .event:hover { background: #F8F9FB; }
+  /* Upcoming Events with nothing scheduled (4 Dec 2026). */
+  .ev-none { margin: 0; padding: var(--s-5) 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 64ch; }
   /* No rule under the last row: the divider below (section rule or "See also") already closes it,
      and two lines read as a double divider (2 Dec 2026). */
   section.doc:not(:last-child) .event:last-child { border-bottom: 0; }
