@@ -258,6 +258,9 @@
   .event:hover { background: #F8F9FB; }
   /* Upcoming Events with nothing scheduled (4 Dec 2026). */
   .ev-none { margin: 0; padding: var(--s-5) 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 64ch; }
+  /* No rule or extra gap between the intro and the no-dates line (4 Dec 2026, Rupert). */
+  .eventlist:has(> .ev-none:only-child) { border-top: 0; }
+  .eventlist > .ev-none:only-child { padding: 0; }
   /* No rule under the last row: the divider below (section rule or "See also") already closes it,
      and two lines read as a double divider (2 Dec 2026). */
   section.doc:not(:last-child) .event:last-child { border-bottom: 0; }
@@ -331,7 +334,7 @@
     padding: var(--s-5) 0 var(--s-2);
     border-bottom: 1px solid var(--line);
     font-family: 'IBM Plex Mono', ui-monospace, monospace;
-    font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--ink);
+    font-size: 18px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink);
   }
   .ev-rec {
     display: inline-block; margin-top: 4px;
