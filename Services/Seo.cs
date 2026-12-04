@@ -207,6 +207,17 @@ public static class Seo
             page["about"] = new JsonObject { ["@id"] = url + "#service" };
         }
 
+        // The package finder lists every package Hana assembles. Its plain tables (rendered by
+        // _PackageReferenceTable for crawlers) become one ItemList of Service entries. Hana builds
+        // these packages for customers as contract manufacturing, so each row is a service, not a
+        // product for sale (site owner, 4 Dec 2026). A plain list, so no price or review fields.
+        if (path is "/capabilities/osat/package-finder" or "/th/capabilities/osat/package-finder"
+            && PackageList(bodyHtml, url) is { } packages)
+        {
+            graph.Add(packages);
+            if (!page.ContainsKey("mainEntity")) page["mainEntity"] = new JsonObject { ["@id"] = url + "#packages" };
+        }
+
         if (!isHome && !headHtml.Contains("BreadcrumbList"))
         {
             var crumbs = Breadcrumbs(path, VisibleLeaf(bodyHtml) ?? name, routes);
@@ -404,6 +415,83 @@ public static class Seo
             if (t.Length > 0) last = t;
         }
         return last is { Length: <= 80 } ? last : null;
+    }
+
+    // One ListItem per row of the finder's plain tables (.pf-static): a Service named after the
+    // package and body size, with the row's other visible values as its description and the
+    // category page from the "Details" link under its table. Tables whose first column is not
+    // "Package" (the thickness ladder) are skipped. The patterns are built per call rather than
+    // as static fields: a static field added under dotnet watch hot reload stays null.
+    static JsonObject? PackageList(string html, string url)
+    {
+        var start = html.IndexOf("<div class=\"pf-static\">", StringComparison.Ordinal);
+        if (start < 0) return null;
+        var end = html.IndexOf("</div>", start, StringComparison.Ordinal);
+        var block = end < 0 ? html[start..] : html[start..end];
+        const RegexOptions S = RegexOptions.Singleline;
+
+        var items = new JsonArray();
+        var table = new List<JsonObject>();
+        foreach (Match m in Regex.Matches(block, @"<table class=""pf-table"">(?<t>.*?)</table>|<p class=""pf-own"">.*?href=""(?<h>[^""]+)""", S))
+        {
+            if (m.Groups["h"].Success)
+            {
+                var href = Abs(WebUtility.HtmlDecode(m.Groups["h"].Value));
+                foreach (var s in table) if (!s.ContainsKey("url")) s["url"] = href;
+                continue;
+            }
+            table = new List<JsonObject>();
+            var t = m.Groups["t"].Value;
+            var heads = Regex.Matches(t, @"<th\b[^>]*>(.*?)</th>", S).Select(h => Text(h.Groups[1].Value)).ToList();
+            if (heads.Count < 2 || heads[0] != "Package") continue;
+            var category = Text(Regex.Match(t, @"<caption>(.*?)</caption>", S).Groups[1].Value);
+            var body = Regex.Match(t, @"<tbody>(.*?)</tbody>", S).Groups[1].Value;
+            foreach (Match row in Regex.Matches(body, @"<tr>(.*?)</tr>", S))
+            {
+                var cells = Regex.Matches(row.Groups[1].Value, @"<td>(.*?)</td>", S).Select(c => c.Groups[1].Value).ToList();
+                if (cells.Count != heads.Count) continue;
+                var (pkg, note) = SplitCell(cells[0]);
+                var size = "";
+                var facts = new List<string>();
+                if (note != "") facts.Add(note.TrimEnd('.'));
+                for (var i = 1; i < cells.Count; i++)
+                {
+                    var (value, extra) = SplitCell(cells[i]);
+                    if (value is "" or "—") continue;
+                    if (heads[i] == "Body size") size = value;
+                    facts.Add(heads[i] + ": " + value + (extra == "" ? "" : "; " + char.ToLowerInvariant(extra[0]) + extra[1..]));
+                }
+                var service = new JsonObject
+                {
+                    ["@type"] = "Service",
+                    ["name"] = size == "" ? pkg : pkg + " " + size,
+                    ["serviceType"] = "Semiconductor package assembly (OSAT)",
+                    ["category"] = category,
+                    ["description"] = string.Join(". ", facts) + (facts.Count > 0 ? "." : ""),
+                    ["provider"] = new JsonObject { ["@id"] = OrgId },
+                };
+                table.Add(service);
+                items.Add(new JsonObject { ["@type"] = "ListItem", ["position"] = items.Count + 1, ["item"] = service });
+            }
+        }
+        if (items.Count == 0) return null;
+        foreach (var li in items)
+            if (li!["item"] is JsonObject s && !s.ContainsKey("url")) s["url"] = url;
+        return new JsonObject
+        {
+            ["@type"] = "ItemList",
+            ["@id"] = url + "#packages",
+            ["name"] = "OSAT package reference",
+            ["numberOfItems"] = items.Count,
+            ["itemListElement"] = items,
+        };
+    }
+
+    // A table cell's own text and the text of the note span inside it ("" when there is none).
+    static (string Main, string Extra) SplitCell(string cell)
+    {
+        var i = cell.IndexOf("<span", StringComparison.Ordinal);
+        return i < 0 ? (Text(cell), "") : (Text(cell[..i]), Text(cell[i..]));
     }
 
     static string Text(string html) =>
