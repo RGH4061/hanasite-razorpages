@@ -6,6 +6,7 @@ What changed in the Razor Pages site, newest first. Moved here from README.md on
 
 - **Investor Events & Contact** (`/investor-relations/contact` and `/th/investor-relations/contact`) — the 2026 calendar from Corporate Affairs: four analyst meetings (6 Mar, 21 May, 20 Aug and 17 Nov 2026, all online) and four SET Opportunity Days (13 Mar, 28 May, 26 Aug and 25 Nov 2026). All eight are listed under Past Events, newest first. The Q2 and Q3 analyst meetings were "To be confirmed" and the 25 Nov call was still marked "Upcoming".
 - **Label** — Opportunity Day sessions are labelled "SET Earnings Call (OPPDAY)" on both pages (Rupert, 4 Dec 2026).
+- **Two sections** (Rupert, 4 Dec 2026, following the Corporate Affairs table) — Past Events is replaced by "Analyst Meetings 2026" (`#analyst-meetings`) and "SET Earnings Calls (OPPDAY) 2026" (`#earnings-calls`), each in date order, oldest first, with its own side menu entry. The hidden recordings note moved to the Earnings Calls section. Nothing linked to the old `#past` anchor. Thai headings: "การประชุมนักวิเคราะห์ ปี 2569" and "SET Earnings Calls (OPPDAY) ปี 2569" (draft).
 - **Upcoming Events** — nothing is scheduled, so the section shows one line saying the FY2026 and Q4/2026 dates will be listed when confirmed (new `.ev-none` style in `investors-events-contact.css`). The Thai line is a draft for review. The side menu counts are 0 and 8, and "Page updated" is 4 Dec 2026.
 
 ## Earlier changes (3 Dec 2026 — eight page addresses renamed)
