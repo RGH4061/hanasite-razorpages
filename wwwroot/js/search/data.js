@@ -219,7 +219,7 @@ const CERTS = [
    {s:"lpn",num:"TH10/5266.01 · TH10/5266.02",body:"SGS"},
    {s:"jx",num:"CN052049-IATF / 0545089",body:"Bureau Veritas"},
    {s:"kk",num:"—",body:"—"},
-   {s:"oh",num:"—",body:"—"}]},
+   {s:"oh",num:"C0865043-TS1 / 0623468",body:"NSF-ISR"}]},
 
  {id:"ISO 9001", full:"ISO 9001:2015", scope:"Quality management",
   alias:"9001 quality management",
