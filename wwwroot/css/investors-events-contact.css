@@ -326,6 +326,13 @@
     font-size: 12px; color: var(--ink-2); letter-spacing: -0.005em;
   }
   .ev-na { color: var(--ink-3); }
+  .ev-rec {
+    display: inline-block; margin-top: 4px;
+    color: var(--hana-blue-deep); text-decoration: none; border-bottom: 1px solid var(--line);
+    transition: color 0.12s, border-color 0.12s;
+  }
+  .ev-rec:hover { color: var(--hana-blue); border-color: var(--hana-blue); }
+  .ev-place .ev-rec { display: table; }
 
   .ev-link {
     font-family: 'IBM Plex Mono', ui-monospace, monospace;

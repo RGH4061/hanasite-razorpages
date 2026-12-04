@@ -5,6 +5,11 @@
     ViewData["AltLang"] = "th";
     ViewData["AltLangUrl"] = "/th/investor-relations/contact";
     ViewData["Description"] = "Investor events, calendar and IR contact details.";
+    // Earnings Call recordings (4 Dec 2026): SET's HANA "Earnings Call (OPPDAY) & Company Snapshot" page,
+    // which lists every past session. When the FAQ page's Results Presentations section returns
+    // (ShowPresentations in Pages/Investors/Faq.cshtml), set this to "/investor-relations/faq#presentations".
+    const string RecordingUrl = "https://www.set.or.th/en/market/product/stock/quote/hana/company-profile/oppday-company-snapshot";
+    var recordingExternal = RecordingUrl.StartsWith("http");
 }
 @section Head {
     <link rel="stylesheet" href="~/css/investors-events-contact.css" />
@@ -266,7 +271,7 @@
       <section class="doc" id="earnings-calls">
         <header class="section-head">
           <h2>SET Earnings Calls (OPPDAY)</h2>
-          <p class="intro">Held in the Hana Auditorium at the Bangkok head office. Sessions are not streamed live; recordings are available on the SET website.</p>
+          <p class="intro">Sessions are not streamed live. Recordings of past sessions are linked below.</p>
           @* Hidden 27 Nov 2026 with the FAQ page's Results Presentations section; restore with it.
           <p class="intro">
             Earnings Calls can also be re-watched on our <a href="/investor-relations/faq">presentation page</a>.
@@ -286,7 +291,9 @@
               <h3>FY2025 &amp; Q4/2025 results presentation</h3>
             </div>
             <div class="ev-time">16.15 – 17.00 hrs</div>
-            <div class="ev-place">Hana Auditorium, Bangkok HQ</div>
+            <div class="ev-place">Hana HQ Bangkok
+              <a class="ev-rec" href="@RecordingUrl" target="@(recordingExternal ? "_blank" : null)" rel="@(recordingExternal ? "noopener noreferrer" : null)">Recording <span aria-hidden="true">↗</span></a>
+            </div>
             <div class="ev-action">
               <span class="status past">Past</span>
             </div>
@@ -301,7 +308,9 @@
               <h3>Q1/2026 results presentation</h3>
             </div>
             <div class="ev-time">11.15 – 12.00 hrs</div>
-            <div class="ev-place">Hana Auditorium, Bangkok HQ</div>
+            <div class="ev-place">Hana HQ Bangkok
+              <a class="ev-rec" href="@RecordingUrl" target="@(recordingExternal ? "_blank" : null)" rel="@(recordingExternal ? "noopener noreferrer" : null)">Recording <span aria-hidden="true">↗</span></a>
+            </div>
             <div class="ev-action">
               <span class="status past">Past</span>
             </div>
@@ -316,7 +325,9 @@
               <h3>Q2/2026 results presentation</h3>
             </div>
             <div class="ev-time">11.15 – 12.00 hrs</div>
-            <div class="ev-place">Hana Auditorium, Bangkok HQ</div>
+            <div class="ev-place">Hana HQ Bangkok
+              <a class="ev-rec" href="@RecordingUrl" target="@(recordingExternal ? "_blank" : null)" rel="@(recordingExternal ? "noopener noreferrer" : null)">Recording <span aria-hidden="true">↗</span></a>
+            </div>
             <div class="ev-action">
               <span class="status past">Past</span>
             </div>
@@ -331,7 +342,9 @@
               <h3>Q3/2026 results presentation</h3>
             </div>
             <div class="ev-time">11.15 – 12.00 hrs</div>
-            <div class="ev-place">Hana Auditorium, Bangkok HQ</div>
+            <div class="ev-place">Hana HQ Bangkok
+              <a class="ev-rec" href="@RecordingUrl" target="@(recordingExternal ? "_blank" : null)" rel="@(recordingExternal ? "noopener noreferrer" : null)">Recording <span aria-hidden="true">↗</span></a>
+            </div>
             <div class="ev-action">
               <span class="status past">Past</span>
             </div>
@@ -345,7 +358,7 @@
               <h3>FY2026 &amp; Q4/2026 results presentation</h3>
             </div>
             <div class="ev-time"><span class="ev-na" aria-label="Not stated">–</span></div>
-            <div class="ev-place">Hana Auditorium, Bangkok HQ</div>
+            <div class="ev-place">Hana HQ Bangkok</div>
             <div class="ev-action">
               <span class="status tbc">To be confirmed</span>
             </div>
@@ -359,7 +372,7 @@
               <h3>Q1/2027 results presentation</h3>
             </div>
             <div class="ev-time"><span class="ev-na" aria-label="Not stated">–</span></div>
-            <div class="ev-place">Hana Auditorium, Bangkok HQ</div>
+            <div class="ev-place">Hana HQ Bangkok</div>
             <div class="ev-action">
               <span class="status tbc">To be confirmed</span>
             </div>
