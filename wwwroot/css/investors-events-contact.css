@@ -311,6 +311,26 @@
   .status.upcoming { color: var(--hana-blue-deep); background: var(--hana-blue-tint); border-color: #CFE3F4; }
   .status.past     { color: var(--ink-3); background: var(--surface); border-color: var(--line); }
   .status.tbc      { color: #8A6D1F; background: #FBF4E0; border-color: #EFE2BC; }
+  /* Column layout (4 Dec 2026, Rupert): date | event | time | place | status, with a header row. */
+  .eventlist--cols .event,
+  .eventlist--cols .ev-head { grid-template-columns: 88px minmax(0,1fr) 128px 156px 56px; align-items: center; }
+  .eventlist--cols .ev-head {
+    display: grid; gap: var(--s-5); padding: var(--s-3) 0;
+    border-bottom: 1px solid var(--line);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3);
+  }
+  .eventlist--cols .ev-body h3 { margin: 0; }
+  .eventlist--cols .date-block .wd {
+    display: block; margin-top: 3px;
+    font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3);
+  }
+  .ev-time, .ev-place {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; color: var(--ink-2); letter-spacing: -0.005em;
+  }
+  .ev-na { color: var(--ink-3); }
+
   .ev-link {
     font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-size: 12px; font-weight: 500; color: var(--hana-blue-deep);
@@ -488,6 +508,9 @@
     .event { grid-template-columns: 64px 1fr; }
     .event .ev-action { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; }
     .event .date-block .d { font-size: 22px; }
+    .eventlist--cols .ev-head { display: none; }
+    .eventlist--cols .event { grid-template-columns: 64px 1fr; align-items: start; row-gap: var(--s-2); }
+    .eventlist--cols .ev-time, .eventlist--cols .ev-place { grid-column: 2; }
   }
 
 /* "See also" in the section menu: the label on its own line, then one link per line,

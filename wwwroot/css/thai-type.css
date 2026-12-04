@@ -80,7 +80,7 @@ h2:has(span.th), h2:has(span.th) * { line-height: 1.32 !important; letter-spacin
 
 /* Captions, dates and small notes */
 :is(figcaption, .subbar .meta, .related a, .report-card-cta, .ceo-from, .ceo-attrib, .cf-office-name, .cf-privacy,
-    .cf-upload-meta, .cf-upload-text, .detail-actions a, .ev-meta, .hana-loc-card__cta, .read-more, .job-apply,
+    .cf-upload-meta, .cf-upload-text, .detail-actions a, .ev-meta, .ev-time, .ev-place, .ev-head, .hana-loc-card__cta, .read-more, .job-apply,
     .p-tag, .stat-lbl, .story-person .role, .story-year, .vc-date, .vc-watch, .cf-acc-count) span.th { font-size: 13px !important; }
 
 /* The mock reCAPTCHA badge copies Google's own small print */
