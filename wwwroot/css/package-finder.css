@@ -151,6 +151,8 @@
 .pf-static td{font-size:13px;color:var(--ink-2);padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .pf-static td:first-child{color:var(--ink);font-weight:600}
 @media(max-width:680px){.pf-static .pf-table{display:block;overflow-x:auto}}
+/* Full finder page: link under each category to the page that owns it (no-JS view only). */
+.pf-static .pf-own{margin:-14px 0 26px;font-size:13px;color:var(--ink-3)}
 /* Long categories in an embedded table fold after three rows (23 Oct 2026). */
 .pf-table tr.pf-more td{padding:8px 16px 12px;border-bottom:0}
 .pf-table tbody tr.pf-more:hover{background:none}

@@ -33,7 +33,9 @@
 @* The whole page sits on a very light blue so the white filter panel and tables stand out. *@
 <div class="pf-band">
 <div class="hs-page" style="padding-top:32px;">
-  <div data-pkgfinder></div>
+  @* The plain tables inside are for crawlers and answer engines that do not run JavaScript;
+     package-finder.js replaces them with the interactive finder (see _PackageReferenceTable). *@
+  <div data-pkgfinder>@await Html.PartialAsync("_PackageReferenceTable", "*")</div>
   <p style="margin:32px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2);max-width:var(--prose-max,680px);">
     Sizes come from Hana's OSAT package reference and give each package's family, body size, thickness, lead count and automotive grade. Whether Hana can build a package for your program is confirmed case by case, so tell us what you’re working to and we’ll get back to you.</p>
 </div>

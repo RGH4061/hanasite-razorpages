@@ -5,11 +5,43 @@
     interactive table, so visitors see the finder while crawlers and answer engines, which
     often do not run JavaScript, still read every size, die size and qualification.
     Model: the owner route, e.g. "/capabilities/osat/power-packages". Added 23 Oct 2026.
+
+    Model "*" renders every package for the full finder page (4 Dec 2026). That list mirrors
+    what the interactive finder shows (package and notes, body size and max die, thickness,
+    leads, auto grade, a link to the owning page), one table per category, so the HTML that
+    crawlers read and the table visitors see carry the same content.
+
+    Browsers that run JavaScript never paint the plain tables: the inline script below marks
+    <html> with pf-js before the tables are parsed, and the style hides .pf-static under it.
+    If the finder does not build (script blocked or failed), the load handler removes pf-js
+    and the plain tables show.
 *@
 @model string
 @inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
 @using System.Text.Json
 @functions {
+    // Owner address in the data → the page's route and name. Same map as OWN in
+    // package-finder.js: clear-mold-packaging is the one address that differs from its route.
+    static (string Route, string Name)? OwnerPage(string own) => own switch
+    {
+        "/capabilities/osat/ultra-small-packages" => ("/capabilities/osat/ultra-small-packages", "Ultra-small packages"),
+        "/capabilities/osat/qfn-dfn-lga" => ("/capabilities/osat/qfn-dfn-lga", "QFN, DFN & LGA"),
+        "/capabilities/osat/power-packages" => ("/capabilities/osat/power-packages", "Power packages and modules"),
+        "/capabilities/osat/clear-mold-packaging" => ("/capabilities/osat/optical-packaging", "Clear & optical packaging"),
+        "/capabilities/osat/hermetic-ceramic" => ("/capabilities/osat/hermetic-ceramic", "Hermetic & ceramic packaging"),
+        "/capabilities/osat/system-in-package" => ("/capabilities/osat/system-in-package", "System in Package (SiP)"),
+        "/markets/automotive/sensor-assembly" => ("/markets/automotive/sensor-assembly", "Automotive sensor assembly"),
+        "/capabilities/microelectronic-assembly/mems-sensor-assembly" => ("/capabilities/microelectronic-assembly/mems-sensor-assembly", "MEMS and sensor packaging and assembly"),
+        _ => null
+    };
+
+    // Owner pages with a package table at #package-reference (ANCHORED in package-finder.js).
+    static bool Anchored(string route) => route is "/capabilities/osat/ultra-small-packages"
+        or "/capabilities/osat/qfn-dfn-lga" or "/capabilities/osat/power-packages";
+
+    static string Leads(JsonElement r) => r.TryGetProperty("leads", out var l) && l.ValueKind == JsonValueKind.Array
+        ? string.Join(", ", l.EnumerateArray().Select(x => x.ToString())) : "";
+
     static string Field(JsonElement r, string name) =>
         r.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() ?? "" : "";
 
@@ -46,40 +78,79 @@
 }
 @{
     var all = All(Env.WebRootPath);
-    var rows = all.Where(r => Field(r, "own") == Model && Field(r, "t") != "Package thickness").ToList();
+    var full = Model == "*";
+    var rows = all.Where(r => (full || Field(r, "own") == Model) && Field(r, "t") != "Package thickness").ToList();
     var ladder = all.Where(r => Field(r, "t") == "Package thickness").Select(r => Mm(Field(r, "thk"))).Where(v => v != null).Select(v => v!.Value).ToList();
     double? ladderMin = ladder.Count > 0 ? ladder.Min() : null, ladderMax = ladder.Count > 0 ? ladder.Max() : null;
     var hasThk = rows.Any(r => Thickness(r, ladderMin, ladderMax) != "");
     var groups = rows.GroupBy(r => Field(r, "t"));
     var hasDie = rows.Any(r => Field(r, "die") != "");
-    var hasLeads = rows.Any(r => r.TryGetProperty("leads", out var l) && l.ValueKind == JsonValueKind.Array && l.GetArrayLength() > 0);
+    var hasLeads = rows.Any(r => Leads(r) != "");
     // Sensor packages carry no qualification grade, so their last column shows the construction instead.
     var hasGrade = rows.Any(r => Field(r, "grade") != "");
+    // On /th/ pages the owner links go to the Thai versions, as in package-finder.js.
+    var langPrefix = ViewContext.HttpContext.Request.Path.StartsWithSegments("/th") ? "/th" : "";
 }
+<style>.pf-js .pf-static{display:none}</style>
+<script>document.documentElement.classList.add("pf-js");addEventListener("load",function(){if(document.querySelector("[data-pkgfinder] .pf-static"))document.documentElement.classList.remove("pf-js")});</script>
 <div class="pf-static">
-@foreach (var g in groups)
+@if (full)
 {
-    <table class="pf-table">
-        <caption>@g.Key</caption>
-        <thead><tr><th scope="col">Package</th><th scope="col">Body size</th>@if (hasThk) {<th scope="col">Thickness</th>}@if (hasDie) {<th scope="col">Max die size</th>}@if (hasLeads) {<th scope="col">Leads</th>}<th scope="col">@(hasGrade ? "Qualification" : "Construction")</th></tr></thead>
-        <tbody>
-        @foreach (var r in g)
+    // One table per category, with only the columns that category fills.
+    foreach (var g in groups)
+    {
+        var items = g.ToList();
+        var gThk = items.Any(r => Thickness(r, ladderMin, ladderMax) != "");
+        var gLeads = items.Any(r => Leads(r) != "");
+        var gGrade = items.Any(r => Field(r, "grade") != "");
+        <table class="pf-table">
+            <caption>@g.Key</caption>
+            <thead><tr><th scope="col">Package</th><th scope="col">Body size</th>@if (gThk) {<th scope="col">Thickness</th>}@if (gLeads) {<th scope="col">Leads</th>}@if (gGrade) {<th scope="col">Auto grade</th>}</tr></thead>
+            <tbody>
+            @foreach (var r in items)
+            {
+                var leads = Leads(r);
+                <tr>
+                    <td>@Field(r, "pkg")@if (Field(r, "detail") != "") {@(" ")<span class="pf-det">@Field(r, "detail")</span>}</td>
+                    <td>@(Field(r, "bs") == "" ? "—" : Field(r, "bs"))@if (Field(r, "die") != "") {@(" ")<span class="pf-die">Max die @Field(r, "die")</span>}</td>
+                    @if (gThk) { var th = Thickness(r, ladderMin, ladderMax); <td>@(th == "" ? "—" : th)</td> }
+                    @if (gLeads) {<td>@(leads == "" ? "—" : leads)</td>}
+                    @if (gGrade) {<td>@(Field(r, "grade") == "" ? "—" : Field(r, "grade"))</td>}
+                </tr>
+            }
+            </tbody>
+        </table>
+        foreach (var owner in items.Select(r => OwnerPage(Field(r, "own"))).Where(o => o != null).Select(o => o!.Value).Distinct())
         {
-            var leads = r.TryGetProperty("leads", out var l) && l.ValueKind == JsonValueKind.Array
-                ? string.Join(", ", l.EnumerateArray().Select(x => x.ToString())) : "";
-            <tr>
-                <td>@Field(r, "pkg")@if (hasGrade && Field(r, "detail") != "") {<span class="pf-det">@Field(r, "detail")</span>}</td>
-                <td>@(Field(r, "bs") == "" ? "—" : Field(r, "bs"))</td>
-                @if (hasThk) { var th = Thickness(r, ladderMin, ladderMax); <td>@(th == "" ? "—" : th)</td> }
-                @if (hasDie) {<td>@(Field(r, "die") == "" ? "—" : Field(r, "die"))</td>}
-                @if (hasLeads) {<td>@(leads == "" ? "—" : leads)</td>}
-                <td>@(hasGrade ? (Field(r, "grade") == "" ? "—" : Field(r, "grade")) : (Field(r, "st") == "" ? "—" : Field(r, "st")))</td>
-            </tr>
+            <p class="pf-own">Details: <a href="@(langPrefix + owner.Route + (Anchored(owner.Route) ? "#package-reference" : ""))">@owner.Name</a></p>
         }
-        </tbody>
-    </table>
+    }
 }
-@{ var ownLadder = all.Where(r => Field(r, "t") == "Package thickness" && Field(r, "own") == Model).ToList(); }
+else
+{
+    foreach (var g in groups)
+    {
+        <table class="pf-table">
+            <caption>@g.Key</caption>
+            <thead><tr><th scope="col">Package</th><th scope="col">Body size</th>@if (hasThk) {<th scope="col">Thickness</th>}@if (hasDie) {<th scope="col">Max die size</th>}@if (hasLeads) {<th scope="col">Leads</th>}<th scope="col">@(hasGrade ? "Qualification" : "Construction")</th></tr></thead>
+            <tbody>
+            @foreach (var r in g)
+            {
+                var leads = Leads(r);
+                <tr>
+                    <td>@Field(r, "pkg")@if (hasGrade && Field(r, "detail") != "") {@(" ")<span class="pf-det">@Field(r, "detail")</span>}</td>
+                    <td>@(Field(r, "bs") == "" ? "—" : Field(r, "bs"))</td>
+                    @if (hasThk) { var th = Thickness(r, ladderMin, ladderMax); <td>@(th == "" ? "—" : th)</td> }
+                    @if (hasDie) {<td>@(Field(r, "die") == "" ? "—" : Field(r, "die"))</td>}
+                    @if (hasLeads) {<td>@(leads == "" ? "—" : leads)</td>}
+                    <td>@(hasGrade ? (Field(r, "grade") == "" ? "—" : Field(r, "grade")) : (Field(r, "st") == "" ? "—" : Field(r, "st")))</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+}
+@{ var ownLadder = all.Where(r => Field(r, "t") == "Package thickness" && (full || Field(r, "own") == Model)).ToList(); }
 @if (ownLadder.Count > 0)
 {
     <table class="pf-table">
