@@ -18,13 +18,13 @@
 
 /* Inquiry tab: bottom-right corner, opens the card */
 .inq{position:fixed;right:20px;bottom:20px;z-index:40;font-family:var(--font-text)}
-.inq-tab{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border:1px solid rgba(78,155,218,.45);border-radius:999px;background:radial-gradient(120% 160% at 85% 50%,#072c4d 0%,#030a17 70%);color:#fff;font-family:var(--font-text);font-size:13.5px;font-weight:600;line-height:1.2;box-shadow:0 10px 28px rgba(3,10,23,.4);cursor:pointer}
+.inq-tab{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border:1px solid rgba(78,155,218,.45);border-radius:999px;background:radial-gradient(120% 160% at 85% 50%,var(--midnight-glow) 0%,var(--midnight) 70%);color:#fff;font-family:var(--font-text);font-size:13.5px;font-weight:600;line-height:1.2;box-shadow:0 10px 28px rgba(3,10,23,.4);cursor:pointer}
 .inq-tab:hover{border-color:rgba(255,255,255,.7)}
 .inq-tab:focus-visible,.inq-min:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .inq-tab[hidden]{display:none}
 .inq-chev{font-size:11px;color:rgba(229,238,245,.8)}
 .inq-badge{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--warm-accent,#FF883E);color:#0E1116;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
-.inq-card{display:flex;flex-direction:column;gap:10px;width:300px;padding:16px;color:#fff;border:1px solid rgba(78,155,218,.35);border-radius:8px;box-shadow:0 14px 40px rgba(3,10,23,.45);background:radial-gradient(80% 140% at 85% 50%,#072c4d 0%,#030a17 70%);outline:none}
+.inq-card{display:flex;flex-direction:column;gap:10px;width:300px;padding:16px;color:#fff;border:1px solid rgba(78,155,218,.35);border-radius:8px;box-shadow:0 14px 40px rgba(3,10,23,.45);background:radial-gradient(80% 140% at 85% 50%,var(--midnight-glow) 0%,var(--midnight) 70%);outline:none}
 .inq-card[hidden]{display:none}
 .inq-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:rgba(229,238,245,.85);white-space:nowrap}
 .inq-head .inq-badge{margin-right:4px}

@@ -1,12 +1,12 @@
 /* markets-hub.css — Markets hub (pillar) page. Dark hero ground carries the
    tile grid and the closing CTA, so the whole section reads as one band. */
-.mkt-hero-section{position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 100% at 80% 50%,#072c4d 0%,#030a17 65%)}
+.mkt-hero-section{position:relative;overflow:hidden;background:var(--grad-midnight)}
 .mkt-hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .mkt-hero-bg .hana-bg-layer{background:none!important}
 .mkt-hero-bg>div{position:absolute;width:1200px;height:100%;left:50%;transform:translate(-50%,-120px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 82%,transparent 100%)}
 .mkt-hero{max-width:1080px;margin:0 auto;padding:80px 32px 52px;position:relative;z-index:1}
-.mkt-hero-eyebrow{font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#7EC8FF;margin-bottom:18px;display:flex;align-items:center;gap:10px}
-.mkt-hero-eyebrow::before{content:'';display:inline-block;width:24px;height:1px;background:#7EC8FF;opacity:.6}
+.mkt-hero-eyebrow{font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.mkt-hero-eyebrow::before{content:'';display:inline-block;width:24px;height:1px;background:var(--sky);opacity:.6}
 .mkt-hero h1{font-family:var(--font-display);font-weight:700;font-size:56px;line-height:1.02;letter-spacing:-.032em;color:#fff;margin:0 0 22px;max-width:16ch;text-wrap:balance}
 .mkt-hero .lede{font-size:17px;line-height:1.6;color:rgba(255,255,255,.62);max-width:64ch;margin:0 0 14px;text-wrap:pretty}
 .mkt-hero .lede:last-child{margin-bottom:0}
@@ -29,20 +29,20 @@
 /* Tile grid */
 .mkt-grid-section{position:relative;z-index:1;padding:28px 0 56px}
 .mkt-grid-wrap{max-width:1080px;margin:0 auto;padding:0 32px}
-.mkt-sec-eyebrow{font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#7EC8FF}
+.mkt-sec-eyebrow{font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}
 .mkt-sec-title{font-family:var(--font-display);font-weight:600;font-size:32px;letter-spacing:-.024em;margin:10px 0 12px;color:#fff}
 .mkt-sec-note{font-size:15px;line-height:1.6;color:rgba(255,255,255,.62);max-width:62ch;margin:0 0 40px;text-wrap:pretty}
 .mkt-bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mkt-tile{position:relative;overflow:hidden;text-decoration:none;border:1px solid rgba(255,255,255,.10);background:#0a0a0a;display:block;height:128px;border-radius:2px;transition:border-color 150ms ease}
 .mkt-tile:hover{border-color:rgba(18,131,221,.55)}
-.mkt-tile:hover .mkt-tile-name{color:#7EC8FF}
+.mkt-tile:hover .mkt-tile-name{color:var(--sky)}
 .mkt-tile:hover .mkt-tile-arrow{transform:translateX(3px)}
 .mkt-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .mkt-tile::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.72) 48%,rgba(0,0,0,.18) 100%)}
 .mkt-tile-body{position:absolute;inset:0;padding:20px 22px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .mkt-tile-name{font-family:var(--font-display);font-weight:600;font-size:18px;letter-spacing:-.018em;line-height:1.15;color:#fff;margin:0 0 6px;transition:color 150ms ease}
 .mkt-tile-desc{font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.8);margin:0;max-width:36ch;text-wrap:pretty}
-.mkt-tile-arrow{flex-shrink:0;width:36px;height:36px;border-radius:50%;border:1px solid rgba(126,200,255,.7);background:rgba(3,10,23,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#7EC8FF;display:flex;align-items:center;justify-content:center;transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease,transform 150ms ease}
+.mkt-tile-arrow{flex-shrink:0;width:36px;height:36px;border-radius:50%;border:1px solid rgba(126,200,255,.7);background:rgba(3,10,23,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:var(--sky);display:flex;align-items:center;justify-content:center;transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease,transform 150ms ease}
 .mkt-tile-arrow svg{width:16px;height:16px;stroke-width:2}
 .mkt-tile:hover .mkt-tile-arrow{background:var(--hana-blue);border-color:var(--hana-blue);color:#fff}
 

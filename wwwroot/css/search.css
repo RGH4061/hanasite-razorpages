@@ -241,8 +241,8 @@
 .hs-mnav-s:first-child{border-top:0}
 .hs-mnav-s b{font-family:var(--font-text);font-size:14px;font-weight:600;color:#fff}
 .hs-mnav-s small{font-family:var(--font-text);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5)}
-.hs-mnav-s--cert b{color:#7EC8FF}
-.hs-mnav-all{display:block;padding:11px 12px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:600;color:#7EC8FF;text-decoration:none}
+.hs-mnav-s--cert b{color:var(--sky)}
+.hs-mnav-all{display:block;padding:11px 12px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:600;color:var(--sky);text-decoration:none}
 .hs-mnav-none{margin:0;padding:12px;font-size:13px;color:rgba(255,255,255,.6)}
 
 /* ── scoped "find a process" field, capabilities hero ── */

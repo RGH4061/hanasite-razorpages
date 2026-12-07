@@ -326,7 +326,7 @@ body {
 .hana-market-tile[data-chamfer="bl"] { clip-path: polygon(0 0, 100% 0, 100% 100%, 22px 100%, 0 calc(100% - 22px)); border-radius: 0; }
 
 .hana-market-tile:hover { border-color: rgba(18,131,221,0.55); }
-.hana-market-tile:hover .hana-tile-name { color: #7EC8FF; }
+.hana-market-tile:hover .hana-tile-name { color: var(--sky); }
 
 .hana-tile-img {
   position: absolute;
@@ -722,7 +722,7 @@ body {
     font-weight: 600; font-size: 13px; letter-spacing: 0.09em; text-transform: uppercase;
     color: #fff; text-decoration: none;
   }
-  .hana-macc-item.is-open .hana-macc-name { color: #7EC8FF; }
+  .hana-macc-item.is-open .hana-macc-name { color: var(--sky); }
   /* Thai labels: no tracking (it separates tone marks from their letters) and a larger size */
   :lang(th) .hana-macc-name { letter-spacing: 0; text-transform: none; font-size: 15px; }
   .hana-macc-tog {
@@ -731,7 +731,7 @@ body {
     background: none; border: none; border-left: 1px solid rgba(255,255,255,0.10);
     color: rgba(255,255,255,0.55); cursor: pointer;
   }
-  .hana-macc-item.is-open .hana-macc-tog { color: #7EC8FF; }
+  .hana-macc-item.is-open .hana-macc-tog { color: var(--sky); }
   .hana-macc-tog svg { width: 16px; height: 16px; transition: transform 200ms ease; }
   .hana-macc-item.is-open .hana-macc-tog svg { transform: rotate(180deg); }
 
@@ -756,9 +756,9 @@ body {
   .hana-macc-body .hana-mega-sub-link:hover { color: #fff !important; }
   .hana-macc-body .hana-mega-name { color: #fff; }
   .hana-macc-body .hana-mega-card:hover { background: rgba(255,255,255,0.06) !important; }
-  .hana-macc-body .hana-mega-group-heading { color: #7EC8FF !important; }
+  .hana-macc-body .hana-mega-group-heading { color: var(--sky) !important; }
   .hana-macc-body .hana-spec-label[style] { color: rgba(126,200,255,0.85) !important; }
-  .hana-macc-body .hana-link { color: #7EC8FF !important; }
+  .hana-macc-body .hana-link { color: var(--sky) !important; }
   /* group headings and "all …" links are links too: give them a usable tap height (were 15–17px) */
   .hana-macc-body a.hana-mega-group-heading, .hana-macc-body a.hana-link { display: inline-flex !important; align-items: center; min-height: 36px; }
 
@@ -830,7 +830,7 @@ body {
 
 /* Header utility bar on the Midnight geo strip: light grey search box (source fix 20 Oct, item 2) */
 .hana-util-bar .hs-hdr-box { background:#EBEEF2; border:1px solid #EBEEF2; }
-.hana-util-bar .hs-hdr-box.on { background:#fff; border-color:#9CC1E9; }
+.hana-util-bar .hs-hdr-box.on { background:#fff; border-color:var(--ice); }
 .hana-util-bar .hs-hdr-box svg,
 .hana-util-bar .hs-hdr-box i { stroke:#444B54; }
 .hana-util-bar .hs-hdr-input { color:#0E1116; }
@@ -929,10 +929,10 @@ main a:not([class]):hover{color:var(--hana-blue-deep)}
   .hana-macc-body .cm-block+.cm-block{margin-top:18px}
   .hana-macc-body .cm-gl2{margin-top:18px}
   .hana-macc-body .pf-card{margin:4px 0 16px;background:rgba(18,131,221,0.16);border-color:rgba(126,200,255,0.35)}
-  .hana-macc-body .pf-card .pf-k{color:#7EC8FF}
+  .hana-macc-body .pf-card .pf-k{color:var(--sky)}
   .hana-macc-body .pf-card .pf-t{color:#fff}
   .hana-macc-body .pf-card .pf-d{color:rgba(255,255,255,0.65)}
-  .hana-macc-body .pf-card .pf-go{color:#7EC8FF}
+  .hana-macc-body .pf-card .pf-go{color:var(--sky)}
   .hana-macc-body .cm-foot{margin-top:16px}
 }
 

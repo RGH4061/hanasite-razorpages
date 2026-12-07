@@ -278,7 +278,7 @@
   }
 
   /* ── Page-end enquiries band ── */
-  .page-end { position: relative; overflow: hidden; background: #0D3560; }
+  .page-end { position: relative; overflow: hidden; background: var(--navy-ir); }
   #enquiries-topo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
   .page-end-inner {
     position: relative; z-index: 2;

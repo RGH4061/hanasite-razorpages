@@ -113,9 +113,9 @@
   .m-row:hover .m-arrow { color: var(--hana-blue); transform: translateX(2px); }
   .rows--markets { background: linear-gradient(135deg, var(--hana-blue-deep) 0%, #4A4F58 100%); border-color: transparent; }
   .rows--markets .m-row { color: #fff; border-bottom-color: rgba(255,255,255,0.16); }
-  .rows--markets .m-row:hover { color: #7EC8FF; }
+  .rows--markets .m-row:hover { color: var(--sky); }
   .rows--markets .m-row .m-arrow { color: rgba(255,255,255,0.55); }
-  .rows--markets .m-row:hover .m-arrow { color: #7EC8FF; }
+  .rows--markets .m-row:hover .m-arrow { color: var(--sky); }
 
   .cap-photo { width: 100%; height: 100%; min-height: 320px; border-radius: var(--radius-panel); overflow: hidden; border: 1px solid var(--line); position: relative; }
   .cap-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -143,7 +143,7 @@
   .vi-steps { flex: 1; display: flex; align-items: stretch; }
   .vi-card { width: 132px; display: flex; flex-direction: column; background: var(--hana-blue-deep); border: 1px solid var(--hana-blue-deep); border-radius: var(--radius-card); padding: 14px 15px; }
   .band--white .vi-card { background: var(--hana-blue-deep); }
-  .vi-step { font-family: var(--font-text); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #7EC8FF; margin-bottom: 5px; }
+  .vi-step { font-family: var(--font-text); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sky); margin-bottom: 5px; }
   .vi-name { font-family: var(--font-display); font-size: 16px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; color: #fff; margin-bottom: 10px; min-height: 38px; }
   .vi-ops { list-style: none; margin: 0; padding: 0; }
   .vi-ops li { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.72); padding: 5px 0; border-top: 1px solid rgba(255,255,255,0.14); }

@@ -23,7 +23,7 @@
   .lc-prod-nav:hover:not(:disabled) { border-color: var(--hana-blue) !important; color: var(--hana-blue) !important; }
   .cg-scroll, .lc-prod-scroll { scrollbar-width: none; -ms-overflow-style: none; }
   .cg-scroll::-webkit-scrollbar, .lc-prod-scroll::-webkit-scrollbar { display: none; }
-  .oh-video{ position:relative; display:flex; align-items:center; justify-content:center; width:100%; aspect-ratio:16 / 9; padding:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#0B2236; cursor:pointer; }
+  .oh-video{ position:relative; display:flex; align-items:center; justify-content:center; width:100%; aspect-ratio:16 / 9; padding:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--navy); cursor:pointer; }
   .oh-video img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
   .oh-video::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,18,30,0) 40%, rgba(6,18,30,0.45) 100%); }
   .oh-video-play{ position:relative; z-index:2; width:60px; height:60px; border-radius:999px; background:rgba(255,255,255,0.92); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 18px rgba(0,0,0,0.35); transition:transform 150ms ease; }
@@ -45,7 +45,7 @@
   </div>
 </div>
 
-<div class="lc-hero-veil" style="position:relative;height:440px;overflow:hidden;background:#030a17;">
+<div class="lc-hero-veil" style="position:relative;height:440px;overflow:hidden;background:var(--midnight);">
   <img src="/images/ohio-facility.webp" alt="Solon · Ohio, USA" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;" />
   <div class="lc-hero-tex" data-hana-bg="wafer" data-variant="dark" data-accent="cyan" data-fade="none" style="position:absolute;top:0;bottom:0;left:0;width:54%;-webkit-mask-image:linear-gradient(to right,#000 35%,transparent 100%);mask-image:linear-gradient(to right,#000 35%,transparent 100%);opacity:.85;"></div>
   <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(3,10,23,0.94) 0%,rgba(3,10,23,0.78) 30%,rgba(3,10,23,0.32) 52%,rgba(3,10,23,0) 72%);"></div>
@@ -54,7 +54,7 @@
       <div style="max-width:460px;">
         <h1 style="font-family:var(--font-display);font-size:60px;font-weight:700;letter-spacing:-0.03em;line-height:0.98;color:#fff;margin:0 0 18px;">Ohio</h1>
         <p style="font-size:18px;line-height:1.55;color:rgba(255,255,255,0.85);margin:0;">Hana Technologies Inc is Hana’s American RFID design and manufacturing base, with EMS capability. It is a domestic-US option, registered under ITAR and certified to IATF 16949.</p>
-        <div class="hana-spec-label" style="color:#7EC8FF;margin:26px 0 10px;">Visit the Hana Technologies websites</div>
+        <div class="hana-spec-label" style="color:var(--sky);margin:26px 0 10px;">Visit the Hana Technologies websites</div>
         <div style="display:flex;flex-wrap:wrap;gap:12px;"><a href="https://hanarfid.com/" target="_blank" rel="noopener noreferrer" class="hana-btn hana-btn-on-dark" style="padding:15px 26px;font-size:13px;">Hana Technologies — RFID<span style="margin-left:8px;">↗</span></a><a href="https://hana-micro.com/" target="_blank" rel="noopener noreferrer" class="hana-btn hana-btn-on-dark" style="padding:15px 26px;font-size:13px;">Hana Technologies — EMS<span style="margin-left:8px;">↗</span></a></div>
       </div>
     </div>
@@ -100,9 +100,9 @@
   <div style="max-width:1240px;margin:0 auto;padding:52px 32px;position:relative;z-index:1;">
     <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap;">
       <div>
-        <div class="hana-spec-label" style="color:#7EC8FF;margin-bottom:10px;">Factory setup</div>
+        <div class="hana-spec-label" style="color:var(--sky);margin-bottom:10px;">Factory setup</div>
         <h2 class="hana-h3" style="color:#fff;margin-bottom:12px;">Key services and capabilities</h2>
-        <a href="/capabilities" style="display:inline-flex;align-items:center;gap:7px;color:#7EC8FF;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">See full capabilities <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7EC8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+        <a href="/capabilities" style="display:inline-flex;align-items:center;gap:7px;color:var(--sky);text-decoration:none;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">See full capabilities <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7EC8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
       </div>
       <div style="display:flex;gap:10px;flex-shrink:0;">
         <button class="cg-nav" data-scroll-prev aria-label="Previous" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,0.30);background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;"><span style="display:flex;transform:scaleX(-1);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></button>

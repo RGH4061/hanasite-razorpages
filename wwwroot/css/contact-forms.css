@@ -32,7 +32,7 @@
   margin: 0 auto;
   padding: 40px 32px 44px;
 }
-.cf-hero .cf-eyebrow { color: #7EC8FF; }
+.cf-hero .cf-eyebrow { color: var(--sky); }
 .cf-hero h1 {
   font-family: var(--font-display);
   font-weight: 700;

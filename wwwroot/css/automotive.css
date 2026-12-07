@@ -52,7 +52,7 @@
 /* prose links */
 .auto-page p a { color: var(--hana-blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .auto-page p a:hover { color: var(--hana-blue-deep); }
-.auto-page .on-dark p a, .auto-page p a.on-dark { color: #7EC8FF; }
+.auto-page .on-dark p a, .auto-page p a.on-dark { color: var(--sky); }
 
 /* spec strip */
 .auto-spec { display: flex; background: var(--surface); border: 1px solid var(--line);
@@ -296,7 +296,7 @@ body:has(.auto-spoke-grid.is-collapsed) .hana-footer .mm-strip{margin-left:56px}
 .auto-advantage .hana-bg-layer>svg{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 38%,#000 85%);mask-image:linear-gradient(90deg,transparent 0,transparent 38%,#000 85%)}
 .auto-advlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;margin-top:8px}
 .auto-advitem{display:grid;grid-template-columns:36px 1fr;gap:16px;padding:22px 0;border-top:1px solid rgba(255,255,255,.16)}
-.auto-advitem .ic{width:36px;height:36px;border-radius:8px;border:1px solid rgba(126,200,255,.35);display:flex;align-items:center;justify-content:center;color:#7EC8FF}
+.auto-advitem .ic{width:36px;height:36px;border-radius:8px;border:1px solid rgba(126,200,255,.35);display:flex;align-items:center;justify-content:center;color:var(--sky)}
 .auto-advitem .t{font-family:var(--font-display);font-size:17px;font-weight:600;color:#fff;margin-bottom:6px}
 .auto-advitem p{font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.72);margin:0}
 
@@ -382,7 +382,7 @@ body:has(.auto-spoke-grid.is-collapsed) .hana-footer .mm-strip{margin-left:56px}
 .auto-hero .auto-cutaway{grid-template-columns:minmax(0,2.1fr) minmax(280px,1fr);align-items:center}
 .auto-hero .auto-stage{border:0;border-radius:0;background:transparent;overflow:visible}
 .auto-hero .auto-stage img{-webkit-mask-image:radial-gradient(ellipse 58% 56% at 50% 52%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 58% 56% at 50% 52%,#000 55%,transparent 100%)}
-.auto-hero .auto-marker .dot{border-color:rgba(255,255,255,.92);box-shadow:0 0 0 4px rgba(255,255,255,.07),0 0 16px var(--mc,#19C6E6)}
+.auto-hero .auto-marker .dot{border-color:rgba(255,255,255,.92);box-shadow:0 0 0 4px rgba(255,255,255,.07),0 0 16px var(--mc,var(--signal-cyan))}
 .auto-hero .auto-marker--loc .dot{box-shadow:0 0 10px rgba(255,136,62,.85)}
 .auto-hero .auto-legend{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);box-shadow:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .auto-hero .auto-legend .head{color:rgba(255,255,255,.55);border-color:rgba(255,255,255,.12)}
@@ -401,7 +401,7 @@ body:has(.auto-spoke-grid.is-collapsed) .hana-footer .mm-strip{margin-left:56px}
 .auto-page--hub .auto-advantage{margin-top:0}
 
 /* Hub: advantage on a pale blue field with the light grid */
-.auto-page--hub .auto-advantage{background:#EAF2FB}
+.auto-page--hub .auto-advantage{background:var(--tint-pale)}
 .auto-page--hub .auto-advantage .auto-sechead h2{color:var(--ink)}
 .auto-page--hub .auto-advantage .auto-sechead p{color:var(--ink-2)}
 .auto-page--hub .auto-advitem{border-top-color:rgba(14,74,124,.16)}
@@ -412,10 +412,10 @@ body:has(.auto-spoke-grid.is-collapsed) .hana-footer .mm-strip{margin-left:56px}
 
 /* Hub three-tone rhythm below the dark hero: pale blue = credentials (advantage, plants),
    white = browse and read (products, FAQ), dark navy = hero, CTA and footer */
-.auto-page--hub .auto-advantage .hana-bg-layer{background:#EAF2FB!important}
+.auto-page--hub .auto-advantage .hana-bg-layer{background:var(--tint-pale)!important}
 .auto-page--hub #products{background:#fff!important;border-top:0!important}
 .auto-page--hub .auto-pcard{box-shadow:0 1px 2px rgba(14,40,70,.05),0 10px 26px -20px rgba(14,40,70,.35)}
-.auto-page--hub .auto-plantsband{background:#EAF2FB!important;border:0!important}
+.auto-page--hub .auto-plantsband{background:var(--tint-pale)!important;border:0!important}
 .auto-page--hub .auto-plantcard{background:#fff}
 .auto-page--hub .auto-cta .hana-bg-layer{background:radial-gradient(70% 120% at 85% 50%,#111d31 0%,#08111f 55%,#040a16 100%)!important}
 .auto-page--hub .auto-cta{background:#040a16}
@@ -507,14 +507,14 @@ body:has(.auto-spoke-grid.is-collapsed) .hana-footer .mm-strip{margin-left:56px}
 /* Connector from the selected marker to the product card (drawn by js/automotive-cutaway.js:
    angled to the card over the photo on desktop, straight down to the card on phones) */
 .auto-link{position:absolute;z-index:26;height:2px;margin-top:-1px;border-radius:2px;transform-origin:0 50%;
-  background:var(--lc,#19C6E6);box-shadow:0 0 8px var(--lc,#19C6E6);opacity:0;transition:opacity .3s ease;pointer-events:none}
+  background:var(--lc,var(--signal-cyan));box-shadow:0 0 8px var(--lc,var(--signal-cyan));opacity:0;transition:opacity .3s ease;pointer-events:none}
 .auto-link.is-show{opacity:.95}
-.auto-link::after{content:"";position:absolute;right:-4px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--lc,#19C6E6)}
+.auto-link::after{content:"";position:absolute;right:-4px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--lc,var(--signal-cyan))}
 /* colour accent on whichever card edge the connector reaches (data-edge set by the script) */
-.auto-hero .auto-card.is-show[data-edge="top"]{border-top:3px solid var(--lc,#19C6E6)}
-.auto-hero .auto-card.is-show[data-edge="bottom"]{border-bottom:3px solid var(--lc,#19C6E6)}
-.auto-hero .auto-card.is-show[data-edge="left"]{border-left:3px solid var(--lc,#19C6E6)}
-.auto-hero .auto-card.is-show[data-edge="right"]{border-right:3px solid var(--lc,#19C6E6)}
+.auto-hero .auto-card.is-show[data-edge="top"]{border-top:3px solid var(--lc,var(--signal-cyan))}
+.auto-hero .auto-card.is-show[data-edge="bottom"]{border-bottom:3px solid var(--lc,var(--signal-cyan))}
+.auto-hero .auto-card.is-show[data-edge="left"]{border-left:3px solid var(--lc,var(--signal-cyan))}
+.auto-hero .auto-card.is-show[data-edge="right"]{border-right:3px solid var(--lc,var(--signal-cyan))}
 
 /* The clicked or tapped sensor-location dot: ringed in its colour and slightly larger */
 .auto-marker.is-picked{z-index:22}
@@ -541,7 +541,7 @@ body:has(.auto-spoke-grid.is-collapsed) .hana-footer .mm-strip{margin-left:56px}
 .auto-sens-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
 .auto-sens-card { display: grid; grid-template-columns: 44% minmax(0,1fr); border: 1px solid var(--line);
   border-radius: var(--radius-card); overflow: hidden; background: #fff; }
-.auto-sens-card .img { background: #071f35; }
+.auto-sens-card .img { background: var(--navy-markets); }
 .auto-sens-card .img img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
 .auto-sens-card .body { padding: 16px 18px; }
 .auto-sens-card h3 { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--ink);
@@ -575,7 +575,7 @@ body:has(.auto-spoke-grid.is-collapsed) .hana-footer .mm-strip{margin-left:56px}
    (Midnight label cell, open description cell); stacked on phones (23 Oct 2026). */
 .auto-buildrow{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.4fr);border-top:1px solid var(--line)}
 .auto-buildrow:first-child{border-top:0}
-.auto-buildrow .lab{background:radial-gradient(ellipse 90% 140% at 100% 50%,#072c4d 0%,#030a17 70%);padding:20px 26px;display:flex;align-items:center;border-top:1px solid rgba(255,255,255,.10);margin-top:-1px}
+.auto-buildrow .lab{background:radial-gradient(ellipse 90% 140% at 100% 50%,var(--midnight-glow) 0%,var(--midnight) 70%);padding:20px 26px;display:flex;align-items:center;border-top:1px solid rgba(255,255,255,.10);margin-top:-1px}
 .auto-buildrow:first-child .lab{border-top:0;margin-top:0}
 .auto-buildrow .lab h3{font-family:var(--font-display);font-size:17px;font-weight:600;color:#fff;line-height:1.3;letter-spacing:-0.01em;margin:0;text-wrap:balance}
 .auto-buildrow .desc{padding:20px 26px;display:flex;align-items:center;margin:0;font-size:14px;color:var(--ink);line-height:1.6;background:rgba(255,255,255,.72)}

@@ -39,7 +39,7 @@
   .topnav a.current { color: var(--hana-blue); }
 
   /* ── Hero band — dark PCB grid ── */
-  .hero-band { position: relative; overflow: hidden; background: #030a17; }
+  .hero-band { position: relative; overflow: hidden; background: var(--midnight); }
   .hero-pcb-bg { position: absolute; inset: 0; z-index: 0; }
   .hero-overlay {
     position: absolute; inset: 0; pointer-events: none; z-index: 1;

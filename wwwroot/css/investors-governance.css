@@ -50,7 +50,7 @@
   .util-ticker { display: flex; align-items: center; gap: 7px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; }
   .ticker-name  { color: rgba(255,255,255,.7); font-weight: 500; }
   .ticker-price { color: rgba(255,255,255,.9); }
-  .ticker-up    { color: #7EC8FF; }
+  .ticker-up    { color: var(--sky); }
   .util-right { display: flex; align-items: center; }
   .util-link {
     font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500;
@@ -433,7 +433,7 @@
   .page-end {
     position: relative;
     overflow: hidden;
-    background: #0D3560;
+    background: var(--navy-ir);
   }
   #enquiries-topo {
     position: absolute; inset: 0;
