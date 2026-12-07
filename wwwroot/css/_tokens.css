@@ -12,6 +12,32 @@
   --hana-blue-soft: #4E9BDA; /* Pulse/trail, secondary accents */
   --hana-blue-tint: #E5EEF5; /* Icon tinted backgrounds */
 
+  /* ── Brand — Dark blues (backgrounds only, never text) ── */
+  /* Added 7 Dec 2026 from Brand/color-palette.html.        */
+  --midnight:      #030A17; /* Darkest surface: homepage, plants, Careers */
+  --midnight-glow: #072C4D; /* Centre of the Midnight radial */
+  --navy-markets:  #071F35; /* Markets and Automotive dark sections */
+  --navy:          #0B2236; /* Navy radial base: Ohio, Tire Tags, IR FAQ */
+  --navy-ir:       #0D3560; /* Investor Relations dark panels */
+  --deep-start:    #155F9B; /* Capability panel gradient, light end */
+  --deep-end:      #0A3860; /* Capability panel gradient, dark end */
+
+  /* ── Brand — Light blues for dark backgrounds ─────────── */
+  --sky:         #7EC8FF; /* Labels and numbers on dark panels */
+  --ice:         #9CC1E9; /* Eyebrows on Blue Deep, light geo shapes */
+  --signal-cyan: #19C6E6; /* Automotive highlights only */
+
+  /* ── Brand — Light tints ──────────────────────────────── */
+  --tint-pale: #EAF2FB; /* Pale bands */
+  --tint-mist: #D8E6F3; /* Light hero gradient end */
+  --tint-line: #CBDCEA; /* Borders inside blue-tinted cards */
+
+  /* ── Brand — Standard gradients ───────────────────────── */
+  --grad-midnight:   radial-gradient(ellipse 80% 100% at 80% 50%, #072C4D 0%, #030A17 65%);
+  --grad-navy:       radial-gradient(120% 120% at 50% 40%, #16324A 0%, #0B2236 70%, #08192A 100%);
+  --grad-capability: linear-gradient(152deg, #155F9B 0%, #0E4A7C 46%, #0A3860 100%);
+  --grad-light-hero: linear-gradient(120deg, #F7F8FA 35%, #D8E6F3 100%);
+
   /* ── Neutrals — Surface ───────────────────────────────── */
   --bg:      #F7F8FA; /* Page background, markets/capabilities section */
   --surface: #EBEEF2; /* "What sets us apart" bg, spec blocks */
