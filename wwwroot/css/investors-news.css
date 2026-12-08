@@ -446,6 +446,9 @@
     display: inline-block;
     min-width: 22px;
   }
+  /* Video rows (AGM recording): a small play icon in place of the PDF tag */
+  .doctable .filetype.ft-play { vertical-align: -2px; }
+  .doctable .filetype.ft-play svg { display: block; }
   /* Long file names: wrapped lines align with the first line, clear of the PDF tag */
   .doctable td.c-doc { padding-left: var(--s-4); }
   /* Title is its own block beside the tag, so every wrapped line shares one left edge */
