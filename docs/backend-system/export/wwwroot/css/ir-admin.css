@@ -88,6 +88,10 @@
 .ir-btn:hover { background: var(--surface); color: var(--ink); }
 .ir-btn--primary { background: var(--hana-blue); color: #fff; border-color: var(--hana-blue); }
 .ir-btn--primary:hover { background: var(--hana-blue-deep); border-color: var(--hana-blue-deep); color: #fff; }
+/* `.ir-body a` (blue link text) outranks the button class on <a> buttons. */
+.ir-body a.ir-btn--primary, .ir-body a.ir-btn--primary:hover { color: #fff; }
+/* hana-backgrounds.js puts its pattern layer at z-index 0; lift the content above it. */
+[data-hana-bg] > :not(.hana-bg-layer) { position: relative; z-index: 1; }
 .ir-btn--danger { color: var(--error); border-color: #E9B8B2; }
 .ir-btn--danger:hover { background: #FBEAE8; border-color: #E05A4A; }
 .ir-btn--lg { padding: 9px 18px; }
