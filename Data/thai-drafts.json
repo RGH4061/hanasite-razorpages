@@ -1360,7 +1360,7 @@
         "Jiaxing Economic & Technological Development Zone": "เขตพัฒนาเศรษฐกิจและเทคโนโลยีเจียซิง"
       }
     },
-    "/locations/koh-kong": {
+    "/locations/cambodia": {
       "h1": {
         "en": "Koh Kong",
         "th": "เกาะกง",
@@ -1566,7 +1566,7 @@
       },
       "textStatus": "draft"
     },
-    "/locations/koh-kong/certifications": {
+    "/locations/cambodia/certifications": {
       "h1": {
         "en": "Koh Kong certifications",
         "th": "การรับรองมาตรฐานของโรงงานเกาะกง",

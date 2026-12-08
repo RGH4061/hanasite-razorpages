@@ -42,7 +42,7 @@ Key facts:
 - [Lamphun, Thailand](https://www.hanagroup.com/locations/lamphun): EMS plant in northern Thailand.
 - [Ayutthaya, Thailand](https://www.hanagroup.com/locations/ayutthaya): Hana's main OSAT plant.
 - [Jiaxing, China](https://www.hanagroup.com/locations/jiaxing): EMS and OSAT plant in Zhejiang Province.
-- [Koh Kong, Cambodia](https://www.hanagroup.com/locations/koh-kong): EMS plant in the Koh Kong special economic zone.
+- [Koh Kong, Cambodia](https://www.hanagroup.com/locations/cambodia): EMS plant in the Koh Kong special economic zone.
 - [Ohio, USA](https://www.hanagroup.com/locations/ohio): RFID design and manufacturing with EMS capability.
 
 ## Company

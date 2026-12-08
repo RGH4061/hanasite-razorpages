@@ -74,7 +74,7 @@
     },
     "koh-kong": {
       "name": "Koh Kong", "region": "in Cambodia",
-      "location": "/locations/koh-kong", "page": "/locations/koh-kong/certifications",
+      "location": "/locations/cambodia", "page": "/locations/cambodia/certifications",
       "sites": [
         { "name": "", "certs": [
           { "std": "iso9001", "body": "Best ISO", "number": "TAQ24527", "doc": 932, "logo": "/images/certifications/koh-kong-iso9001.webp" },

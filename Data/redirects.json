@@ -313,22 +313,22 @@
     },
     {
       "from": "/Manufacturing/Kk",
-      "to": "/locations/koh-kong",
+      "to": "/locations/cambodia",
       "group": "Locations"
     },
     {
       "from": "/Manufacturing/KkProduct",
-      "to": "/locations/koh-kong",
+      "to": "/locations/cambodia",
       "group": "Locations"
     },
     {
       "from": "/Manufacturing/KkQty",
-      "to": "/locations/koh-kong/certifications",
+      "to": "/locations/cambodia/certifications",
       "group": "Locations"
     },
     {
       "from": "/Manufacturing/KkNews",
-      "to": "/locations/koh-kong",
+      "to": "/locations/cambodia",
       "group": "Locations"
     },
     {
@@ -465,6 +465,26 @@
       "from": "/why-hana",
       "to": "/about",
       "group": "Retired during rebuild"
+    },
+    {
+      "from": "/locations/koh-kong",
+      "to": "/locations/cambodia",
+      "group": "Locations"
+    },
+    {
+      "from": "/locations/koh-kong/certifications",
+      "to": "/locations/cambodia/certifications",
+      "group": "Locations"
+    },
+    {
+      "from": "/th/locations/koh-kong",
+      "to": "/th/locations/cambodia",
+      "group": "Locations"
+    },
+    {
+      "from": "/th/locations/koh-kong/certifications",
+      "to": "/th/locations/cambodia/certifications",
+      "group": "Locations"
     }
   ]
 }

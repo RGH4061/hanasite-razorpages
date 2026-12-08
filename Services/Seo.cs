@@ -71,7 +71,7 @@ public static class Seo
         ["/locations/ayutthaya"] = "Ayutthaya",
         ["/locations/lamphun"] = "Lamphun",
         ["/locations/jiaxing"] = "Jiaxing",
-        ["/locations/koh-kong"] = "Koh Kong",
+        ["/locations/cambodia"] = "Hana Cambodia",
         ["/locations/ohio"] = "Ohio",
         ["/markets"] = "Markets",
         ["/markets/access-control"] = "Access Control",
@@ -307,7 +307,7 @@ public static class Seo
         ["/locations/lamphun"] = ("Hana Microelectronics, Lamphun plant", "Northern Region Industrial Estate", "Lamphun", "Lamphun", null, "TH"),
         ["/locations/ayutthaya"] = ("Hana Semiconductor (Ayutthaya), Ayutthaya plant", "Hi-Tech Industrial Estate, Bang Pa-in", "Bang Pa-in", "Ayutthaya", null, "TH"),
         ["/locations/jiaxing"] = ("Hana Microelectronics, Jiaxing plant", null, "Jiaxing", "Zhejiang", null, "CN"),
-        ["/locations/koh-kong"] = ("Hana Microelectronics, Koh Kong plant", null, null, "Koh Kong", null, "KH"),
+        ["/locations/cambodia"] = ("Hana Microelectronics, Koh Kong plant", null, null, "Koh Kong", null, "KH"),
         ["/locations/ohio"] = ("Hana Technologies, Ohio plant", "29000 Aurora Road", "Solon", "OH", "44139", "US"),
     };
 

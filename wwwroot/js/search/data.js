@@ -13,7 +13,7 @@ PAGES.push(
   {"n": "Ayutthaya RBA/CSR policy", "u": "/locations/ayutthaya/rba-csr-policy", "t": "Sub-page", "s": "Locations", "k": "Ayutthaya RBA CSR policy, RBA standards and conflict minerals policy", "p": "MEDIUM"},
   {"n": "Lamphun certifications", "u": "/locations/lamphun/certifications", "t": "Sub-page", "s": "Locations", "k": "Lamphun plant certificates", "p": "MEDIUM"},
   {"n": "Jiaxing certifications", "u": "/locations/jiaxing/certifications", "t": "Sub-page", "s": "Locations", "k": "Jiaxing plant certificates", "p": "MEDIUM"},
-  {"n": "Koh Kong certifications", "u": "/locations/koh-kong/certifications", "t": "Sub-page", "s": "Locations", "k": "Koh Kong plant certificates", "p": "MEDIUM"},
+  {"n": "Koh Kong certifications", "u": "/locations/cambodia/certifications", "t": "Sub-page", "s": "Locations", "k": "Koh Kong plant certificates", "p": "MEDIUM"},
   {"n": "Ohio certifications", "u": "/locations/ohio/certifications", "t": "Sub-page", "s": "Locations", "k": "Ohio plant certificates", "p": "MEDIUM"},
   /* The anonymous feedback form (24 Nov 2026), reached from the Contact page's Feedback tab. */
   {"n": "Anonymous Feedback Form", "u": "/contact/anonymous", "t": "Sub-page", "s": "Contact", "k": "anonymous feedback form", "p": "MEDIUM"}
@@ -131,7 +131,7 @@ const MORE_TERMS = {
  "/contact/anonymous": "feedback, feedback form, anonymous, anonymous feedback, anonymous form, anonymous report, report a concern, raise a concern, concern, complaint, complaints, grievance, whistleblower, whistleblowing, whistle blower, speak up, ethics hotline, ethics report, misconduct, fraud, corruption, bribery",
  "/locations/lamphun/certifications": "certificates certificate certification pdf quality certificates iso certificates",
  "/locations/jiaxing/certifications": "certificates certificate certification pdf quality certificates iso certificates",
- "/locations/koh-kong/certifications": "certificates certificate certification pdf quality certificates iso certificates",
+ "/locations/cambodia/certifications": "certificates certificate certification pdf quality certificates iso certificates",
  "/locations/ohio/certifications": "certificates certificate certification pdf quality certificates iso certificates"
 };
 Object.keys(MORE_TERMS).forEach(u => { TERMS[u] = ((TERMS[u] || "") + " " + MORE_TERMS[u]).trim(); });
@@ -199,7 +199,7 @@ const SITES = {
  ayt:{n:"Ayutthaya",c:"Thailand",r:"OSAT · EMS",u:"/locations/thailand/ayutthaya/",cu:"/locations/ayutthaya/certifications"},
  lpn:{n:"Lamphun",c:"Thailand",r:"EMS",u:"/locations/thailand/lamphun/",cu:"/locations/lamphun/certifications"},
  jx:{n:"Jiaxing",c:"China",r:"EMS",u:"/locations/china/jiaxing/",cu:"/locations/jiaxing/certifications"},
- kk:{n:"Koh Kong",c:"Cambodia",r:"EMS",u:"/locations/cambodia/koh-kong/",cu:"/locations/koh-kong/certifications"},
+ kk:{n:"Koh Kong",c:"Cambodia",r:"EMS",u:"/locations/cambodia/koh-kong/",cu:"/locations/cambodia/certifications"},
  oh:{n:"Ohio",c:"USA",r:"RFID & Optical",u:"/locations/usa/ohio/",cu:"/locations/ohio/certifications"}
 };
 
