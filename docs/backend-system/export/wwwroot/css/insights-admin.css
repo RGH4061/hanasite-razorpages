@@ -55,6 +55,10 @@
 .ins-rowlink .sub { display: block; font-size: 11px; color: #9BA3AF; margin-top: 3px; }
 .ins-golive { display: block; font-family: var(--font-mono, 'IBM Plex Mono', monospace); font-size: 10.5px; color: var(--hana-blue); margin-top: 4px; }
 .ins-newbtn { margin-left: auto; }
+/* Articles / Industry updates switch: sits in the content column, directly above the filters. */
+.ir-tabs.ins-listtabs { background: none; padding: 0; margin: 0 0 16px; border-bottom: 1px solid var(--line); }
+.ins-listtabs .ir-tab { font-size: 12.5px; padding: 12px 18px 11px; border-bottom-width: 3px; margin-bottom: -1px; }
+.ins-listtabs .ir-tab:first-child { padding-left: 2px; }
 .ins-tabcount { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 10px; background: var(--surface); color: var(--ink-3); font-size: 10px; letter-spacing: 0; }
 .ir-tab.is-active .ins-tabcount { background: var(--hana-blue-tint); color: var(--hana-blue); }
 

@@ -24,11 +24,6 @@
 <body class="ir-body">
     <partial name="_InsightsHeader" model="@Model.CurrentUser" />
 
-    <nav class="ir-tabs" aria-label="Insights content">
-        <a class="ir-tab@(Model.OnUpdates ? "" : " is-active")" href="@Url.Page("/Admin/Insights/Index", new { tab = "articles" })">Articles <span class="ins-tabcount">@Model.ArticleTabCount</span></a>
-        <a class="ir-tab@(Model.OnUpdates ? " is-active" : "")" href="@Url.Page("/Admin/Insights/Index", new { tab = "updates" })">Industry updates <span class="ins-tabcount">@Model.UpdateTabCount</span></a>
-    </nav>
-
     <div class="ins-statsbar">
         <div class="ins-statsbar-inner">
             <div class="ins-stat"><div class="v ins-stat--published">@Model.PublishedCount</div><div class="l">Published</div></div>
@@ -39,6 +34,10 @@
     </div>
 
     <main class="ir-wrap">
+        <nav class="ir-tabs ins-listtabs" aria-label="Insights content">
+            <a class="ir-tab@(Model.OnUpdates ? "" : " is-active")" href="@Url.Page("/Admin/Insights/Index", new { tab = "articles" })">Articles <span class="ins-tabcount">@Model.ArticleTabCount</span></a>
+            <a class="ir-tab@(Model.OnUpdates ? " is-active" : "")" href="@Url.Page("/Admin/Insights/Index", new { tab = "updates" })">Industry updates <span class="ins-tabcount">@Model.UpdateTabCount</span></a>
+        </nav>
         <partial name="_insights_FilterBar" />
 
         <div class="ir-listhead">
