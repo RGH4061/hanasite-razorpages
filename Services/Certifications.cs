@@ -20,7 +20,12 @@ public static class Certifications
     public sealed record Standard(string Name, string Area, string? Short, string? Label, string? Chip, string? Status);
     public sealed record Cert(string Std, string? Body, string? Number, int? Doc, string? Logo);
     public sealed record Site(string Name, List<Cert> Certs);
-    public sealed record Plant(string Name, string Region, string Location, string Page, List<Site> Sites);
+    public sealed record Plant(string Name, string Region, string Location, string Page, List<Site> Sites)
+    {
+        /// Optional "title" in the JSON, for when the page heading should differ from the plant name.
+        public string? Title { get; init; }
+        public string Heading => Title ?? Name;
+    }
     sealed record Data(Dictionary<string, Standard> Standards, Dictionary<string, Plant> Plants);
 
     static readonly JsonSerializerOptions Options = new()

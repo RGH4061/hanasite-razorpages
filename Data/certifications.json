@@ -73,7 +73,7 @@
       ]
     },
     "koh-kong": {
-      "name": "Koh Kong", "region": "in Cambodia",
+      "name": "Koh Kong", "title": "Cambodia (Koh Kong)", "region": "in Cambodia",
       "location": "/locations/cambodia", "page": "/locations/cambodia/certifications",
       "sites": [
         { "name": "", "certs": [
