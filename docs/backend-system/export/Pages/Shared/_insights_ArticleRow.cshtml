@@ -16,7 +16,7 @@
         <span class="t">@a.Title</span>
         <span class="sub ir-cell-mono">@a.PublicPath</span>
     </a>
-    <div class="ir-cell-muted">@a.Category</div>
+    <div class="ir-cell-muted">@(a.IsUpdate ? a.Topic : a.Category)</div>
     <div class="ir-cell-muted">@a.Format</div>
     <div><partial name="_insights_CheckPill" model="@Model.Checks" /></div>
     <div class="ir-cell-mono">@a.ModifiedAt</div>

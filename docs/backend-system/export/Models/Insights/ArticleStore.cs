@@ -150,8 +150,38 @@ namespace HanaSite.Models.Insights
                 ModifiedOn = "2026-10-08", ModifiedAt = "08 Oct 2026",
                 CreatedBy = "Northlight SEO",
                 Audit = new() { new AuditEntry { When = "08 Oct 2026", What = "Draft created by Northlight SEO" } }
-            }
+            },
+            // The five other industry updates live on the site today (Pages/Insights/Commentary).
+            Update("u2", "Thailand's semiconductor strategy: real foundations, open questions", "thailand-semiconductor-strategy", "Sourcing & supply chain", "2026-10-06",
+                   "Thailand approves plan to establish domestic chipset ecosystem by 2050", "Developing Telecoms",
+                   "https://developingtelecoms.com/telecom-business/telecom-regulation/20876-thailand-approves-plan-to-establish-domestic-chipset-ecosystem-by-2050.html", "Thailand semiconductor strategy"),
+            Update("u3", "External laser source modules for co-packaged optics: what to watch", "external-laser-source-co-packaged-optics", "AI data-center infrastructure", "2026-10-08",
+                   "ECOC 2026 Showcases New Optical Communications Launches", "LEDinside (reposting optics.org)",
+                   "https://www.ledinside.com/news/2026/9/2026_09_30_04", "external laser source"),
+            Update("u4", "Global vehicle sales forecast: what a hybrid-weighted mix means for electronics", "global-vehicle-sales-forecast", "Automotive & electrification", "2026-10-08",
+                   "3Q26 Automotive SoC and Memory Datasheet (summary page)", "TrendForce",
+                   "https://www.trendforce.com/research/download/RP260930EO", "global vehicle sales forecast"),
+            // The live page links this source over http://; the editor asks for https.
+            Update("u5", "Memory contract prices in 4Q26: what rising DRAM and NAND costs mean for PCBA", "memory-contract-prices-pcba", "Sourcing & supply chain", "2026-10-08",
+                   "AI Server Demand Keeps Memory Contract Prices Rising in 4Q26, While Consumer-Side Pressure Persists", "TrendForce",
+                   "https://www.trendforce.com/presscenter/news/20260930-13258.html", "memory contract prices"),
+            Update("u6", "SiC substrate market recovery: what it means for power packaging", "sic-substrate-market-recovery", "Power electronics", "2026-10-08",
+                   "SiC substrate market shows signs of recovery, driven by demand from vehicles, energy and AI infrastructure", "DIGITIMES Research",
+                   "https://digitimes.com/reports/item.php?id=20260929RS400", "SiC substrate market")
         };
+
+        private static Article Update(string id, string title, string slug, string topic, string published,
+                                      string sourceHeadline, string publication, string sourceUrl, string keyphrase) =>
+            new()
+            {
+                Id = id, Title = title, Slug = slug, Format = Article.IndustryUpdate, Topic = topic,
+                SourceHeadline = sourceHeadline, SourcePublication = publication, SourceUrl = sourceUrl,
+                PrimaryKeyphrase = keyphrase,
+                Author = "Hana Engineering Team", Status = "published",
+                PublishedAt = published, ModifiedOn = published, ModifiedAt = Display(published),
+                MetaTitle = title, Summary = "", BodyHtml = "",
+                Audit = new() { new AuditEntry { When = Display(published), What = "Published" } }
+            };
 
         /// <param name="modifiedOn">ISO yyyy-MM-dd; the display string is derived from it.</param>
         private static Article Seed(string id, string title, string slug, string category, string ctype,

@@ -25,15 +25,27 @@ namespace HanaSite.Pages.Admin.Insights
 
         [TempData] public string? Toast { get; set; }
 
-        public int PublishedCount => ArticleStore.CountByStatus("published");
-        public int ReviewCount => ArticleStore.CountByStatus("review");
-        public int DraftCount => ArticleStore.CountByStatus("draft");
-        public int ScheduledCount => ArticleStore.CountByStatus("scheduled");
+        /// <summary>articles (guides, explainers, site profiles) | updates (industry updates).</summary>
+        [BindProperty(SupportsGet = true)] public string Tab { get; set; } = "articles";
+        public bool OnUpdates => Tab == "updates";
+
+        private IEnumerable<Article> InTab =>
+            ArticleStore.All.Where(a => a.IsUpdate == OnUpdates);
+
+        public int ArticleTabCount => ArticleStore.All.Count(a => !a.IsUpdate);
+        public int UpdateTabCount => ArticleStore.All.Count(a => a.IsUpdate);
+
+        // The stats bar counts the open tab only.
+        public int PublishedCount => InTab.Count(a => a.Status == "published");
+        public int ReviewCount => InTab.Count(a => a.Status == "review");
+        public int DraftCount => InTab.Count(a => a.Status == "draft");
+        public int ScheduledCount => InTab.Count(a => a.Status == "scheduled");
 
         public void OnGet()
         {
             // Sort on the ISO field — ModifiedAt is a display string and does not sort.
-            Articles = ArticleStore.All.OrderByDescending(a => a.ModifiedOn).ToList();
+            if (Tab != "updates") Tab = "articles";
+            Articles = InTab.OrderByDescending(a => a.ModifiedOn).ToList();
             Checks = Articles.ToDictionary(a => a.Id, ArticleChecks.Run);
         }
 

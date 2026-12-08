@@ -24,6 +24,11 @@
 <body class="ir-body">
     <partial name="_InsightsHeader" model="@Model.CurrentUser" />
 
+    <nav class="ir-tabs" aria-label="Insights content">
+        <a class="ir-tab@(Model.OnUpdates ? "" : " is-active")" href="@Url.Page("/Admin/Insights/Index", new { tab = "articles" })">Articles <span class="ins-tabcount">@Model.ArticleTabCount</span></a>
+        <a class="ir-tab@(Model.OnUpdates ? " is-active" : "")" href="@Url.Page("/Admin/Insights/Index", new { tab = "updates" })">Industry updates <span class="ins-tabcount">@Model.UpdateTabCount</span></a>
+    </nav>
+
     <div class="ins-statsbar">
         <div class="ins-statsbar-inner">
             <div class="ins-stat"><div class="v ins-stat--published">@Model.PublishedCount</div><div class="l">Published</div></div>
@@ -37,15 +42,22 @@
         <partial name="_insights_FilterBar" />
 
         <div class="ir-listhead">
-            <h2>Insight articles</h2>
-            <div class="count" id="ins-count">@Model.Articles.Count articles</div>
-            <a class="ir-btn ir-btn--primary ins-newbtn" href="@Url.Page("/Admin/Insights/ArticleForm")">+ New insight</a>
+            <h2>@(Model.OnUpdates ? "Industry updates" : "Articles")</h2>
+            <div class="count" id="ins-count">@Model.Articles.Count @(Model.OnUpdates ? "updates" : "articles")</div>
+            @if (Model.OnUpdates)
+            {
+                <a class="ir-btn ir-btn--primary ins-newbtn" href="@Url.Page("/Admin/Insights/ArticleForm", new { format = "update" })">+ New industry update</a>
+            }
+            else
+            {
+                <a class="ir-btn ir-btn--primary ins-newbtn" href="@Url.Page("/Admin/Insights/ArticleForm")">+ New article</a>
+            }
         </div>
 
         <div class="ir-listwrap">
             <div class="ir-grid ir-grid--insights" id="ins-list">
                 <div class="ir-headrow">
-                    <div>Article</div><div>Category</div><div>Format</div>
+                    <div>@(Model.OnUpdates ? "Update" : "Article")</div><div>@(Model.OnUpdates ? "Topic" : "Category")</div><div>Format</div>
                     <div>Checks</div><div>Updated</div><div>Status</div><div></div>
                 </div>
                 @foreach (var a in Model.Articles)

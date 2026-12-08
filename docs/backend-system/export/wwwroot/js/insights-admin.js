@@ -35,7 +35,8 @@
         if (ok) shown++;
       });
 
-      if (out) out.textContent = shown + ' of ' + rows.length + ' articles';
+      var noun = out && /update/.test(out.textContent) ? ' updates' : ' articles';
+      if (out) out.textContent = shown + ' of ' + rows.length + noun;
       if (none) none.hidden = shown !== 0 || rows.length === 0;
       var active = controls.some(function (c) { return (c.value || '').length > 0; });
       if (clear) clear.hidden = !active;

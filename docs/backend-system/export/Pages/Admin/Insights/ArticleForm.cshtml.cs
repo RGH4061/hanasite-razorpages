@@ -114,6 +114,7 @@ namespace HanaSite.Pages.Admin.Insights
         {
             Existing = ArticleStore.Find(Id);
             if (Existing != null) Input = ToInput(Existing);
+            else if (Request.Query["format"] == "update") Input.Format = Article.IndustryUpdate;
             if (Input.Faq.Count == 0) Input.Faq.Add(new FaqPair());
             if (Input.Entities.Count == 0) Input.Entities.Add(new ArticleEntity());
             Recalculate();
