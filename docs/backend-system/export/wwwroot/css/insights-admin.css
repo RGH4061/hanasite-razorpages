@@ -90,6 +90,14 @@
 .ins-hint { font-size: 11.5px; color: var(--ink-3); line-height: 1.5; }
 
 /* ── Headline / address ───────────────────────────────────── */
+/* Editor fields carry no ir-input / ir-select / ir-textarea class, so style them here
+   to match the IR forms. */
+.ins-editgrid .ir-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.ins-editgrid .ir-field select,
+.ins-editgrid .ir-field textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: var(--radius-button); font-size: 13px; font-family: var(--font-text); background: var(--white); color: var(--ink); box-sizing: border-box; }
+.ins-editgrid .ir-field textarea { resize: vertical; min-height: 78px; line-height: 1.6; }
+.ins-editgrid .ins-slugrow input { width: auto; }
+.ins-editgrid .ir-field input.ins-headline { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
 .ins-headline { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
 .ins-slugrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .ins-slugprefix { font-size: 11px; color: var(--ink-3); }

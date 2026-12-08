@@ -146,8 +146,8 @@
                         <button type="button" class="ins-tool" data-cmd="createLink">Link</button>
                         <button type="button" class="ins-tool" data-cmd="removeFormat">Clear</button>
                         <span class="ins-wordmeter @(Model.WordsInBand ? "is-ok" : "is-warn")" id="ins-wordmeter"
-                              data-min="@Model.Band.Min" data-max="@Model.Band.Max" data-type="@Model.Input.ContentType">
-                            @Model.Parsed.Words words · @Model.Band.Min.ToString("N0")–@Model.Band.Max.ToString("N0") for @Model.Input.ContentType
+                              data-min="@Model.Band.Min" data-max="@Model.Band.Max" data-type="@(Model.IsUpdate ? "Industry update" : Model.Input.ContentType)">
+                            @Model.Parsed.Words words · @Model.Band.Min.ToString("N0")–@Model.Band.Max.ToString("N0") for @(Model.IsUpdate ? "Industry update" : Model.Input.ContentType)
                         </span>
                     </div>
 
