@@ -75,7 +75,7 @@
                         <span asp-validation-for="Input.Title" class="ir-val"></span>
                     </div>
                     <div class="ir-field ins-slugrow">
-                        <span class="ins-slugprefix">hanagroup.com/insights/</span>
+                        <span class="ins-slugprefix" id="ins-slugprefix">hanagroup.com@(Model.PathPrefix)</span>
                         <input asp-for="Input.Slug" class="ir-cell-mono" aria-label="Page address" />
                         <button type="button" class="ir-btn" id="ins-slug-from-title">From headline</button>
                         <span asp-validation-for="Input.Slug" class="ir-val"></span>
@@ -85,6 +85,24 @@
                         <textarea asp-for="Input.Summary" rows="3" placeholder="What the reader gets out of this."></textarea>
                         <span asp-validation-for="Input.Summary" class="ir-val"></span>
                     </div>
+                </section>
+
+                <section class="ir-card ins-source" id="ins-source" hidden="@(!Model.IsUpdate)">
+                    <h3 class="ins-cardhead">In response to</h3>
+                    <p class="ins-hint">Industry updates only. The story this update responds to, shown above the key takeaways.</p>
+                    <div class="ir-field">
+                        <label asp-for="Input.SourceHeadline">Source headline</label>
+                        <input asp-for="Input.SourceHeadline" placeholder="As published" />
+                    </div>
+                    <div class="ir-field">
+                        <label asp-for="Input.SourcePublication">Publication</label>
+                        <input asp-for="Input.SourcePublication" placeholder="e.g. Semiconductor Today" />
+                    </div>
+                    <div class="ir-field">
+                        <label asp-for="Input.SourceUrl">Source link</label>
+                        <input asp-for="Input.SourceUrl" type="url" class="ir-cell-mono" placeholder="https://" />
+                    </div>
+                    <div class="ir-note"><strong>Before approving an industry update:</strong> no earnings or share-price stories; no competing EMS or OSAT manufacturer named or featured; the story supports manufacturing in Asia or is location-neutral, never onshoring to Europe or the US.</div>
                 </section>
 
                 <section class="ir-card">
@@ -211,6 +229,26 @@
 
                 <section class="ir-card">
                     <h3 class="ins-cardhead">Article details</h3>
+                    <div class="ir-field">
+                        <label asp-for="Input.Format">Format</label>
+                        <select asp-for="Input.Format" id="ins-format">
+                            @foreach (var f in ArticleStore.Formats)
+                            {
+                                <option value="@f">@f</option>
+                            }
+                        </select>
+                        <span class="ins-hint">Industry updates publish to /insights/commentary/ and appear only in the hub's "Latest industry updates" box.</span>
+                    </div>
+                    <div class="ir-field">
+                        <label asp-for="Input.Topic">Topic</label>
+                        <select asp-for="Input.Topic">
+                            <option value="">Not set</option>
+                            @foreach (var t in ArticleStore.Topics)
+                            {
+                                <option value="@t">@t</option>
+                            }
+                        </select>
+                    </div>
                     <div class="ir-field">
                         <label asp-for="Input.ContentType">Content type — sets the word-count band</label>
                         <select asp-for="Input.ContentType" id="ins-contenttype">

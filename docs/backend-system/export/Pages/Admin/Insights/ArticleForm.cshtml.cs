@@ -58,6 +58,12 @@ namespace HanaSite.Pages.Admin.Insights
             [Required] public string Category { get; set; } = "Technical";
             [Required] public string ContentType { get; set; } = "Standard";
             [Required] public string BuyerType { get; set; } = "Technical";
+            [Required] public string Format { get; set; } = "Explainer";
+            public string Topic { get; set; } = "";
+
+            public string? SourceHeadline { get; set; }
+            public string? SourcePublication { get; set; }
+            public string? SourceUrl { get; set; }
 
             [Required(ErrorMessage = "Choose the market or capability page this article links to.")]
             public string CapabilityLink { get; set; } = "";
@@ -93,10 +99,12 @@ namespace HanaSite.Pages.Admin.Insights
 
         public string ReadTime => Math.Max(1, (int)Math.Ceiling(Parsed.Words / 200.0)) + " min";
         public (int Min, int Max) Band =>
-            ArticleChecks.Bands.TryGetValue(Input.ContentType, out var b) ? b : ArticleChecks.Bands["Standard"];
+            ArticleChecks.BandFor(Input.Format, Input.ContentType);
+        public bool IsUpdate => Input.Format == Article.IndustryUpdate;
+        public string PathPrefix => IsUpdate ? "/insights/commentary/" : "/insights/";
         public bool WordsInBand => Parsed.Words >= Band.Min && Parsed.Words <= Band.Max;
         public string CanonicalPreview =>
-            string.IsNullOrWhiteSpace(Input.Canonical) ? "https://hanagroup.com/insights/" + Input.Slug : Input.Canonical!;
+            string.IsNullOrWhiteSpace(Input.Canonical) ? "https://hanagroup.com" + PathPrefix + Input.Slug : Input.Canonical!;
 
         public int FaqInBody => Parsed.FaqInBody.Count;
         public int SourcesInBody => Parsed.SourceLinksInBody.Count;
@@ -237,6 +245,11 @@ namespace HanaSite.Pages.Admin.Insights
             a.Category = Input.Category;
             a.ContentType = Input.ContentType;
             a.BuyerType = Input.BuyerType;
+            a.Format = Input.Format;
+            a.Topic = Input.Topic;
+            a.SourceHeadline = Input.SourceHeadline;
+            a.SourcePublication = Input.SourcePublication;
+            a.SourceUrl = Input.SourceUrl;
             a.CapabilityLink = Input.CapabilityLink;
             a.MetaTitle = Input.MetaTitle;
             a.MetaDescription = Input.MetaDescription;
@@ -258,6 +271,8 @@ namespace HanaSite.Pages.Admin.Insights
         {
             Title = a.Title, Slug = a.Slug, Summary = a.Summary, BodyHtml = a.BodyHtml,
             Category = a.Category, ContentType = a.ContentType, BuyerType = a.BuyerType,
+            Format = a.Format, Topic = a.Topic,
+            SourceHeadline = a.SourceHeadline, SourcePublication = a.SourcePublication, SourceUrl = a.SourceUrl,
             CapabilityLink = a.CapabilityLink ?? "",
             MetaTitle = a.MetaTitle, MetaDescription = a.MetaDescription,
             PrimaryKeyphrase = a.PrimaryKeyphrase,

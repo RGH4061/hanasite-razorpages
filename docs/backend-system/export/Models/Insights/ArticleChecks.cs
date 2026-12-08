@@ -54,8 +54,8 @@ namespace HanaSite.Models.Insights
     /// The publish checklist. Runs on every editor POST and again before publish.
     /// Block = publication is refused (Save as draft still works).
     /// Warn  = shown to whoever publishes; they decide.
-    /// Word lists (banned terms, customer names) are deliberately NOT here —
-    /// that review happens on the writing side, outside this tool.
+    /// The Hana house rules come first and all block; their word lists live in
+    /// HouseRuleLists (database table on merge, SuperAdmin-only screen).
     /// </summary>
     public static class ArticleChecks
     {
@@ -64,8 +64,14 @@ namespace HanaSite.Models.Insights
             ["Standard"] = (800, 1500),
             ["Listicle"] = (1500, 2500),
             ["How-to"] = (2000, 2800),
-            ["Announcement"] = (300, 500)
+            ["Announcement"] = (300, 500),
+            [Article.IndustryUpdate] = (500, 800)   // live commentary pages run 580–680 words
         };
+
+        /// <summary>Industry updates use their own band whatever the content type says.</summary>
+        public static (int Min, int Max) BandFor(string format, string contentType) =>
+            format == Article.IndustryUpdate ? Bands[Article.IndustryUpdate]
+            : Bands.TryGetValue(contentType, out var b) ? b : Bands["Standard"];
 
         private static readonly string[] Openers = { "in this article", "this article explains", "in today" };
         private static readonly string[] Recaps = { "in conclusion", "in summary", "to recap", "as we've seen" };
@@ -78,7 +84,8 @@ namespace HanaSite.Models.Insights
         {
             var m = Body.Parse(a.BodyHtml);
             var kw = a.PrimaryKeyphrase;
-            var band = Bands.TryGetValue(a.ContentType, out var b) ? b : Bands["Standard"];
+            var band = BandFor(a.Format, a.ContentType);
+            var bandName = a.IsUpdate ? Article.IndustryUpdate : a.ContentType;
             var body = m.Text;
             var opening = m.Opening;
             var first100 = string.Join(" ", Regex.Split(opening, @"\s+").Take(100));
@@ -97,6 +104,8 @@ namespace HanaSite.Models.Insights
 
             var result = new CheckResult();
 
+            result.Groups.Add(HouseRules.Run(a));
+
             result.Groups.Add(new CheckGroup { Key = "search", Label = "Search listing", Items = new()
             {
                 C("Search title length", a.MetaTitle.Length + " of 60 characters", CheckLevel.Warn,
@@ -107,7 +116,7 @@ namespace HanaSite.Models.Insights
                   a.MetaDescription.Length >= 120 && a.MetaDescription.Length <= 155),
                 C("Description carries the phrases", "Key phrase and at least one secondary", CheckLevel.Warn,
                   Body.PhraseIn(kw, a.MetaDescription) && a.SecondaryKeyphrases.Any(s => Body.PhraseIn(s, a.MetaDescription))),
-                C("Address format", "/insights/" + a.Slug + " · lowercase, hyphens, no trailing slash", CheckLevel.Block,
+                C("Address format", a.PublicPath + " · lowercase, hyphens, no trailing slash", CheckLevel.Block,
                   Regex.IsMatch(a.Slug ?? "", "^[a-z0-9]+(-[a-z0-9]+)*$")),
                 C("Address carries the key phrase", "No stop words in the address", CheckLevel.Warn,
                   Body.PhraseIn(kw, (a.Slug ?? "").Replace("-", " ")) &&
@@ -133,7 +142,7 @@ namespace HanaSite.Models.Insights
 
             result.Groups.Add(new CheckGroup { Key = "structure", Label = "Structure", Items = new()
             {
-                C("Word count in band", m.Words + " words · " + band.Min.ToString("N0") + "–" + band.Max.ToString("N0") + " for " + a.ContentType, CheckLevel.Warn,
+                C("Word count in band", m.Words + " words · " + band.Min.ToString("N0") + "–" + band.Max.ToString("N0") + " for " + bandName, CheckLevel.Warn,
                   m.Words >= band.Min && m.Words <= band.Max),
                 C("Body starts at H2", m.HasH1 ? "An H1 was found in the body" : "No H1 in the body", CheckLevel.Warn, !m.HasH1),
                 C("Opening length", m.OpeningWords + " words · 50–100", CheckLevel.Warn, m.OpeningWords >= 50 && m.OpeningWords <= 100),
@@ -142,8 +151,12 @@ namespace HanaSite.Models.Insights
                 C("No statistic in the first sentence", "Percentages and cited figures", CheckLevel.Warn,
                   !Regex.IsMatch(Body.Sentences(opening).FirstOrDefault() ?? "", @"\d+(\.\d+)?\s*%")),
                 C("First H2 arrives early", "Within the first 540 words", CheckLevel.Warn, m.Sections.Count > 0 && m.OpeningWords <= 540),
-                C("Section lengths", m.Sections.Count > 0 ? "120–450 words each, closing section exempt" : "No sections yet", CheckLevel.Warn,
-                  m.Sections.Count > 0 && m.Sections.Take(Math.Max(0, m.Sections.Count - 1)).All(s => s.Words >= 120 && s.Words <= 450)),
+                // Industry updates are ~600 words over four or five short sections, so the
+                // 120–450 word section band (written for long articles) does not apply.
+                a.IsUpdate
+                  ? C("Section lengths", "Not checked for industry updates", CheckLevel.Warn, true)
+                  : C("Section lengths", m.Sections.Count > 0 ? "120–450 words each, closing section exempt" : "No sections yet", CheckLevel.Warn,
+                      m.Sections.Count > 0 && m.Sections.Take(Math.Max(0, m.Sections.Count - 1)).All(s => s.Words >= 120 && s.Words <= 450)),
                 C("Section opening sentences", "30 words at most", CheckLevel.Warn, m.Sections.All(s => Body.Words(s.FirstSentence) <= 30)),
                 C("One heading asks a question", m.Sections.Any(s => s.IsQuestion) ? "Found" : "None end with a question mark", CheckLevel.Warn,
                   m.Sections.Any(s => s.IsQuestion)),
@@ -153,6 +166,23 @@ namespace HanaSite.Models.Insights
                 C("Closing does not recap", "No \"In conclusion\", \"In summary\", \"To recap\"", CheckLevel.Warn,
                   closing == null || !Recaps.Any(p => closing.Text.Trim().ToLowerInvariant().StartsWith(p)))
             }});
+
+            if (a.IsUpdate)
+            {
+                var url = a.SourceUrl ?? "";
+                result.Groups.Add(new CheckGroup { Key = "update", Label = "Industry update", Items = new()
+                {
+                    C("Source headline", string.IsNullOrWhiteSpace(a.SourceHeadline) ? "Not set" : a.SourceHeadline!, CheckLevel.Block,
+                      !string.IsNullOrWhiteSpace(a.SourceHeadline)),
+                    C("Source link", string.IsNullOrWhiteSpace(url) ? "Not set" : url, CheckLevel.Block,
+                      Regex.IsMatch(url, @"^https://[^\s/]+\.[^\s]+$")),
+                    C("Source publication", string.IsNullOrWhiteSpace(a.SourcePublication) ? "Not set" : a.SourcePublication!, CheckLevel.Warn,
+                      !string.IsNullOrWhiteSpace(a.SourcePublication)),
+                    C("Source cited in the body", "The source link appears in the article text", CheckLevel.Warn,
+                      url.Length > 0 && (a.BodyHtml ?? "").Contains(url, StringComparison.OrdinalIgnoreCase)),
+                    C("Topic set", string.IsNullOrEmpty(a.Topic) ? "Not set" : a.Topic, CheckLevel.Block, !string.IsNullOrEmpty(a.Topic))
+                }});
+            }
 
             result.Groups.Add(new CheckGroup { Key = "faq", Label = "FAQ", Items = new()
             {

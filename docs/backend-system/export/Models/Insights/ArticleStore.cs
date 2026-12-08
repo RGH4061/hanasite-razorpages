@@ -22,6 +22,15 @@ namespace HanaSite.Models.Insights
         public static readonly string[] ContentTypes = { "Standard", "Listicle", "How-to", "Announcement" };
         public static readonly string[] BuyerTypes = { "EMS", "Technical", "Regionality" };
 
+        /// <summary>Hub format and topic (approved 7 Oct 2026).</summary>
+        public static readonly string[] Formats = { "Guide", "Explainer", "Site profile", Article.IndustryUpdate };
+        public static readonly string[] Topics =
+        {
+            "Automotive & electrification", "Power electronics", "AI data-center infrastructure",
+            "Optical & sensors", "RFID & access control", "Industrial & IoT",
+            "Packaging & assembly", "Sourcing & supply chain"
+        };
+
         /// <summary>The ten market pages on hanagroup.com.</summary>
         public static readonly string[] Markets =
         {
@@ -121,7 +130,27 @@ namespace HanaSite.Models.Insights
             Seed("a6", "NordicSense opens a test cell on our Lamphun campus", "nordicsense-test-cell-lamphun", "Industrial and IoT", "Announcement", "Jirapa K.", "published", "2026-08-21", "test engineering"),
             Seed("a7", "Humidity, warpage and the boards nobody wants in July", "humidity-warpage-pcb-assembly", "PCBA and box build", "Standard", "Hana Engineering Team", "review", "2026-08-14", "pcb warpage"),
             Seed("a8", "A plain explanation of lead times in microelectronics", "lead-times-in-microelectronics", "DFX and JDM", "Standard", "Northlight SEO", "draft", "2026-08-06", "component lead times"),
-            Seed("a9", "Why medical sensor builds move to Southeast Asia", "medical-sensor-builds-southeast-asia", "Medical", "Standard", "Jirapa K.", "archived", "2026-07-30", "medical sensor manufacturing")
+            Seed("a9", "Why medical sensor builds move to Southeast Asia", "medical-sensor-builds-southeast-asia", "Medical", "Standard", "Jirapa K.", "archived", "2026-07-30", "medical sensor manufacturing"),
+            new Article
+            {
+                Id = "u1",
+                Title = "Power GaN market forecast: what the 2031 outlook means for packaging",
+                Slug = "power-gan-market-forecast",
+                Format = Article.IndustryUpdate, Topic = "Power electronics",
+                SourceHeadline = "Power GaN device market growing at 35% CAGR to $3.5bn in 2031",
+                SourcePublication = "Semiconductor Today",
+                SourceUrl = "https://semiconductor-today.com/news_items/2026/aug/yole-200826.shtml",
+                Summary = "A market research report published in August 2026 projects the power GaN market reaching $3.5bn by 2031, with automotive and data center power growing fastest.",
+                BodyHtml = "",
+                Category = "Power management", ContentType = "Standard", BuyerType = "Technical",
+                CapabilityLink = "/capabilities/osat",
+                MetaTitle = "Power GaN market forecast to 2031 | Hana Insights",
+                PrimaryKeyphrase = "power GaN market",
+                Status = "draft", Author = "Hana Engineering Team",
+                ModifiedOn = "2026-10-08", ModifiedAt = "08 Oct 2026",
+                CreatedBy = "Northlight SEO",
+                Audit = new() { new AuditEntry { When = "08 Oct 2026", What = "Draft created by Northlight SEO" } }
+            }
         };
 
         /// <param name="modifiedOn">ISO yyyy-MM-dd; the display string is derived from it.</param>

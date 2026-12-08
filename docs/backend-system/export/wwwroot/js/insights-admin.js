@@ -128,7 +128,10 @@
     var max = parseInt(meter.getAttribute('data-max'), 10);
     var label = meter.getAttribute('data-type');
 
-    if (type && type.selectedIndex >= 0) {
+    var format = document.getElementById('ins-format');
+    if (format && format.value === 'Industry update') {
+      min = 500; max = 800; label = 'Industry update';   // ArticleChecks.Bands["Industry update"]
+    } else if (type && type.selectedIndex >= 0) {
       var opt = type.options[type.selectedIndex];
       min = parseInt(opt.getAttribute('data-min'), 10) || min;
       max = parseInt(opt.getAttribute('data-max'), 10) || max;
@@ -249,6 +252,19 @@
 
     var type = document.getElementById('ins-contenttype');
     if (type) type.addEventListener('change', updateWordMeter);
+
+    // Industry updates: show the "In response to" card and the /insights/commentary/ address.
+    var format = document.getElementById('ins-format');
+    var source = document.getElementById('ins-source');
+    var prefix = document.getElementById('ins-slugprefix');
+    if (format) {
+      format.addEventListener('change', function () {
+        var isUpdate = format.value === 'Industry update';
+        if (source) source.hidden = !isUpdate;
+        if (prefix) prefix.textContent = 'hanagroup.com/insights/' + (isUpdate ? 'commentary/' : '');
+        updateWordMeter();
+      });
+    }
   }
 
   document.addEventListener('DOMContentLoaded', function () {

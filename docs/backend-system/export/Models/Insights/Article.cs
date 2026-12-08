@@ -46,6 +46,27 @@ namespace HanaSite.Models.Insights
         public string BuyerType { get; set; } = "Technical";    // EMS | Technical | Regionality
         public string? CapabilityLink { get; set; }             // /markets/... or /capabilities/...
 
+        // Hub taxonomy (approved 7 Oct 2026): Format + Topic drive the public Insights hub.
+        public string Format { get; set; } = "Explainer";       // one of ArticleStore.Formats
+        public string Topic { get; set; } = "";                 // one of ArticleStore.Topics
+
+        // Industry updates (market commentary) only: the story the update responds to.
+        // Shown above the key takeaways as "In response to" and written to the
+        // Article JSON-LD as `citation`.
+        public string? SourceHeadline { get; set; }
+        public string? SourcePublication { get; set; }
+        public string? SourceUrl { get; set; }
+
+        public const string IndustryUpdate = "Industry update";
+        public bool IsUpdate => Format == IndustryUpdate;
+
+        /// <summary>
+        /// The public address. Industry updates live at /insights/commentary/{slug}
+        /// and appear only in the hub's "Latest industry updates" box, never in the
+        /// card grid or the filters. Everything else lives at /insights/{slug}.
+        /// </summary>
+        public string PublicPath => (IsUpdate ? "/insights/commentary/" : "/insights/") + Slug;
+
         // Search listing
         public string MetaTitle { get; set; } = "";
         public string MetaDescription { get; set; } = "";

@@ -10,14 +10,14 @@
     var editHref = Url.Page("/Admin/Insights/ArticleForm", new { id = a.Id });
 }
 <div class="ir-row ins-row ins-row--@a.Status"
-     data-status="@a.Status" data-category="@a.Category" data-author="@a.Author"
+     data-status="@a.Status" data-category="@a.Category" data-format="@a.Format" data-author="@a.Author"
      data-haystack="@a.HaystackLower">
     <a class="ir-cell-title ins-rowlink" href="@editHref">
         <span class="t">@a.Title</span>
-        <span class="sub ir-cell-mono">/insights/@a.Slug</span>
+        <span class="sub ir-cell-mono">@a.PublicPath</span>
     </a>
     <div class="ir-cell-muted">@a.Category</div>
-    <div class="ir-cell-muted">@a.ContentType</div>
+    <div class="ir-cell-muted">@a.Format</div>
     <div><partial name="_insights_CheckPill" model="@Model.Checks" /></div>
     <div class="ir-cell-mono">@a.ModifiedAt</div>
     <div>
