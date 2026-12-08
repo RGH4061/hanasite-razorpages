@@ -14,7 +14,7 @@
 /* ── Topbar (shares admin.css visual language) ────────────── */
 .ir-topbar { background: var(--white); border-bottom: 1px solid var(--line); padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
 .ir-brand { display: flex; align-items: center; gap: 20px; }
-.ir-logo { height: 150px; width: auto; display: block; }
+.ir-logo { height: 64px; width: auto; display: block; }
 .ir-divider { width: 1px; height: 28px; background: var(--line); }
 .ir-title { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
 .ir-user { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); font-weight: 500; border: 1px solid var(--line); border-radius: var(--radius-button); padding: 6px 12px; }
@@ -223,3 +223,6 @@
   .ir-tabs { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
   .ir-tabs::-webkit-scrollbar { display: none; }
 }
+
+/* .ir-btn sets display, which overrides the hidden attribute. */
+.ir-btn[hidden] { display: none; }

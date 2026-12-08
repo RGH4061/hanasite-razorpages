@@ -1,10 +1,20 @@
 @*
    _insights_CheckPill.cshtml — publish-checklist state as a list-column badge.
+   Only blocking issues are coloured: they are the only ones that stop
+   publication. Warnings are shown as a quiet count for whoever reviews.
    Model: CheckResult for one article.
 *@
 @using HanaSite.Models.Insights
 @model CheckResult
-@{
-    var state = Model.Blocking > 0 ? "block" : (Model.Warnings > 0 ? "warn" : "pass");
+@if (Model.Blocking > 0)
+{
+    <span class="ins-check-pill ins-check-pill--block">@Model.Blocking blocking</span>
 }
-<span class="ins-check-pill ins-check-pill--@state">@Model.Summary</span>
+else if (Model.Warnings > 0)
+{
+    <span class="ins-check-quiet">@Model.Warnings to review</span>
+}
+else
+{
+    <span class="ins-check-pill ins-check-pill--pass">Ready</span>
+}

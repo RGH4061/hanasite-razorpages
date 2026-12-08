@@ -67,6 +67,20 @@ namespace HanaSite.Models.Insights
         /// </summary>
         public string PublicPath => (IsUpdate ? "/insights/commentary/" : "/insights/") + Slug;
 
+        /// <summary>Topic for updates, the supported page for articles. Drives the list's second column and filter.</summary>
+        public string ListGroupLabel => IsUpdate ? Topic : Category;
+
+        /// <summary>Date only, for the list. The full timestamp goes in the hover text.</summary>
+        public string ListDate => ArticleStore.Display(ModifiedOn);
+
+        /// <summary>Weeks since an update went live. Market commentary dates quickly.</summary>
+        public int? WeeksLive =>
+            IsUpdate && Status == "published" && System.DateTime.TryParse(PublishedAt ?? ModifiedOn, out var d)
+                ? (int)((System.DateTime.Today - d).TotalDays / 7) : null;
+
+        /// <summary>Updates older than this are flagged for review or archiving.</summary>
+        public const int StaleAfterWeeks = 12;
+
         // Search listing
         public string MetaTitle { get; set; } = "";
         public string MetaDescription { get; set; } = "";

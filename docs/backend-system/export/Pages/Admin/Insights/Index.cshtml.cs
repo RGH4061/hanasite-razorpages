@@ -40,6 +40,20 @@ namespace HanaSite.Pages.Admin.Insights
         public int ReviewCount => InTab.Count(a => a.Status == "review");
         public int DraftCount => InTab.Count(a => a.Status == "draft");
         public int ScheduledCount => InTab.Count(a => a.Status == "scheduled");
+        public int ArchivedCount => InTab.Count(a => a.Status == "archived");
+
+        /// <summary>The figures above the list, which also act as the status filter. Archived appears only when there is any.</summary>
+        public IEnumerable<(string Key, string Label, int Count)> StatusFigures
+        {
+            get
+            {
+                yield return ("review", "In review", ReviewCount);
+                yield return ("draft", "Drafts", DraftCount);
+                yield return ("scheduled", "Scheduled", ScheduledCount);
+                yield return ("published", "Published", PublishedCount);
+                if (ArchivedCount > 0) yield return ("archived", "Archived", ArchivedCount);
+            }
+        }
 
         public void OnGet()
         {

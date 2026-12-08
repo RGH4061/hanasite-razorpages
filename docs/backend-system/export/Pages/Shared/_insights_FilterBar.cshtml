@@ -1,35 +1,44 @@
 @*
    _insights_FilterBar.cshtml — client-side filters over the rendered rows
-   (insights-admin.js reads the data-* attributes on each row).
+   (insights-admin.js reads the data-* attributes on each row). Status is
+   chosen with the figures above the list, which write to the hidden field.
+   Model: true on the Industry updates tab.
 *@
 @using HanaSite.Models.Insights
+@model bool
 <div class="ir-filters" id="ins-filters">
-    <label for="ins-f-status">Status</label>
-    <select id="ins-f-status" data-filter="status">
-        <option value="">Any status</option>
-        <option value="draft">Draft</option>
-        <option value="review">In review</option>
-        <option value="scheduled">Scheduled</option>
-        <option value="published">Published</option>
-        <option value="archived">Archived</option>
-    </select>
+    <input type="hidden" id="ins-f-status" data-filter="status" value="" />
 
-    <label for="ins-f-category">Category</label>
-    <select id="ins-f-category" data-filter="category">
-        <option value="">All</option>
-        <optgroup label="Markets">
-            @foreach (var c in ArticleStore.Markets)
+    @if (Model)
+    {
+        <label for="ins-f-category">Topic</label>
+        <select id="ins-f-category" data-filter="category">
+            <option value="">All topics</option>
+            @foreach (var t in ArticleStore.Topics)
             {
-                <option value="@c">@c</option>
+                <option value="@t">@t</option>
             }
-        </optgroup>
-        <optgroup label="Capabilities">
-            @foreach (var c in ArticleStore.Capabilities)
-            {
-                <option value="@c">@c</option>
-            }
-        </optgroup>
-    </select>
+        </select>
+    }
+    else
+    {
+        <label for="ins-f-category">Category</label>
+        <select id="ins-f-category" data-filter="category">
+            <option value="">All</option>
+            <optgroup label="Markets">
+                @foreach (var c in ArticleStore.Markets)
+                {
+                    <option value="@c">@c</option>
+                }
+            </optgroup>
+            <optgroup label="Capabilities">
+                @foreach (var c in ArticleStore.Capabilities)
+                {
+                    <option value="@c">@c</option>
+                }
+            </optgroup>
+        </select>
+    }
 
     <label for="ins-f-author">Author</label>
     <select id="ins-f-author" data-filter="author">

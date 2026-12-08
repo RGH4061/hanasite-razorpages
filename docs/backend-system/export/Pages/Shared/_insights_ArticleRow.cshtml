@@ -1,6 +1,7 @@
 @*
-   _insights_ArticleRow.cshtml — one article as a list row. The row links to the
-   editor; the action buttons are real POSTs so the workflow survives no-JS.
+   _insights_ArticleRow.cshtml — one article as a list row. The whole title
+   cell opens the editor; the action column holds only the next workflow
+   step (Approve or Send for review), as a real POST that works without JS.
    Model: (Article, CheckResult, bool IsApprover) tuple.
 *@
 @using HanaSite.Models.Insights
@@ -8,18 +9,26 @@
 @{
     var a = Model.Article;
     var editHref = Url.Page("/Admin/Insights/ArticleForm", new { id = a.Id });
+    var weeks = a.WeeksLive;
 }
-<div class="ir-row ins-row ins-row--@a.Status"
-     data-status="@a.Status" data-category="@a.Category" data-format="@a.Format" data-author="@a.Author"
+<div class="ir-row ins-row"
+     data-status="@a.Status" data-category="@a.ListGroupLabel" data-format="@a.Format" data-author="@a.Author"
+     data-group="@(a.Status == "review" ? "review" : "rest")"
      data-haystack="@a.HaystackLower">
     <a class="ir-cell-title ins-rowlink" href="@editHref">
         <span class="t">@a.Title</span>
-        <span class="sub ir-cell-mono">@a.PublicPath</span>
+        <span class="sub ir-cell-mono ins-path" title="@a.PublicPath">@a.PublicPath</span>
     </a>
-    <div class="ir-cell-muted">@(a.IsUpdate ? a.Topic : a.Category)</div>
-    <div class="ir-cell-muted">@a.Format</div>
+    <div class="ir-cell-muted">@a.ListGroupLabel</div>
+    <div class="ir-cell-muted">@(a.IsUpdate ? (a.SourcePublication ?? "") : a.Format)</div>
     <div><partial name="_insights_CheckPill" model="@Model.Checks" /></div>
-    <div class="ir-cell-mono">@a.ModifiedAt</div>
+    <div class="ins-date">
+        <span title="@a.ModifiedAt">@a.ListDate</span>
+        @if (weeks != null)
+        {
+            <span class="ins-age@(weeks >= Article.StaleAfterWeeks ? " ins-age--stale" : "")">@(weeks == 0 ? "This week" : weeks == 1 ? "1 week old" : weeks + " weeks old")</span>
+        }
+    </div>
     <div>
         <partial name="_insights_StatusPill" model="@a.Status" />
         @if (a.Status == "scheduled" && !string.IsNullOrEmpty(a.ScheduledFor))
@@ -34,12 +43,15 @@
                 <button type="submit" class="ir-btn ir-btn--go">Approve</button>
             </form>
         }
-        @if (a.Status == "draft")
+        else if (a.Status == "review" && Model.IsApprover)
+        {
+            <span class="ins-actionnote">Fix blocking issues first</span>
+        }
+        else if (a.Status == "draft")
         {
             <form method="post" asp-page-handler="SendForReview" asp-route-id="@a.Id">
                 <button type="submit" class="ir-btn">Send for review</button>
             </form>
         }
-        <a class="ir-btn" href="@editHref">Edit</a>
     </div>
 </div>

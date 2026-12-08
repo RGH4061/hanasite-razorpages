@@ -24,21 +24,21 @@
 <body class="ir-body">
     <partial name="_InsightsHeader" model="@Model.CurrentUser" />
 
-    <div class="ins-statsbar">
-        <div class="ins-statsbar-inner">
-            <div class="ins-stat"><div class="v ins-stat--published">@Model.PublishedCount</div><div class="l">Published</div></div>
-            <div class="ins-stat"><div class="v ins-stat--review">@Model.ReviewCount</div><div class="l">In review</div></div>
-            <div class="ins-stat"><div class="v ins-stat--draft">@Model.DraftCount</div><div class="l">Drafts</div></div>
-            <div class="ins-stat"><div class="v ins-stat--scheduled">@Model.ScheduledCount</div><div class="l">Scheduled</div></div>
-        </div>
-    </div>
-
     <main class="ir-wrap">
         <nav class="ir-tabs ins-listtabs" aria-label="Insights content">
             <a class="ir-tab@(Model.OnUpdates ? "" : " is-active")" href="@Url.Page("/Admin/Insights/Index", new { tab = "articles" })">Articles <span class="ins-tabcount">@Model.ArticleTabCount</span></a>
             <a class="ir-tab@(Model.OnUpdates ? " is-active" : "")" href="@Url.Page("/Admin/Insights/Index", new { tab = "updates" })">Industry updates <span class="ins-tabcount">@Model.UpdateTabCount</span></a>
         </nav>
-        <partial name="_insights_FilterBar" />
+        @* The status figures double as the status filter (insights-admin.js). *@
+        <div class="ins-statusbar" id="ins-statusbar" role="group" aria-label="Filter by status">
+            @foreach (var (key, label, n) in Model.StatusFigures)
+            {
+                <button type="button" class="ins-statusbtn ins-statusbtn--@key" data-status="@key" aria-pressed="false">
+                    <span class="v">@n</span><span class="l">@label</span>
+                </button>
+            }
+        </div>
+        <partial name="_insights_FilterBar" model="@Model.OnUpdates" />
 
         <div class="ir-listhead">
             <h2>@(Model.OnUpdates ? "Industry updates" : "Articles")</h2>
@@ -56,10 +56,23 @@
         <div class="ir-listwrap">
             <div class="ir-grid ir-grid--insights" id="ins-list">
                 <div class="ir-headrow">
-                    <div>@(Model.OnUpdates ? "Update" : "Article")</div><div>@(Model.OnUpdates ? "Topic" : "Category")</div><div>Format</div>
+                    <div>@(Model.OnUpdates ? "Update" : "Article")</div><div>@(Model.OnUpdates ? "Topic" : "Category")</div><div>@(Model.OnUpdates ? "Source" : "Format")</div>
                     <div>Checks</div><div>Updated</div><div>Status</div><div></div>
                 </div>
-                @foreach (var a in Model.Articles)
+                @{ var waiting = Model.Articles.Count(a => a.Status == "review"); }
+                @if (waiting > 0)
+                {
+                    <div class="ins-grouphead" data-grouphead="review">Waiting for approval (@waiting)</div>
+                }
+                @foreach (var a in Model.Articles.Where(a => a.Status == "review"))
+                {
+                    <partial name="_insights_ArticleRow" model="@((a, Model.Checks[a.Id], Model.IsApprover))" />
+                }
+                @if (waiting > 0 && Model.Articles.Count > waiting)
+                {
+                    <div class="ins-grouphead" data-grouphead="rest">Everything else</div>
+                }
+                @foreach (var a in Model.Articles.Where(a => a.Status != "review"))
                 {
                     <partial name="_insights_ArticleRow" model="@((a, Model.Checks[a.Id], Model.IsApprover))" />
                 }

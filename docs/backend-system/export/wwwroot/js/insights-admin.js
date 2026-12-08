@@ -37,6 +37,18 @@
 
       var noun = out && /update/.test(out.textContent) ? ' updates' : ' articles';
       if (out) out.textContent = shown + ' of ' + rows.length + noun;
+
+      // Hide a group heading when none of its rows are showing.
+      Array.prototype.forEach.call(list.querySelectorAll('[data-grouphead]'), function (h) {
+        var g = h.getAttribute('data-grouphead');
+        h.hidden = !rows.some(function (r) { return !r.hidden && r.getAttribute('data-group') === g; });
+      });
+      var statusVal = (document.getElementById('ins-f-status') || {}).value || '';
+      Array.prototype.forEach.call(document.querySelectorAll('.ins-statusbtn'), function (b) {
+        var on = b.getAttribute('data-status') === statusVal;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
       if (none) none.hidden = shown !== 0 || rows.length === 0;
       var active = controls.some(function (c) { return (c.value || '').length > 0; });
       if (clear) clear.hidden = !active;
@@ -45,6 +57,15 @@
     controls.forEach(function (c) {
       c.addEventListener('change', apply);
       c.addEventListener('input', apply);
+    });
+    // Status figures: click to show only that status, click again to show all.
+    Array.prototype.forEach.call(document.querySelectorAll('.ins-statusbtn'), function (b) {
+      b.addEventListener('click', function () {
+        var field = document.getElementById('ins-f-status');
+        var key = b.getAttribute('data-status');
+        field.value = field.value === key ? '' : key;
+        apply();
+      });
     });
     if (clear) clear.addEventListener('click', function () {
       controls.forEach(function (c) { c.value = ''; });
