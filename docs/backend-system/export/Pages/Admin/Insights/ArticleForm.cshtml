@@ -249,7 +249,7 @@
                             }
                         </select>
                     </div>
-                    <div class="ir-field">
+                    <div class="ir-field" id="ins-contenttype-field" hidden="@Model.IsUpdate">
                         <label asp-for="Input.ContentType">Content type — sets the word-count band</label>
                         <select asp-for="Input.ContentType" id="ins-contenttype">
                             @foreach (var t in ArticleStore.ContentTypes)

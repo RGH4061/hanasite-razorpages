@@ -261,6 +261,8 @@
       format.addEventListener('change', function () {
         var isUpdate = format.value === 'Industry update';
         if (source) source.hidden = !isUpdate;
+        var ctype = document.getElementById('ins-contenttype-field');
+        if (ctype) ctype.hidden = isUpdate;   // updates use their own 500-800 band
         if (prefix) prefix.textContent = 'hanagroup.com/insights/' + (isUpdate ? 'commentary/' : '');
         updateWordMeter();
       });

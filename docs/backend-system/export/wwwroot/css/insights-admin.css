@@ -88,6 +88,8 @@
 .ins-cardhead-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .ins-cardhead-row .ins-cardhead { margin-bottom: 10px; }
 .ins-hint { font-size: 11.5px; color: var(--ink-3); line-height: 1.5; }
+.ir-field > .ins-hint { display: block; margin-top: 6px; }
+.ins-col-side .ir-field + .ir-field { margin-top: 14px; }
 
 /* ── Headline / address ───────────────────────────────────── */
 /* Editor fields carry no ir-input / ir-select / ir-textarea class, so style them here
