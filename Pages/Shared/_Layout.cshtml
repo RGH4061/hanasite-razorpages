@@ -119,6 +119,11 @@
     <title>@fullTitle</title>
 
     <meta name="description" content="@description" />
+    @* Google Search Console ownership: the two tokens the old www.hanagroup.com homepage carries,
+       kept so the existing Search Console verification survives the switch to this site
+       (9 Dec 2026). Remove one only if Search Console no longer lists it as a verification method. *@
+    <meta name="google-site-verification" content="bpWE25hdWKSs3gnWoh8xJm_obSrrUm7h_RpoghjKyuc" />
+    <meta name="google-site-verification" content="z6aBOxOnDkjgmF3-glzfbJ0NczK4UZl-fip5nzVwFYY" />
     <link rel="canonical" href="@seo.Canonical" />
     @if (seo.Robots != null)
     {
