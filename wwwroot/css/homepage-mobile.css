@@ -60,7 +60,7 @@
 }
 @media (max-width: 900px) {
   .hana-hero-section > div[style*="left:52px"] { padding: 0 20px !important; }
-  .hana-hero-section > div[style*="left:52px"] h1 { font-size: 34px !important; }
+  .hana-hero-section > div[style*="left:52px"] .hha-slogan { font-size: 34px !important; }
   .hana-hero-section > div[style*="left:52px"] p  { font-size: 15px !important; }
   .hana-hero-section > aside { margin: 28px 20px 0 !important; }
   /* hero stat row: 4 columns → 2 */
