@@ -483,7 +483,7 @@
     },
     "/capabilities/osat/flip-chip": {
       "h1": {
-        "en": "Flip chip and wire bond",
+        "en": "Flip chip and wire bond assembly",
         "th": "การประกอบแบบ flip chip และ wire bond",
         "status": "adjusted"
       },
@@ -662,7 +662,7 @@
     },
     "/capabilities/osat/package-finder": {
       "h1": {
-        "en": "Find your package",
+        "en": "Find your IC package",
         "th": "ค้นหาแพ็กเกจที่เหมาะกับคุณ",
         "status": "approved"
       },
@@ -676,7 +676,7 @@
     },
     "/capabilities/osat/power-packages": {
       "h1": {
-        "en": "Power packages and modules",
+        "en": "Power semiconductor packages and modules",
         "th": "แพ็กเกจสำหรับอุปกรณ์กำลังและโมดูลกำลังไฟฟ้า (Power packages and modules)",
         "status": "adjusted"
       },
@@ -847,7 +847,7 @@
     },
     "/capabilities/osat/ultra-small-packages": {
       "h1": {
-        "en": "Ultra-small Packages",
+        "en": "Ultra-small IC packages",
         "th": "แพ็กเกจขนาดเล็กพิเศษ",
         "status": "approved"
       },
