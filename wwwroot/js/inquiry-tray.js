@@ -23,7 +23,8 @@
      2026) and the custom packaging email (subject and body set by Rupert, 16 Nov 2026). */
   const SALES = "info-request@hanaus.com";
   const CONTACT_LINES = "Name:\nPosition:\nCompany:\nCountry:\nPhone number:";
-  const CUSTOM_SUBJECT = "Custom Packaging Requirements Hana Microelectronics Group";
+  /* Email codes for sales (Rupert, 9 Dec 2026): PF on the package email, PC on this one. */
+  const CUSTOM_SUBJECT = "Custom Packaging Requirements Hana Microelectronics Group (PC)";
   /* search: what the visitor typed (may be empty); filters: plain-language filter names. */
   const customMail = (search, filters) => {
     const context = [
