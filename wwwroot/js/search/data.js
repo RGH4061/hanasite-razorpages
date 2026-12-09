@@ -200,7 +200,7 @@ const SITES = {
  lpn:{n:"Lamphun",c:"Thailand",r:"EMS",u:"/locations/thailand/lamphun/",cu:"/locations/lamphun/certifications"},
  jx:{n:"Jiaxing",c:"China",r:"EMS",u:"/locations/china/jiaxing/",cu:"/locations/jiaxing/certifications"},
  kk:{n:"Koh Kong",c:"Cambodia",r:"EMS",u:"/locations/cambodia/koh-kong/",cu:"/locations/cambodia/certifications"},
- oh:{n:"Ohio",c:"USA",r:"RFID & Optical",u:"/locations/usa/ohio/",cu:"/locations/ohio/certifications"}
+ oh:{n:"Ohio",c:"USA",r:"RFID",u:"/locations/usa/ohio/",cu:"/locations/ohio/certifications"}
 };
 
 const CERTS = [
