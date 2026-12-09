@@ -278,7 +278,7 @@
         + rows.slice(0, 12).map(r => "- " + pkgLine(r)).join("\n")
         + (rows.length > 12 ? "\n- and " + (rows.length - 12) + " more packages" : "")
         /* Order set by Rupert, 16 Nov 2026: contact lines, then the project lines. */
-        + "\n\n" + CONTACT_LINES + "\n\nApplication:\nEstimated annual volume:\nTarget timing:\n\n\nThank you.";
+        + "\n\n" + CONTACT_LINES + "\n\nApplication:\nEstimated annual volume:\nRelease To Production (RTP) Timeline:\n\n\nThank you.";
       return "mailto:" + SALES + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     };
     let trayOpen = false;

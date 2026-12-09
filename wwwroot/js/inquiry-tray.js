@@ -35,7 +35,7 @@
       + (context.length ? "\n\n" + context.join("\n") : "")
       /* Contact lines first, as in the package email. */
       + "\n\n" + CONTACT_LINES
-      + "\n\nOur requirements:\n\nPackage type:\nBody size (mm):\nLead count:\nThickness (mm):\nApplication:\nEstimated annual volume:\nTarget timing:\n\n\nThank you.";
+      + "\n\nOur requirements:\n\nPackage type:\nBody size (mm):\nLead count:\nThickness (mm):\nApplication:\nEstimated annual volume:\nRelease To Production (RTP) Timeline:\n\n\nThank you.";
     return "mailto:" + SALES + "?subject=" + encodeURIComponent(CUSTOM_SUBJECT) + "&body=" + encodeURIComponent(body);
   };
   window.HanaInquiry = { SALES, CONTACT_LINES, COPY_BTN, customMail };
