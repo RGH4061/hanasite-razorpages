@@ -120,6 +120,10 @@ const NOROW_TERMS = {};
    investor FAQ; results and earnings -> Investor Events; quote, sales, email, phone and
    suppliers -> Contact. */
 const MORE_TERMS = {
+ /* 9 Dec 2026: TAA goes to the Cambodia page, which carries the TAA section; vision and mission
+    go to About (the anchor rows for those sections were removed, see ANCHOR_ROWS). */
+ "/locations/cambodia/koh-kong/": "taa taa compliant taa-compliant trade agreements act taa compliant countries gsa",
+ "/about/why-hana": "vision mission company overview",
  "/contact/": "quote quotation rfq request a quote sales email phone telephone enquiry inquiry supplier suppliers other inquiries feedback",
  "/investor-relations/": "stock price share price ticker set",
  "/investor-relations/faqs": "dividend dividends payout agm annual general meeting",
@@ -350,11 +354,12 @@ const INTENT = {assembly:"Capabilities",manufacturing:"Capabilities",osat:"Capab
    Only 4 of 102 rows define anchors today — 10 in total.
    --------------------------------------------------------------------------- */
 const ANCHOR_ROWS = {
- "/about/why-hana":"#vision-mission #company-overview",
- "/capabilities/pcba-box-build/":"#wire-harness #rf-assembly #conformal-coating #led-packaging",
- "/about/leadership":"#board-of-directors #executive-team",
- "/investor-relations/faqs":"#performance-videos #faq"
+ "/about/leadership":"#board-of-directors #executive-team"
 };
+/* 9 Dec 2026: the About, PCBA & Box Build and Investor FAQ anchor rows were removed. Their
+   sections (#vision-mission, #wire-harness, #rf-assembly, #conformal-coating, #led-packaging,
+   #performance-videos, #faq ...) no longer exist on those pages, so the results opened the top
+   of a page that does not show the term. Add a row back only when the id is on the page. */
 
 const ANCHORS = [];
 Object.keys(ANCHOR_ROWS).forEach(u=>{

@@ -54,8 +54,9 @@
 .cert-others{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}
 .cert-others-h{font-weight:600;color:var(--ink)}
 
-@media(max-width:760px){
-  .cert-wrap{padding:0 16px}
+/* Card layout below 1024px (was 760px and below): between 761 and 1023px the five-column table
+   was too narrow, so names ran into the next column and the View PDF button was cut off. */
+@media(max-width:1023px){
   .cert-head{padding:40px 0 36px}
   .cert-head h1{font-size:34px}
   .cert-lede{font-size:15.5px}
@@ -75,4 +76,8 @@
   .ct-body,.ct-num{grid-column:1;font-size:13px;color:var(--ink-3);margin-top:2px}
   .ct-none{display:none}
   .ct-doc{grid-column:2;grid-row:1 / span 4;align-self:center;width:auto}
+}
+/* Phone gutter matches the header, breadcrumb and footer (20px); tablets keep the 32px default. */
+@media(max-width:640px){
+  .cert-wrap{padding:0 20px}
 }
