@@ -37,8 +37,7 @@
       // Tier 3
       { id:'pm',   col:0, y:Y3, pct:'100%', cur:'KRW', name:'Power Master Semiconductor Co., Ltd.',      fn:'Mfg & Trade', loc:'Korea' },
       { id:'jiax', col:1, y:Y3, pct:'100%', cur:'USD', name:'Hana Microelectronics (Jiaxing) Co., Ltd.', fn:'Mfg & Trade', loc:'China' },
-      { id:'sha',  col:3, y:Y3, pct:'100%', cur:'CNY', name:'Hana (Shanghai) Technologies Co., Ltd.',    fn:'Trading',     loc:'China' },
-      { id:'ft1',  col:5, y:Y3, assoc:true, pct:'49%', cur:'THB', name:'FT1 Corporation Ltd.',           fn:'Mfg & Trade', loc:'Thailand' }
+      { id:'sha',  col:3, y:Y3, pct:'100%', cur:'CNY', name:'Hana (Shanghai) Technologies Co., Ltd.',    fn:'Trading',     loc:'China' }
     ];
 
     // Thai: approved text from slide 2 of the same deck.
@@ -57,11 +56,9 @@
       semi:  { name:'บริษัท ฮานา เซมิคอนดักเตอร์ อินเตอร์เนชั่นแนล จำกัด', cur:'เหรียญสหรัฐ', fn:'จัดจำหน่าย', loc:'หมู่เกาะบริติชเวอร์จิน' },
       pm:    { name:'บริษัท พาวเวอร์ มาสเตอร์ เซมิคอนดักเตอร์ จำกัด', cur:'วอน', fn:'ผลิตและจำหน่าย', loc:'เกาหลี' },
       jiax:  { name:'บริษัท ฮานา ไมโครอิเล็คโทรนิคส (เจียซิง) จำกัด', cur:'เหรียญสหรัฐ', fn:'ผลิตและจำหน่าย', loc:'จีน' },
-      sha:   { name:'บริษัท ฮานา (เซี่ยงไฮ้) เทคโนโลยี จํากัด', cur:'หยวน', fn:'จัดจำหน่าย', loc:'จีน' },
-      ft1:   { name:'บริษัท เอฟทีวัน คอร์เปอเรชั่น จำกัด', cur:'บาท', fn:'ผลิตและจำหน่าย', loc:'ประเทศไทย' }
+      sha:   { name:'บริษัท ฮานา (เซี่ยงไฮ้) เทคโนโลยี จํากัด', cur:'หยวน', fn:'จัดจำหน่าย', loc:'จีน' }
     };
     var NOTE_AYUT = TH ? 'สัดส่วนการถือหุ้นรวมของกลุ่ม: 100%' : 'Total group interest: 100%';
-    var NOTE_FT1  = TH ? 'บริษัท ฮานา ไมโครอิเล็คโทรนิคส จำกัด (มหาชน) ถือหุ้นโดยตรง 49%' : '49% held directly by Hana PCL';
 
     var by = {};
     N.forEach(function (n) {
@@ -141,9 +138,6 @@
     drop('bkk', 'ayut');
     var gapX = 636, ayIn = by.ayut.cx - 21;
     L([[gapX, 100], [gapX, Y2 - 22], [ayIn, Y2 - 22], [ayIn, Y2]]);
-    // FT1 (associate): 49% held directly by the parent, routed down the right edge
-    var edgeX = 1024;
-    L([[by.intl.cx, 100], [edgeX, 100], [edgeX, Y3 - 30], [by.ft1.cx, Y3 - 30], [by.ft1.cx, Y3]], 'assoc');
 
     // ownership tags on the two Ayutthaya lines
     function tag(x, y, t) {
@@ -157,7 +151,7 @@
     tag(by.ayut.cx, Y1 + H + 34, '42%');
     tag(gapX, Y1 + H + 10, '58%');
 
-    // notes under Ayutthaya and FT1
+    // note under Ayutthaya
     function note(n, t) {
       var d = document.createElement('div');
       d.className = 'gs-note';
@@ -167,7 +161,6 @@
       canvas.appendChild(d);
     }
     note(by.ayut, NOTE_AYUT);
-    note(by.ft1, NOTE_FT1);
 
     // scale-to-fit the available column width
     var fit = document.querySelector('.gs-fit');
