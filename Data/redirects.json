@@ -1,5 +1,5 @@
 {
-  "_about": "Permanent (301) redirects: old hanagroup.com addresses and pages retired during the rebuild, each with the page that replaced it. Generated from the Redirect Map tab of the SEO master workbook (3 Dec 2026). Read by Services/Redirects.cs; the file is re-read when it changes. A \"from\" matches case-insensitively, with or without a trailing slash; one with ?name=value also needs that query value. Program.cs adds one site-wide rule: an address ending in / goes to the same address without it.",
+  "_about": "Permanent (301) redirects: old hanagroup.com addresses and pages retired during the rebuild, each with the page that replaced it. Generated from the Redirect Map tab of the SEO master workbook (9 Dec 2026). Read by Services/Redirects.cs; the file is re-read when it changes. A \"from\" matches case-insensitively, with or without a trailing slash; one with ?name=value also needs that query value. Program.cs adds one site-wide rule: an address ending in / goes to the same address without it.",
   "redirects": [
     {
       "from": "/Home",
@@ -469,22 +469,32 @@
     {
       "from": "/locations/koh-kong",
       "to": "/locations/cambodia",
-      "group": "Locations"
+      "group": "Retired during rebuild"
     },
     {
       "from": "/locations/koh-kong/certifications",
       "to": "/locations/cambodia/certifications",
-      "group": "Locations"
+      "group": "Retired during rebuild"
     },
     {
       "from": "/th/locations/koh-kong",
       "to": "/th/locations/cambodia",
-      "group": "Locations"
+      "group": "Retired during rebuild"
     },
     {
       "from": "/th/locations/koh-kong/certifications",
       "to": "/th/locations/cambodia/certifications",
-      "group": "Locations"
+      "group": "Retired during rebuild"
+    },
+    {
+      "from": "/AboutUs/CompanyProfile/1000",
+      "to": "/about",
+      "group": "About"
+    },
+    {
+      "from": "/Careers/JobsOverview",
+      "to": "/careers",
+      "group": "Careers"
     }
   ]
 }
