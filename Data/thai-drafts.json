@@ -1617,7 +1617,7 @@
         "status": "draft"
       },
       "title": "การรับรองมาตรฐานของโรงงานโอไฮโอ",
-      "description": "ใบรับรองมาตรฐานของโรงงานโอไฮโอ ได้แก่ ISO 9001:2015, IATF 16949:2016, ARC Quality, ITAR พร้อมไฟล์ PDF ของใบรับรอง",
+      "description": "ใบรับรองมาตรฐานของโรงงานโอไฮโอ ได้แก่ ISO 9001:2015, IATF 16949:2016, ARC Quality พร้อมไฟล์ PDF ของใบรับรอง",
       "text": {
         "Standard": "มาตรฐาน",
         "Type of certification": "ด้าน",
