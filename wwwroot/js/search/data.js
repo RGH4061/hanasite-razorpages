@@ -284,11 +284,6 @@ const CERTS = [
   sites:[
    {s:"ayt",num:"VAR-20260615-THA-01A01-1",body:"TÜV Rheinland"}]},
 
- {id:"ITAR", full:"ITAR registration", scope:"US defense-related work",
-  alias:"itar defense defence military",
-  sites:[
-   {s:"ayt",num:"Registered",body:"US Department of State (DDTC)"}]},
-
  {id:"ARC", full:"ARC Quality Certification", scope:"RFID inlay quality",
   alias:"arc auburn rfid inlay certification",
   sites:[

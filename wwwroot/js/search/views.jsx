@@ -188,9 +188,9 @@ function LocationsHub({ q, setQ, strip, mobile }) {
 
       <div className="hs-lookup">
         <SearchField value={q} onChange={setQ} size="scoped" label="Which of our plants holds…"
-          placeholder="ISO 13485 · IATF 16949 · ISO 27001 · ITAR" />
+          placeholder="ISO 13485 · IATF 16949 · ISO 27001" />
         <div className="hs-sugg">
-          {["ISO 9001", "ISO 13485", "IATF 16949", "ISO 27001", "ITAR"].map(s => (
+          {["ISO 9001", "ISO 13485", "IATF 16949", "ISO 27001"].map(s => (
             <button key={s} className={"hs-fchip" + (q === s ? " on" : "")} onClick={() => setQ(s)}>{s}</button>
           ))}
         </div>
