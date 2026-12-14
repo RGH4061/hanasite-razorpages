@@ -74,6 +74,9 @@
         if (face && file.files && file.files.length) {
           face.textContent = file.files[0].name;
           face.classList.add('has-file');
+          // A new file gets a new ID when the form is saved; say so instead of the old ID.
+          var meta = file.closest('[data-repeat-row]').querySelector('.ir-att-meta');
+          if (meta) meta.innerHTML = '—<span class="ir-att-id ir-att-id--auto">New ID given on save</span>';
         }
       });
     });

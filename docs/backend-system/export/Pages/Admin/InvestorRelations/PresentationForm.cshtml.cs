@@ -13,6 +13,7 @@ namespace HanaSite.Pages.Admin.InvestorRelations
     {
         [BindProperty(SupportsGet = true)] public string? Id { get; set; }
         [BindProperty] public InputModel Input { get; set; } = new();
+        public List<string> DuplicateNotes { get; private set; } = new();
 
         public Presentation? Existing { get; private set; }
         public bool Editing => Existing != null;
@@ -53,6 +54,8 @@ namespace HanaSite.Pages.Admin.InvestorRelations
 
         public IActionResult OnPost()
         {
+            // Uploads get their file ID here, before anything else reads the rows.
+            DuplicateNotes = HanaSite.Models.Ir.IrFileStore.AttachUploads(Input.Attachments);
             Existing = string.IsNullOrEmpty(Id) ? null : IrStore.FindPresentation(Id);
             if (!ModelState.IsValid)
             {
@@ -60,6 +63,7 @@ namespace HanaSite.Pages.Admin.InvestorRelations
                 return Page();
             }
             Toast = Editing ? "Changes saved to the live page" : "Published to the website";
+            if (DuplicateNotes.Count > 0) Toast += " " + string.Join(" ", DuplicateNotes);
             return RedirectToPage("/Admin/InvestorRelations/Index", new { tab = "presentations" });
         }
     }

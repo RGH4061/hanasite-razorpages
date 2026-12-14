@@ -3,6 +3,7 @@
    Enhanced by ir-admin.js (add / remove / filename reflect); without JS the
    seeded rows still POST and the form saves. Model: List<Attachment>.
    ViewData["field"] sets the POST binding prefix (e.g. "Attachments").
+   File IDs are generated on upload (IrFileStore) and shown read-only.
 *@
 @using HanaSite.Models.Ir
 @model List<Attachment>
@@ -11,7 +12,7 @@
 }
 <div data-repeat>
     <div class="ir-att-head">
-        <div>Label shown on the website</div><div>Language</div><div>File</div><div>Type &amp; size</div><div></div>
+        <div>Label shown on the website</div><div>Language</div><div>File</div><div>Type, size &amp; file ID</div><div></div>
     </div>
     <div class="ir-att-rows" data-repeat-rows>
         @for (var i = 0; i < Model.Count; i++)
@@ -24,11 +25,14 @@
                     <option selected="@(a.Language == "ไทย (Thai)")">ไทย (Thai)</option>
                     <option selected="@(a.Language == "Bilingual")">Bilingual</option>
                 </select>
-                <label class="ir-att-file @(a.HasFile ? "has-file" : "")">
+                <label class="ir-att-file @(a.HasFile ? "has-file" : "")" title="@(a.HasFile ? "Choose a new file to replace this one. The replacement gets a new ID." : "")">
                     <span data-file-face>@(a.HasFile ? a.FileName : "Choose file…")</span>
                     <input type="file" name="@(field)[@i].Upload" style="display:none" />
                 </label>
-                <div class="ir-att-meta">@a.Meta</div>
+                @* The ID is posted back so editing a record keeps its files. It is never typed by staff. *@
+                <input type="hidden" name="@(field)[@i].FileId" value="@a.FileId" />
+                <input type="hidden" name="@(field)[@i].Meta" value="@a.Meta" />
+                <div class="ir-att-meta">@a.Meta@if (a.FileId is int fid){<span class="ir-att-id"><a href="@a.PublicUrl" target="_blank" rel="noopener">File ID @fid</a></span>}</div>
                 <button type="button" class="ir-att-rm" data-repeat-rm title="Remove this file">×</button>
             </div>
         }
@@ -45,7 +49,7 @@
                 <span data-file-face>Choose file…</span>
                 <input type="file" name="@(field)[0].Upload" style="display:none" />
             </label>
-            <div class="ir-att-meta">—</div>
+            <div class="ir-att-meta">—<span class="ir-att-id ir-att-id--auto">ID given on save</span></div>
             <button type="button" class="ir-att-rm" data-repeat-rm title="Remove this file">×</button>
         </div>
     </template>

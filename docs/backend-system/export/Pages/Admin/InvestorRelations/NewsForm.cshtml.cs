@@ -19,6 +19,7 @@ namespace HanaSite.Pages.Admin.InvestorRelations
         [BindProperty(SupportsGet = true)] public string? Kind { get; set; } // "event" reuses this form
 
         [BindProperty] public InputModel Input { get; set; } = new();
+        public List<string> DuplicateNotes { get; private set; } = new();
 
         public NewsItem? Existing { get; private set; }
         public bool Editing => Existing != null;
@@ -73,6 +74,8 @@ namespace HanaSite.Pages.Admin.InvestorRelations
 
         public IActionResult OnPost()
         {
+            // Uploads get their file ID here, before anything else reads the rows.
+            DuplicateNotes = HanaSite.Models.Ir.IrFileStore.AttachUploads(Input.Attachments);
             Existing = string.IsNullOrEmpty(Id) ? null : IrStore.FindNews(Id);
 
             if (Input.Type == "fin" && string.IsNullOrWhiteSpace(Input.Period))
@@ -101,6 +104,7 @@ namespace HanaSite.Pages.Admin.InvestorRelations
             {
                 Toast = Input.PublishMode == "later" ? "Scheduled — will appear at the set time" : "Published to the website";
             }
+            if (DuplicateNotes.Count > 0) Toast += " " + string.Join(" ", DuplicateNotes);
             return RedirectToPage("/Admin/InvestorRelations/Index", new { tab = IsEvent ? "events" : "news" });
         }
     }

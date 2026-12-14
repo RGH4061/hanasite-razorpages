@@ -10,6 +10,14 @@ namespace HanaSite.Models.Ir
     /// </summary>
     public static class IrStore
     {
+        // Seed attachments get file IDs as if they had been uploaded.
+        static IrStore()
+        {
+            foreach (var a in News.SelectMany(n => n.Attachments)
+                         .Concat(Reports.SelectMany(r => r.Attachments)))
+                IrFileStore.RegisterSeed(a);
+        }
+
         public static List<NewsItem> News { get; } = new()
         {
             new NewsItem { Id = "n1", Title = "Q2/2026 Financial Statements & MD&A", Subtitle = "Period: Q2 2026", Type = "fin", DocumentDate = "12 Aug 2026", Period = "Q2 2026", Status = IrStatus.Scheduled, GoLive = "Goes live 12 Aug, 08:00",
