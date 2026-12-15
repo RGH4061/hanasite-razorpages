@@ -4,7 +4,7 @@
     ViewData["Description"] = "How Hana handles applicant data and consent.";
 }
 @section Head {
-    <link rel="stylesheet" href="~/css/careers-consent.css" />
+    <link rel="stylesheet" href="~/css/careers-consent.css" asp-append-version="true" />
 }
 
 @* Data consent — Careers. Static content + vanilla interactions in ~/js/careers-consent.js. *@
@@ -36,13 +36,14 @@
 
   <div class="consent-header">
     <div class="eyebrow">Application · Data Consent</div>
-    <h1>Personal Data Consent Form</h1>
+    <h1>Personal Data Consent Form for Applicant / Student Trainee</h1>
     <p class="applying-for" data-role-line hidden>Applying for: <strong data-role-title></strong> &nbsp;·&nbsp; <span data-role-loc></span></p>
   </div>
 
   <div class="notice">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-    <div><strong>Important:</strong> Please read the following carefully and confirm your consent before your application can be processed.</div>
+    <div><strong>Important:</strong> Please read the following carefully and confirm your consent before your application can be processed.
+      <span class="notice-th" lang="th"><strong>สำคัญ:</strong> กรุณาอ่าน และระบุความยินยอมให้ดำเนินการเกี่ยวกับข้อมูลส่วนบุคคล เพื่อวัตถุประสงค์ในการสมัครงาน/ฝึกงานของท่าน</span></div>
   </div>
 
   <!-- English -->
@@ -61,11 +62,12 @@
   <!-- Thai -->
   <div class="lang-section">
     <div class="lang-label" lang="th">ภาษาไทย</div>
+    <h2 class="consent-title-th" lang="th">หนังสือยินยอมให้ข้อมูลส่วนบุคคลของผู้สมัครงาน/นักศึกษาฝึกงาน</h2>
     <div class="consent-body thai" lang="th">
       <p>ข้าพเจ้าได้อ่านและทำความเข้าใจประกาศคุ้มครองข้อมูลส่วนบุคคลของบริษัทฯ เป็นที่เรียบร้อย และตกลงยินยอมสมัครใจเปิดเผยข้อมูล และให้บริษัทสามารถนำข้อมูลส่วนบุคคลของข้าพเจ้าไปเปิดเผยเพื่อใช้ในกระบวนการสมัครเข้าฝึกงาน/สมัครงาน สัมภาษณ์ และพิจารณาคัดเลือก ให้กับบุคลลที่เกี่ยวข้องภายในบริษัท และบริษัทในเครือ</p>
       <p>โดยข้อมูลส่วนบุคคลที่ข้าพเจ้าให้ไว้ในการสมัครเข้าฝึกงาน/สมัครงานนี้เป็นไปตามจริง และถูกต้อง เช่น ประวัติส่วนตัว ประวัติการทำงานและประสบการณ์ต่างๆ รวมถึงสำเนาเอกสารส่วนบุคคล สำเนาใบประกาศนียบัตรต่างๆ หนังสือรับรองการผ่านงาน เพื่อให้เป็นไปตามคุณสมบัติตามตำแหน่งงานที่บริษัทกำหนด หากข้อมูลที่แจ้งไม่ตรงกับความเป็นจริง และหากพิสูจน์ทราบในภายหลัง บริษัทมีสิทธิที่จะยกเลิกการรับสมัครงาน หรือ การจ้างงาน/ฝึกงาน ของข้าพเจ้า</p>
       <p>ในกรณีที่ข้าพเจ้าได้ระบุถึงข้อมูลส่วนบุคคลของบุคคลภายนอก เช่น บุคคลอ้างอิง ข้าพเจ้ารับรองและรับประกันว่าบุคคลภายนอกดังกล่าวได้ให้ความยินยอมในการให้ข้อมูลส่วนบุคคล</p>
-      <p>ข้าพเจ้าตกลงยินยอมให้บริษัทเก็บรวบรวมใช้ และเปิดเผยข้อมูลส่วนบุคคลของข้าพเจ้า เพื่อวัตถุประสงค์ของการสมัครงาน/ฝึกงาน และการสรรหาคัดเลือกในอนาคต เป็นระยะเวลา 1 ปี</p>
+      <p>ข้าพเจ้าตกลงยินยอมให้บริษัทเก็บรวบรวม ใช้ และเปิดเผยข้อมูลส่วนบุคคลของข้าพเจ้า เพื่อวัตถุประสงค์ของการสมัครงาน/ฝึกงาน และการสรรหาคัดเลือกในอนาคต เป็นระยะเวลา 1 ปี</p>
     </div>
   </div>
 
@@ -73,7 +75,8 @@
   <div class="confirm-block" id="confirm-block">
     <label class="confirm-check">
       <input type="checkbox" id="consent-check">
-      <span>I have read and understood the Personal Data Consent Form and <strong>agree to its terms</strong>. My acceptance is confirmed by pressing the 'Accept' button below.</span>
+      <span>I have read and understood the Personal Data Consent Form and <strong>agree to its terms</strong>. My acceptance is confirmed by pressing the 'Accept' button below.
+        <span class="confirm-th" lang="th">ข้าพเจ้าได้อ่าน และรับทราบข้อมูลข้างต้นแล้ว และยินยอมให้บริษัทฯ ดำเนินการตามรายละเอียดในหนังสือยินยอมให้ข้อมูลส่วนบุคคลฉบับนี้ ตั้งแต่วันที่ระบุจากการกดปุ่มยอมรับ เป็นต้นไป</span></span>
     </label>
   </div>
 

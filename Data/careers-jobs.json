@@ -4,17 +4,18 @@
 // department from the backend list; no reference number; no about/benefits/boards unless HR supplied them.
 // Each role also needs a page file: Pages/Careers/Jobs/<Name>.cshtml with @page "/careers/jobs/<slug>".
 // plant: ayutthaya | lamphun | bangkok | kohkong | jiaxing  (sets the filter, the location and the recruitment inbox)
+// Plant phone numbers are the HR recruitment lines as HR supplied them (11 Dec 2026); shown on the application acknowledgment.
 // startDate (optional, e.g. "Q1 2027") marks a role recruiting ahead of a future start: shown as
 // "Welcoming Applicants for <startDate> Start Date" under the title.
 // lang "th": the listing text is in Thai (as HR posted it); the title stays English.
 // Roles are listed newest first; roles posted on the same day keep the order below (the live site's order).
 {
   "plants": {
-    "ayutthaya": { "name": "Ayutthaya", "location": "Ayutthaya, Thailand", "email": "Recruiter@ayt.hanabk.th.com" },
-    "lamphun":   { "name": "Lamphun",   "location": "Lamphun, Thailand",   "email": "rc_hana@lpn.hanabk.th.com" },
-    "bangkok":   { "name": "Bangkok HQ", "location": "Bangkok, Thailand",  "email": "recruit@hanabk.th.com" },
-    "kohkong":   { "name": "Koh Kong",  "location": "Koh Kong, Cambodia",  "email": "recruit@hanacambodia.com" },
-    "jiaxing":   { "name": "Jiaxing",   "location": "Jiaxing, China",      "email": "recruit@hanajx.com" }
+    "ayutthaya": { "name": "Ayutthaya", "location": "Ayutthaya, Thailand", "email": "Recruiter@ayt.hanabk.th.com", "phone": "(035) 350803 ext. 824" },
+    "lamphun":   { "name": "Lamphun",   "location": "Lamphun, Thailand",   "email": "rc_hana@lpn.hanabk.th.com", "phone": "(053) 581565 ext. 404 / 518" },
+    "bangkok":   { "name": "Bangkok HQ", "location": "Bangkok, Thailand",  "email": "recruit@hanabk.th.com", "phone": "02-551-1297 ext. 156" },
+    "kohkong":   { "name": "Koh Kong",  "location": "Koh Kong, Cambodia",  "email": "recruit@hanacambodia.com", "phone": "016234113 / 016234114" },
+    "jiaxing":   { "name": "Jiaxing",   "location": "Jiaxing, China",      "email": "recruit@hanajx.com", "phone": "086-0573-83528161" }
   },
   "jobs": [
     {

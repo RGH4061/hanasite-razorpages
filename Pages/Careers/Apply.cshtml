@@ -4,7 +4,7 @@
     ViewData["Description"] = "Apply for a role at Hana Microelectronics.";
 }
 @section Head {
-    <link rel="stylesheet" href="~/css/careers-apply.css" />
+    <link rel="stylesheet" href="~/css/careers-apply.css" asp-append-version="true" />
 }
 
 @* Apply — Careers. Static content + vanilla interactions in ~/js/careers-apply.js. *@
@@ -407,12 +407,29 @@
 
   </form>
 
-  <!-- ── Success state ── -->
+  <!-- ── Success state: HR's auto-acknowledgment (templates of 11 Dec 2026), English then Thai.
+       js/careers-apply.js fills the name and the recruitment contact of the chosen location;
+       js/careers-role.js fills the role. ── -->
   <div class="form-success" id="form-success">
     <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
     <h2>Application received</h2>
-    <p>Thank you for applying to Hana. Our HR team in Bangkok will review your application and respond within 10 working days.</p>
-    <div class="ref">Reference: <strong>HNA-AYT-ENG-042</strong></div>
+
+    <div class="ack-letter">
+      <div class="ack-lang">
+        <p>Hello <span data-ack-name></span>,</p>
+        <p>We have received your application<span data-role-line hidden> for the position of <strong data-role-title></strong></span>. You can read more about us on <a href="/careers">Hana Careers</a>. Please note that only short-listed candidates are contacted, and we consider each application carefully.</p>
+        <p>If you have any questions, you are welcome to contact our recruitment team<span data-ack-tel-wrap> on <span class="ack-contact" data-ack-tel></span></span>, or by email at <a class="ack-contact" data-ack-email></a>.</p>
+        <p>Best regards,<br>HR Recruitment Team<span data-ack-plant></span></p>
+      </div>
+      <hr>
+      <div class="ack-lang thai" lang="th">
+        <p>เรียน คุณ <span data-ack-name-th></span></p>
+        <p>ทางบริษัทฯ ได้รับใบสมัครของคุณ<span data-role-line hidden>ในตำแหน่ง <strong data-role-title></strong> </span>เรียบร้อยแล้ว และคุณสามารถอ่านข้อมูลเพิ่มเติมเกี่ยวกับบริษัทฯ ของเราได้ที่ <a href="/th/careers">Hana Careers</a> โปรดทราบว่าหลังจากที่บริษัทฯ ได้พิจารณาใบสมัครทั้งหมดอย่างถี่ถ้วนแล้ว จะดำเนินการติดต่อเฉพาะผู้สมัครที่ผ่านการคัดเลือกในเบื้องต้นเท่านั้น</p>
+        <p>หากมีข้อสงสัยประการใด กรุณาติดต่อฝ่ายสรรหาบุคลากร<span data-ack-tel-wrap>ได้ที่ <span class="ack-contact" data-ack-tel></span> </span>หรืออีเมล <a class="ack-contact" data-ack-email></a></p>
+        <p>ขอแสดงความนับถือ<br>ฝ่ายสรรหาบุคลากร</p>
+      </div>
+    </div>
+
     <div class="action-row" style="justify-content:center;">
       <a href="/careers#open-roles" class="btn-submit" style="text-decoration:none;">View more roles →</a>
     </div>
@@ -422,8 +439,10 @@
 
 @* The role comes from ?job=<slug> (set by the role page's Apply button); js/careers-role.js fills it in. *@
 <script type="application/json" id="careers-jobs">@Html.Raw(HanaSite.Services.CareersJobs.ClientJson())</script>
+@* Recruitment phone and inbox per plant, for the acknowledgment above. *@
+<script type="application/json" id="careers-plants">@Html.Raw(HanaSite.Services.CareersJobs.PlantsJson())</script>
 
 @section Scripts {
-    <script src="~/js/careers-apply.js"></script>
+    <script src="~/js/careers-apply.js" asp-append-version="true"></script>
     <script src="~/js/careers-role.js" asp-append-version="true"></script>
 }

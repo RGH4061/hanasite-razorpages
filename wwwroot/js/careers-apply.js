@@ -49,11 +49,33 @@ const cvArea = document.getElementById('cv-area');
     langBody.appendChild(clone);
   });
 
+  /* Acknowledgment: the applicant's name and the recruitment contact of the location they chose.
+     Plant contacts are in #careers-plants (written by the page from Data/careers-jobs.json). */
+  let plants = {};
+  try { plants = JSON.parse(document.getElementById('careers-plants').textContent); } catch (e) { plants = {}; }
+  function fillAcknowledgment() {
+    const val = (id) => (document.getElementById(id).value || '').trim();
+    const setAll = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
+    const first = val('first-name');
+    const opt = document.getElementById('location').selectedOptions[0];
+    const plant = plants[opt ? opt.dataset.plant : ''] || {};
+    setAll('[data-ack-name]', (el) => { el.textContent = first; });
+    setAll('[data-ack-name-th]', (el) => { el.textContent = val('first-name-th') || first; });
+    setAll('[data-ack-tel]', (el) => { el.textContent = plant.phone || ''; });
+    setAll('[data-ack-tel-wrap]', (el) => { el.hidden = !plant.phone; });
+    setAll('[data-ack-email]', (el) => {
+      el.textContent = plant.email || '';
+      if (plant.email) el.setAttribute('href', 'mailto:' + plant.email);
+    });
+    setAll('[data-ack-plant]', (el) => { el.textContent = plant.name ? ', ' + plant.name : ''; });
+  }
+
   /* Submit → success state */
   const form = document.getElementById('application-form');
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
+    fillAcknowledgment();
     document.getElementById('form-header').style.display = 'none';
     form.style.display = 'none';
     document.getElementById('form-success').style.display = 'block';

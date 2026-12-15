@@ -15,7 +15,7 @@ namespace HanaSite.Services;
 
 public static class CareersJobs
 {
-    public sealed record Plant(string Name, string Location, string Email);
+    public sealed record Plant(string Name, string Location, string Email, string? Phone = null);
     public sealed record Board(string Name, string Url);
     public sealed record Job(
         string Slug, int? SourceJobId, string Title, string Plant, string Department,
@@ -78,6 +78,15 @@ public static class CareersJobs
             location = PlantOf(j).Location,
             plant = j.Plant,
             url = j.Url,
+        })).Replace("</", "<\\/");
+
+    /// Plant key → name, recruitment phone and inbox, for the acknowledgment shown after an application is sent.
+    public static string PlantsJson() => JsonSerializer.Serialize(
+        Current().Plants.ToDictionary(p => p.Key, p => new
+        {
+            name = p.Value.Name,
+            phone = p.Value.Phone ?? "",
+            email = p.Value.Email,
         })).Replace("</", "<\\/");
 
     public static Plant PlantOf(Job job) =>

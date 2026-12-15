@@ -166,13 +166,23 @@
   .btn-back:hover { border-color: var(--ink-3); color: var(--ink-2); }
 
   /* ── Success state ── */
-  .form-success { display: none; text-align: center; padding: var(--s-8) var(--s-5); }
+  .form-success { display: none; text-align: center; padding: 0 var(--s-5) var(--s-8); }  /* no top padding: .page-wrap already sets the gap under the stepper */
   .form-success .check { width: 56px; height: 56px; border-radius: 50%; background: var(--hana-blue-tint); border: 1px solid #C2D9EF; color: var(--green); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--s-5); }
   .form-success .check svg { width: 26px; height: 26px; }
   .form-success h2 { font-family: 'Geist', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.018em; color: var(--ink); margin: 0 0 var(--s-3); }
   .form-success p { font-size: 14px; color: var(--ink-2); max-width: 46ch; margin: 0 auto var(--s-5); line-height: 1.7; }
-  .form-success .ref { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-3); margin-bottom: var(--s-6); }
-  .form-success .ref strong { color: var(--ink); }
+  /* Acknowledgment letter (HR template, Dec 2026): English, rule, Thai */
+  .form-success .ack-letter { text-align: left; max-width: 660px; margin: var(--s-5) auto var(--s-6); padding: var(--s-5) var(--s-6); background: var(--surface); border: 1px solid var(--line-soft); border-radius: 6px; }
+  .form-success .ack-letter p { max-width: none; margin: 0 0 var(--s-4); font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+  .form-success .ack-letter p:last-child { margin-bottom: 0; }
+  .form-success .ack-letter hr { border: none; border-top: 1px solid var(--line); margin: var(--s-5) 0; }
+  .form-success .ack-letter a { color: var(--hana-blue); }
+  .form-success .ack-letter strong { color: var(--ink); font-weight: 600; }
+  .form-success .ack-letter .ack-contact { white-space: nowrap; }
+  /* Thai reading text follows the site rule (thai-type.css): 14px English becomes 15px Thai.
+     English words inside the Thai letter (role, link, phone, email) stay at the English size. */
+  .form-success .ack-lang.thai p { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.8; }
+  .form-success .ack-lang.thai :is(strong, a, .ack-contact) { font-size: 14px; }
 
   /* ── Footer ── */
   .footer-placeholder { background: var(--surface); border-top: 1px solid var(--line); color: var(--ink-3); font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: -0.005em; text-align: center; padding: var(--s-7) var(--s-6); }
@@ -184,6 +194,9 @@
     .page-wrap { padding: var(--s-6) var(--s-4) var(--s-7); }
     .subbar-inner { flex-wrap: wrap; gap: var(--s-3); }
     .step-line { max-width: 28px; }
+    .form-success { padding: 0 0 var(--s-6); }
+    .form-success .ack-letter { padding: var(--s-4); }
+    .form-success .ack-letter a.ack-contact { white-space: normal; overflow-wrap: anywhere; }
   }
 
 /* ── Legibility pass (23 Nov 2026) ──

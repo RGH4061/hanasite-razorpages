@@ -81,6 +81,9 @@
   .consent-body p { font-size: 14px; line-height: 1.75; color: var(--ink-2); margin: 0 0 var(--s-4); }
   .consent-body p:last-child { margin-bottom: 0; }
   .consent-body.thai p { font-size: 14px; line-height: 1.95; color: var(--ink-3); }
+  /* Thai title, notice line and acceptance line from HR's updated template (Dec 2026) */
+  .consent-title-th { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 19px; line-height: 1.5; letter-spacing: 0; color: var(--ink); margin: 0 0 var(--s-4); }
+  .notice-th, .confirm-th { display: block; font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; margin-top: var(--s-2); }
 
   /* ── Divider ── */
   .lang-divider { border: none; border-top: 1px solid var(--line); margin: var(--s-6) 0; }
