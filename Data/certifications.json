@@ -87,8 +87,8 @@
       "location": "/locations/ohio", "page": "/locations/ohio/certifications",
       "sites": [
         { "name": "", "certs": [
-          { "std": "iso9001", "body": "NSF-ISR", "number": "C0865043-IS2", "doc": 918, "logo": "/images/certifications/ohio-nsf-isr.webp" },
-          { "std": "iatf", "body": "NSF-ISR", "number": "C0865043-TS1 / 0623468", "doc": 6159, "logo": "/images/certifications/ohio-nsf-isr.webp" },
+          { "std": "iso9001", "body": "NSF-ISR", "number": "C0865043-IS2", "doc": 918, "logo": "/images/certifications/ohio-nsf-isr-iso9001.webp" },
+          { "std": "iatf", "body": "NSF-ISR", "number": "C0865043-TS1 / 0623468", "doc": 6159, "logo": "/images/certifications/ohio-nsf-isr-iatf16949.webp" },
           { "std": "arc", "body": "Auburn University RFID Lab", "number": null, "doc": 5969, "logo": "/images/certifications/ohio-arc.webp" }
         ] }
       ]
