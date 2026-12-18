@@ -46,6 +46,11 @@ app.Use(async (context, next) =>
     var raw = request.Path.Value ?? "/";
     var path = HanaSite.Services.Redirects.Trim(raw);
     var target = HanaSite.Services.Redirects.Find(path, request.Query);
+    // Old addresses not on the list (/Files/*.pdf, *.php, /en/...): fallbacks, used only when no
+    // file exists at the address, so a real file or page is never redirected (18 Dec 2026).
+    if (target == null && HanaSite.Services.Redirects.Fallback(path) is { } fallback
+        && !app.Environment.WebRootFileProvider.GetFileInfo(path).Exists)
+        target = fallback;
     if (target != null)
     {
         var hash = target.IndexOf('#');

@@ -163,7 +163,7 @@
     },
     {
       "from": "/Investor/FinancialInfo",
-      "to": "/investor-relations/news#financial-data",
+      "to": "/investor-relations",
       "group": "Investor Relations"
     },
     {
@@ -495,6 +495,176 @@
       "from": "/Careers/JobsOverview",
       "to": "/careers",
       "group": "Careers"
+    },
+    {
+      "from": "/Files/pr_q1-22_en_1.pdf",
+      "to": "/File/ViewDoc/3118",
+      "group": "Old document"
+    },
+    {
+      "from": "/Files/press_release_q4-2021_en_1.pdf",
+      "to": "/File/ViewDoc/3112",
+      "group": "Old document"
+    },
+    {
+      "from": "/Files/29_march_2018_-_notice_of_2018_agm_on_the_company_s_website_en.pdf",
+      "to": "/File/ViewDoc/761",
+      "group": "Old document"
+    },
+    {
+      "from": "/Files/8_may_2020_-_announcement_of_minutes_of_the_2020_agm_of_shareholders_on_the_company_s_website_en.pdf",
+      "to": "/File/ViewDoc/1372",
+      "group": "Old document"
+    },
+    {
+      "from": "/Files/notice_of_agm_2010_on_the_company_s_website_-en_2.pdf",
+      "to": "/File/ViewDoc/536",
+      "group": "Old document"
+    },
+    {
+      "from": "/Files/management_s_discussion_and_analysis_fourth_quarter_ending_31st_december_2011_[english].pdf",
+      "to": "/File/ViewDoc/244",
+      "group": "Old document"
+    },
+    {
+      "from": "/Files/management_s_discussion_and_analysis_year_2011_[english].pdf",
+      "to": "/File/ViewDoc/243",
+      "group": "Old document"
+    },
+    {
+      "from": "/Files/clarification_of_hana_operating_result_q1-13_en.pdf",
+      "to": "/File/ViewDoc/623",
+      "group": "Old document"
+    },
+    {
+      "from": "/Files/hana_ayutthaya_hi-tech_flood_update_10.00am_friday,_14th_october_2011_en.pdf",
+      "to": "/File/ViewDoc/548",
+      "group": "Old document"
+    },
+    {
+      "from": "/Files/apr_20,_09_en.pdf",
+      "to": "/File/ViewDoc/389",
+      "group": "Old document"
+    },
+    {
+      "from": "/Files/ESG_Jx.pdf",
+      "to": "/investor-relations/esg",
+      "group": "Old document"
+    },
+    {
+      "from": "/ayutthaya.php",
+      "to": "/locations/ayutthaya",
+      "group": "Old PHP site"
+    },
+    {
+      "from": "/contact.php",
+      "to": "/contact",
+      "group": "Old PHP site"
+    },
+    {
+      "from": "/contact_office.php",
+      "to": "/locations",
+      "group": "Old PHP site"
+    },
+    {
+      "from": "/request-quote.php",
+      "to": "/contact",
+      "group": "Old PHP site"
+    },
+    {
+      "from": "/annual.php",
+      "to": "/investor-relations/annual",
+      "group": "Old PHP site"
+    },
+    {
+      "from": "/press_releases.php",
+      "to": "/investor-relations/news",
+      "group": "Old PHP site"
+    },
+    {
+      "from": "/ircontact.php",
+      "to": "/investor-relations/contact",
+      "group": "Old PHP site"
+    },
+    {
+      "from": "/charters.php",
+      "to": "/investor-relations/governance",
+      "group": "Old PHP site"
+    },
+    {
+      "from": "/executives.php",
+      "to": "/about/leadership",
+      "group": "Old PHP site"
+    },
+    {
+      "from": "/awards.php",
+      "to": "/about",
+      "group": "Old PHP site"
+    },
+    {
+      "from": "/sustain.php",
+      "to": "/investor-relations/esg",
+      "group": "Old PHP site"
+    },
+    {
+      "from": "/home.php",
+      "to": "/",
+      "group": "Old PHP site"
+    },
+    {
+      "from": "/en/about-us",
+      "to": "/about",
+      "group": "Old /en/ site"
+    },
+    {
+      "from": "/en/about/profile",
+      "to": "/about",
+      "group": "Old /en/ site"
+    },
+    {
+      "from": "/en/our-business",
+      "to": "/capabilities",
+      "group": "Old /en/ site"
+    },
+    {
+      "from": "/en/products/electronics-manufacturing-services",
+      "to": "/capabilities/pcba-box-build",
+      "group": "Old /en/ site"
+    },
+    {
+      "from": "/en/technologies/advanced-packaging",
+      "to": "/capabilities/osat",
+      "group": "Old /en/ site"
+    },
+    {
+      "from": "/en/products/automotive",
+      "to": "/markets/automotive",
+      "group": "Old /en/ site"
+    },
+    {
+      "from": "/en/applications/internet-of-things",
+      "to": "/markets/industrial-iot",
+      "group": "Old /en/ site"
+    },
+    {
+      "from": "/en/products/rfid",
+      "to": "/capabilities/rfid",
+      "group": "Old /en/ site"
+    },
+    {
+      "from": "/en/investor/financial-information",
+      "to": "/investor-relations",
+      "group": "Old /en/ site"
+    },
+    {
+      "from": "/en/sustainability",
+      "to": "/investor-relations/esg",
+      "group": "Old /en/ site"
+    },
+    {
+      "from": "/sustainability",
+      "to": "/investor-relations/esg",
+      "group": "Other"
     }
   ]
 }
