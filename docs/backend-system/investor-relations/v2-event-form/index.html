@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Add event — Hana Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Inter:wght@400;500;600;800&amp;family=IBM+Plex+Mono:wght@500&amp;family=Noto+Sans+Thai:wght@400;600&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/_tokens.css" />
+<link rel="stylesheet" href="css/ir-admin.css" />
+<link rel="stylesheet" href="css/section-nav.css" />
+<style>
+  /* Prototype-only styles, built on the export's tokens. Static: nothing is saved. */
+  .ev-wrap { max-width: 1080px; }
+  .ir-card-head { display: flex; justify-content: space-between; align-items: center; }
+  .ev-grid { display: grid; gap: 18px; align-items: start; }
+  .ev-g3 { grid-template-columns: 240px 150px 120px; }
+  .ev-g4 { grid-template-columns: 200px 130px 130px 1fr; }
+  .ev-g2 { grid-template-columns: 1fr 1fr; }
+  .ev-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .ev-seg label { margin: 0 !important; padding: 8px 14px; font: 600 12px Inter, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ink-2) !important; cursor: pointer; border-left: 1px solid var(--line); background: #fff; }
+  .ev-seg label:first-child { border-left: 0; }
+  .ev-seg input { display: none; }
+  .ev-seg input:checked + span { color: var(--hana-blue-deep); }
+  .ev-seg label:has(input:checked) { background: var(--hana-blue-tint); }
+  .ev-fmt { font-size: 11.5px; color: var(--ink-3); line-height: 1.45; display: flex; gap: 6px; align-items: baseline; margin-top: 6px; flex-wrap: wrap; }
+  .ev-fmt code { font-family: inherit; color: var(--ink-2); background: var(--surface); border: 1px dashed var(--line); border-radius: 4px; padding: 1px 5px; }
+  .ev-use { border: 0; background: none; color: var(--hana-blue); font: 600 11px Inter, sans-serif; cursor: pointer; padding: 0; }
+  .ev-use:hover { text-decoration: underline; }
+  .ev-flag { font-size: 11.5px; line-height: 1.45; border-radius: 5px; padding: 6px 9px; margin-top: 6px; }
+  .ev-flag--fallback { background: var(--hana-blue-tint); color: var(--hana-blue-deep); }
+  .ev-flag--warn { background: #FFF6EF; color: #8A4A16; }
+  .th, #titleTh, #venueTh { font-family: "Noto Sans Thai", Inter, sans-serif; }
+  .ev-auto { font-family: var(--font-mono); font-size: 13px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; }
+  .ev-auto small { display: block; font-family: Inter, sans-serif; font-size: 11px; color: var(--ink-3); margin-top: 3px; }
+  .ev-sub { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 22px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .ev-sub:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+
+  /* Website preview: mirrors the live Events & Contact rows */
+  .ev-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .ev-page { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+  .ev-page h4 { margin: 0; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); background: var(--surface); padding: 9px 14px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .ev-page .sect { font-size: 12px; font-weight: 600; color: var(--hana-blue-deep); padding: 12px 14px 2px; }
+  .ev-page .yr { font: 600 12px var(--font-mono); color: var(--ink-3); padding: 6px 14px 6px; }
+  .ev-row { display: grid; grid-template-columns: 54px 1fr 92px 110px; gap: 10px; padding: 10px 14px 12px; font-size: 12.5px; line-height: 1.4; border-top: 1px solid var(--line); align-items: start; }
+  .ev-date { text-align: center; border: 1px solid var(--line); border-radius: 5px; padding: 4px 0; }
+  .ev-date .d { display: block; font: 600 16px var(--font-display, Inter); color: var(--ink); }
+  .ev-date .my { display: block; font-size: 10px; color: var(--ink-3); }
+  .ev-row .nm { font-weight: 600; color: var(--ink); }
+  .ev-row .nm.is-fallback { color: var(--hana-blue-deep); }
+  .ev-row .tm, .ev-row .pl { color: var(--ink-2); font-size: 12px; }
+  .ev-row .lk { display: block; color: var(--hana-blue); font-size: 11.5px; font-weight: 600; margin-top: 3px; }
+  .ev-st { display: inline-block; margin-top: 6px; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .ev-st.up { background: #E5EEF5; color: #0E4A7C; }
+  .ev-st.past { background: #EBEEF2; color: #6B7280; }
+  .ev-st.tbc { background: #FBF3E1; color: #8A5A00; }
+  .ev-page .foot { font: 500 11px var(--font-mono); color: var(--ink-3); padding: 10px 14px 12px; border-top: 1px solid var(--line); }
+
+  .ev-life { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .ev-life li { display: grid; grid-template-columns: 130px 1fr; gap: 14px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+  .ev-life b { font: 600 11px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); padding-top: 2px; }
+  .ev-chip { display: inline-block; padding: 3px 8px; border-radius: 4px; background: #EEF0F3; color: #5B6470; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; margin-left: 10px; }
+  .ir-btn--primary:disabled { opacity: .45; cursor: not-allowed; }
+  .ev-foot-hint { font-size: 12.5px; color: var(--ink-3); }
+  .ev-done { background: #EEF7F1; border: 1px solid #CFE6D8; border-radius: 8px; padding: 14px 18px; font-size: 13px; color: #0A5C30; margin-top: 16px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    .ev-g3, .ev-g4, .ev-g2, .ev-preview { grid-template-columns: 1fr; }
+    .ev-life li { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+<script>
+  if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('ev-embed');
+</script>
+<style>
+  .ev-embed .ir-topbar, .ev-embed .ir-tabs { display: none; }
+  .ev-embed body { background: transparent; }
+  .ev-embed .ir-wrap { padding-top: 18px; }
+</style>
+</head>
+<body class="ir-body">
+
+<header class="ir-topbar">
+  <div class="ir-brand">
+    <img class="ir-logo" src="images/hana-logo-full.svg" alt="Hana Microelectronics Group" />
+    <span class="ir-divider"></span>
+    <h1 class="ir-title">Investor relations</h1>
+    <nav class="section-nav" aria-label="Admin sections">
+      <span class="section-nav__item">Tickets</span>
+      <span class="section-nav__item section-nav__item--current" aria-current="page">Investor relations</span>
+      <span class="section-nav__item">Job listings</span>
+      <span class="section-nav__item">Insights</span>
+    </nav>
+  </div>
+  <div class="ir-user"><span class="ir-user-dot"></span><span>IR team (sample login)</span></div>
+</header>
+
+<nav class="ir-tabs" aria-label="Investor relations sections">
+  <span class="ir-tab is-active">Add event</span>
+  <span class="ir-tab">Events</span>
+</nav>
+
+<main class="ir-wrap">
+<div class="ir-form-wrap ev-wrap">
+  <div class="ir-form-head">
+    <h2 id="formTitle">New event</h2>
+    <div class="sub" id="formSub">Adds one row to the Events &amp; Contact page in English and Thai</div>
+  </div>
+
+  <!-- 1 · Event -->
+  <div class="ir-card">
+    <div class="ir-card-head"><h3>1 · Event</h3></div>
+    <div class="ir-card-body">
+      <div class="ev-grid ev-g3">
+        <div class="ir-field">
+          <label for="type">Event type <span class="ir-req">*</span></label>
+          <select id="type" class="ir-input">
+            <option value="am">Analyst meeting</option>
+            <option value="opp">SET Earnings Call (OPPDAY)</option>
+          </select>
+          <div class="ir-help" id="typeHelp"></div>
+        </div>
+        <div class="ir-field" id="periodWrap">
+          <label for="q">Results period <span class="ir-req">*</span></label>
+          <select id="q" class="ir-input">
+            <option value="1">Q1</option><option value="2">Q2</option><option value="3">Q3</option>
+            <option value="4" selected>FY &amp; Q4</option>
+          </select>
+        </div>
+        <div class="ir-field" id="yearWrap">
+          <label for="y">Year <span class="ir-req">*</span></label>
+          <input id="y" class="ir-input" type="number" value="2026" min="2000" max="2099" />
+        </div>
+      </div>
+
+      <div class="ev-sub">Title</div>
+      <div class="ev-grid ev-g2">
+        <div class="ir-field">
+          <label for="titleEn">English <span class="ir-req">*</span></label>
+          <input id="titleEn" class="ir-input" type="text" />
+          <div class="ev-fmt" id="fmtEn"></div>
+          <div class="ev-flag ev-flag--warn" id="warnEn" hidden></div>
+        </div>
+        <div class="ir-field">
+          <label for="titleTh">ไทย (Thai)</label>
+          <input id="titleTh" class="ir-input" type="text" />
+          <div class="ev-fmt" id="fmtTh"></div>
+          <div class="ev-flag ev-flag--fallback" id="fbTh" hidden>No Thai title: the Thai page shows the English title with “ (ฉบับภาษาอังกฤษ)” added. The event shows “Thai title to follow” in the Events list.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 · Date and place -->
+  <div class="ir-card">
+    <div class="ir-card-head"><h3>2 · Date, time and place</h3></div>
+    <div class="ir-card-body">
+      <div class="ir-field">
+        <label>Date</label>
+        <div class="ev-seg" role="radiogroup">
+          <label><input type="radio" name="dstate" value="tbc" checked /><span>To be confirmed</span></label>
+          <label><input type="radio" name="dstate" value="set" /><span>Confirmed</span></label>
+        </div>
+      </div>
+
+      <div id="tbcFields" style="margin-top:16px">
+        <div class="ev-grid ev-g3">
+          <div class="ir-field">
+            <label>Listed under year <span class="ir-auto">Automatic</span></label>
+            <div class="ev-auto" id="tbcYear">2027</div>
+          </div>
+        </div>
+        <div class="ir-help">The row shows “TBC” and “To be confirmed”. Add the date here when it is set; nothing else needs re-entering.</div>
+      </div>
+
+      <div id="dateFields" hidden style="margin-top:16px">
+        <div class="ev-grid ev-g4">
+          <div class="ir-field">
+            <label for="d">Date <span class="ir-req">*</span></label>
+            <input id="d" class="ir-input" type="date" />
+          </div>
+          <div class="ir-field">
+            <label for="t1">Start <span class="ir-req">*</span></label>
+            <input id="t1" class="ir-input" type="time" step="900" />
+          </div>
+          <div class="ir-field">
+            <label for="t2">End</label>
+            <input id="t2" class="ir-input" type="time" step="900" />
+          </div>
+          <div class="ir-field">
+            <label>Shown as <span class="ir-auto">Automatic</span></label>
+            <div class="ev-auto" id="timeShown">–<small>Thailand time (UTC+7)</small></div>
+          </div>
+        </div>
+        <div class="ev-flag ev-flag--warn" id="warnDate" hidden></div>
+      </div>
+
+      <div class="ev-sub">Format and place</div>
+      <div class="ev-grid ev-g3">
+        <div class="ir-field">
+          <label for="fmt">Format <span class="ir-req">*</span></label>
+          <select id="fmt" class="ir-input">
+            <option value="online">Online</option>
+            <option value="person">In person</option>
+            <option value="hybrid">In person and streamed</option>
+          </select>
+        </div>
+        <div class="ir-field" id="venueWrap">
+          <label for="venue">Venue <span class="ir-req">*</span></label>
+          <select id="venue" class="ir-input">
+            <option value="hq">Hana HQ Bangkok</option>
+            <option value="other">Other venue…</option>
+          </select>
+        </div>
+      </div>
+      <div class="ev-grid ev-g2" id="venueOther" hidden style="margin-top:14px">
+        <div class="ir-field">
+          <label for="venueEn">Venue, English <span class="ir-req">*</span></label>
+          <input id="venueEn" class="ir-input" type="text" placeholder="e.g. The Stock Exchange of Thailand, Bangkok" />
+        </div>
+        <div class="ir-field">
+          <label for="venueTh">Venue, ไทย</label>
+          <input id="venueTh" class="ir-input" type="text" />
+          <div class="ir-help">Empty: the Thai page shows the English venue.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 · Links -->
+  <div class="ir-card">
+    <div class="ir-card-head"><h3>3 · Links</h3><span class="ev-foot-hint">Optional</span></div>
+    <div class="ir-card-body">
+      <div class="ev-grid ev-g2">
+        <div class="ir-field">
+          <label for="reg">Registration link</label>
+          <input id="reg" class="ir-input" type="url" placeholder="https://" />
+          <div class="ir-help">Shown as “Register ↗” while the event is upcoming. Removed automatically once it has passed.</div>
+        </div>
+        <div class="ir-field">
+          <label for="live">Live stream / webcast link</label>
+          <input id="live" class="ir-input" type="url" placeholder="https://www.youtube.com/… or SET webcast" />
+          <div class="ir-help">Shown as “Watch live ↗” while upcoming. Removed automatically once it has passed.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 · Preview -->
+  <div class="ir-card">
+    <div class="ir-card-head"><h3>4 · What the website will show</h3><span class="ev-foot-hint">Events &amp; Contact page</span></div>
+    <div class="ir-card-body">
+      <div class="ev-preview">
+        <div class="ev-page">
+          <h4>English page · Events &amp; Contact</h4>
+          <div class="sect" id="pvSectEn"></div>
+          <div class="yr" id="pvYearEn"></div>
+          <div id="pvRowEn"></div>
+          <div class="foot" id="pvFootEn"></div>
+        </div>
+        <div class="ev-page">
+          <h4>Thai page · <span class="th">กิจกรรมนักลงทุน</span></h4>
+          <div class="sect th" id="pvSectTh"></div>
+          <div class="yr" id="pvYearTh"></div>
+          <div id="pvRowTh"></div>
+          <div class="foot th" id="pvFootTh"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 · After the date -->
+  <div class="ir-card">
+    <div class="ir-card-head"><h3>5 · Once the event has passed</h3><span class="ir-auto">Automatic</span></div>
+    <div class="ir-card-body">
+      <ul class="ev-life">
+        <li><b>Status</b><span>After the end time (or 23:59 if there is no end time), the row changes from “Upcoming” to “Past” and the Upcoming Events count updates. IR does nothing.</span></li>
+        <li><b>Links</b><span>“Register” and “Watch live” are removed. SET Earnings Calls show “Recording ↗”, linking to SET’s OPPDAY page for HANA, which lists every past session. Analyst meetings show no link.</span></li>
+        <li><b>Archive</b><span>The page shows the last 10 years of events under their year. Older events are hidden from the page, not deleted.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6 · Publishing -->
+  <div class="ir-card">
+    <div class="ir-card-head"><h3>6 · Publishing</h3></div>
+    <div class="ir-card-body">
+      <div class="ir-field">
+        <label>Show on the website</label>
+        <div class="ev-seg" role="radiogroup">
+          <label><input type="radio" name="when" value="now" checked /><span>When I publish</span></label>
+          <label><input type="radio" name="when" value="at" /><span>At a set time</span></label>
+        </div>
+      </div>
+      <div class="ev-grid ev-g3" id="atWrap" hidden style="margin-top:14px">
+        <div class="ir-field">
+          <label for="at">Go live at <span class="ir-req">*</span></label>
+          <input id="at" class="ir-input" type="datetime-local" />
+          <div class="ir-help">Thailand time (UTC+7).</div>
+        </div>
+      </div>
+      <div class="ir-help" style="margin-top:12px">No approval step: the event goes live as soon as it is published or at the set time.</div>
+    </div>
+    <div class="ir-card-foot">
+      <button type="button" class="ir-btn ir-btn--primary ir-btn--lg" id="go">Publish event</button>
+      <button type="button" class="ir-btn ir-btn--lg" id="saveDraft">Save as draft</button>
+      <span class="ev-foot-hint" id="goHint"></span>
+    </div>
+  </div>
+  <div class="ev-done" id="done" hidden></div>
+</div>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var MON_TH = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  // Thai labels follow the live Thai page: "Past" stays in English, TBC is อยู่ระหว่างการยืนยัน,
+  // recording is รับชมย้อนหลัง. Upcoming / Register / Watch live have no live Thai yet (unreviewed).
+  var SET_RECORDINGS = 'https://www.set.or.th/en/market/product/stock/quote/hana/company-profile/oppday-company-snapshot';
+  var EDIT = /[?&]edit=1/.test(location.search);
+  var touched = { en: false, th: false };
+
+  function type() { return $('type').value; }
+  function q() { return +$('q').value; }
+  function y() { return +$('y').value || 2026; }
+  function be(n) { return n + 543; }
+  function dstate() { return document.querySelector('input[name=dstate]:checked').value; }
+
+  function house() {
+    var t = type(), Q = q(), Y = y();
+    if (t === 'other') return { en: '', th: '' };
+    var fy = Q === 4;
+    if (t === 'am') return fy
+      ? { en: 'FY' + Y + ' & Q4/' + Y + ' financial results', th: 'ผลประกอบการประจำปี ' + be(Y) + ' และไตรมาส 4/' + be(Y) }
+      : { en: 'Q' + Q + '/' + Y + ' financial results', th: 'ผลประกอบการไตรมาส ' + Q + '/' + be(Y) };
+    return fy
+      ? { en: 'FY' + Y + ' & Q4/' + Y + ' results presentation', th: 'การนำเสนอผลประกอบการประจำปี ' + be(Y) + ' และไตรมาส 4/' + be(Y) }
+      : { en: 'Q' + Q + '/' + Y + ' results presentation', th: 'การนำเสนอผลประกอบการไตรมาส ' + Q + '/' + be(Y) };
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function fmtTime(a, b, th) {
+    if (!a) return '–';
+    var f = function (x) { return x.replace(':', '.'); };
+    return f(a) + (b ? ' – ' + f(b) : '') + (th ? ' น.' : ' hrs');
+  }
+  // Results events are held after the period closes: Q1–Q3 the same year, FY & Q4 the next.
+  function expectedYear() { return type() === 'other' ? y() : (q() === 4 ? y() + 1 : y()); }
+
+  function place(th) {
+    var f = $('fmt').value;
+    if (f === 'online') return th ? 'ออนไลน์' : 'Online';
+    var v = $('venue').value === 'hq'
+      ? (th ? 'สำนักงานใหญ่ Hana กรุงเทพฯ' : 'Hana HQ Bangkok')
+      : (th ? ($('venueTh').value.trim() || $('venueEn').value.trim()) : $('venueEn').value.trim());
+    return v || '–';
+  }
+
+  function status() {
+    if (dstate() === 'tbc') return 'tbc';
+    var d = $('d').value; if (!d) return 'tbc';
+    var end = new Date(d + 'T' + ($('t2').value || $('t1').value || '23:59') + ':00+07:00');
+    return end < new Date() ? 'past' : 'up';
+  }
+
+  function update() {
+    var t = type(), h = house(), st = status();
+    $('periodWrap').hidden = $('yearWrap').hidden = (t === 'other');
+    $('typeHelp').textContent = t === 'am' ? 'Listed under Analyst Meetings.' : t === 'opp' ? 'Listed under SET Earnings Calls (OPPDAY).' : 'Listed under Upcoming Events only. Use for an AGM, roadshow or site visit.';
+
+    // titles
+    if (!touched.en && h.en) $('titleEn').value = h.en;
+    if (!touched.th && h.th) $('titleTh').value = h.th;
+    $('fmtEn').innerHTML = h.en ? 'House format: <code>' + esc(h.en) + '</code> <button type="button" class="ev-use" data-use="en">Use</button>' : 'Type the title as it should appear on the page.';
+    $('fmtTh').innerHTML = h.th ? 'House format: <code class="th">' + esc(h.th) + '</code> <button type="button" class="ev-use" data-use="th">Use</button>' : '';
+    var en = $('titleEn').value.trim(), th = $('titleTh').value.trim();
+    var m = en.match(/(20\d\d)/g), bad = t !== 'other' && m && m.some(function (x) { return +x !== y(); });
+    $('warnEn').hidden = !bad;
+    if (bad) $('warnEn').textContent = 'The title names ' + m.join(', ') + ' but the period is ' + y() + '. Check before publishing.';
+    $('fbTh').hidden = !!th;
+
+    // date
+    $('tbcFields').hidden = dstate() !== 'tbc';
+    $('dateFields').hidden = dstate() === 'tbc';
+    $('tbcYear').innerHTML = expectedYear() + '<small>Year results events for this period are normally held.</small>';
+    $('timeShown').innerHTML = esc(fmtTime($('t1').value, $('t2').value)) + '<small>Thailand time (UTC+7) · ' + esc(fmtTime($('t1').value, $('t2').value, true)) + '</small>';
+    var d = $('d').value, wd = '';
+    if (dstate() === 'set' && d) {
+      var dy = +d.slice(0, 4);
+      if (t !== 'other' && dy !== expectedYear()) wd = 'The date is in ' + dy + '; results events for this period are normally held in ' + expectedYear() + '. Check the date.';
+      else if (st === 'past') wd = 'This date has passed. The event will be listed as Past straight away.';
+      if ($('t1').value && $('t2').value && $('t2').value <= $('t1').value) wd = 'The end time is before the start time.';
+    }
+    $('warnDate').hidden = !wd; $('warnDate').textContent = wd;
+
+    // place
+    $('venueWrap').hidden = $('fmt').value === 'online';
+    $('venueOther').hidden = $('fmt').value === 'online' || $('venue').value !== 'other';
+
+    // preview
+    var sect = t === 'am' ? ['Analyst Meetings', 'การประชุมนักวิเคราะห์'] : t === 'opp' ? ['SET Earnings Calls (OPPDAY)', 'SET Earnings Calls (OPPDAY)'] : ['Upcoming Events', 'กิจกรรมที่กำลังจะมีขึ้น'];
+    var yr = dstate() === 'set' && d ? +d.slice(0, 4) : expectedYear();
+    [['En', false], ['Th', true]].forEach(function (p) {
+      var isTh = p[1], k = p[0];
+      $('pvSect' + k).textContent = sect[isTh ? 1 : 0];
+      $('pvYear' + k).textContent = isTh ? be(yr) : yr;
+      var name = isTh ? (th || (en ? en + ' (ฉบับภาษาอังกฤษ)' : '')) : en;
+      var dd = '<span class="d">TBC</span>', tm = '–';
+      if (dstate() === 'set' && d) {
+        var dt = new Date(d + 'T00:00:00');
+        dd = '<span class="d">' + String(dt.getDate()).padStart(2, '0') + '</span><span class="my">' + (isTh ? MON_TH[dt.getMonth()] + ' ' + be(dt.getFullYear()) : MON[dt.getMonth()] + ' ' + dt.getFullYear()) + '</span>';
+        tm = fmtTime($('t1').value, $('t2').value, isTh);
+      }
+      var links = '';
+      if (st === 'up') {
+        if ($('reg').value.trim()) links += '<a class="lk">' + (isTh ? 'ลงทะเบียน' : 'Register') + ' ↗</a>';
+        if ($('live').value.trim()) links += '<a class="lk">' + (isTh ? 'รับชมสด' : 'Watch live') + ' ↗</a>';
+      }
+      if (st === 'past' && t === 'opp') links += '<a class="lk">' + (isTh ? 'รับชมย้อนหลัง' : 'Recording') + ' ↗</a>';
+      var stl = st === 'tbc' ? ['tbc', 'To be confirmed', 'อยู่ระหว่างการยืนยัน'] : st === 'past' ? ['past', 'Past', 'Past'] : ['up', 'Upcoming', 'กำลังจะมีขึ้น'];
+      $('pvRow' + k).innerHTML = '<div class="ev-row"><div class="ev-date">' + dd + '</div>' +
+        '<div class="nm' + (isTh && !th ? ' is-fallback' : '') + (isTh ? ' th' : '') + '">' + (name ? esc(name) : '<em style="color:#B42318">Title missing</em>') + '</div>' +
+        '<div class="tm' + (isTh ? ' th' : '') + '">' + esc(tm) + '</div>' +
+        '<div class="pl' + (isTh ? ' th' : '') + '">' + esc(place(isTh)) + links + '<br><span class="ev-st ' + stl[0] + (isTh ? ' th' : '') + '">' + stl[isTh ? 2 : 1] + '</span></div></div>';
+      var foot = st === 'up' ? (isTh ? 'กิจกรรมที่กำลังจะมีขึ้น · จำนวนเพิ่มขึ้น 1' : 'Upcoming Events count goes up by 1')
+        : st === 'tbc' ? (isTh ? 'แสดงในส่วนกิจกรรมที่กำลังจะมีขึ้นว่า “อยู่ระหว่างการยืนยัน”' : 'Listed in Upcoming Events as “To be confirmed”')
+        : (isTh ? 'แสดงเป็นกิจกรรมที่ผ่านไปแล้ว' : 'Listed as a past event');
+      $('pvFoot' + k).textContent = foot;
+    });
+
+
+    // publishing
+    $('atWrap').hidden = document.querySelector('input[name=when]:checked').value !== 'at';
+    var missing = [];
+    if (!en) missing.push('English title');
+    if (dstate() === 'set' && (!d || !$('t1').value)) missing.push('date and start time');
+    if ($('fmt').value !== 'online' && $('venue').value === 'other' && !$('venueEn').value.trim()) missing.push('venue');
+    if (!$('atWrap').hidden && !$('at').value) missing.push('go-live time');
+    $('go').disabled = missing.length > 0;
+    $('go').textContent = $('atWrap').hidden ? (EDIT ? 'Save changes' : 'Publish event') : 'Schedule event';
+    $('goHint').textContent = missing.length ? 'Still needed: ' + missing.join(', ') + '.' : '';
+
+    if (EDIT) {
+      $('formTitle').innerHTML = esc(en || 'Event') + ' <span class="ev-chip">' + (st === 'tbc' ? 'Date to confirm' : 'Live') + '</span>';
+      $('formSub').textContent = 'Editing a published event. Changes show on the website when saved.';
+    }
+  }
+
+  document.addEventListener('input', function (e) {
+    if (e.target.id === 'titleEn') touched.en = true;
+    if (e.target.id === 'titleTh') touched.th = true;
+    update();
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'type' || e.target.id === 'q' || e.target.id === 'y') { touched.en = touched.th = false; if (type() === 'other') { $('titleEn').value = ''; $('titleTh').value = ''; } }
+    if (e.target.id === 'type') { $('fmt').value = type() === 'opp' ? 'hybrid' : 'online'; }
+    update();
+  });
+  document.addEventListener('click', function (e) {
+    var u = e.target.getAttribute && e.target.getAttribute('data-use');
+    if (u) { var h = house(); $(u === 'en' ? 'titleEn' : 'titleTh').value = h[u]; touched[u] = false; update(); }
+  });
+  $('go').onclick = function () {
+    var en = $('titleEn').value.trim(), st = status();
+    $('done').hidden = false;
+    $('done').innerHTML = '<strong>' + ($('atWrap').hidden ? (EDIT ? 'Saved' : 'Published') : 'Scheduled') + ':</strong> ' + esc(en) + ' · ' +
+      (st === 'tbc' ? 'date to be confirmed' : st === 'past' ? 'listed as past' : 'upcoming') +
+      ($('titleTh').value.trim() ? '' : ' · Thai title to follow') + '. (Prototype: nothing was saved.)';
+  };
+  $('saveDraft').onclick = function () { $('goHint').textContent = 'Saved as a draft. Drafts are not shown on the website. (Prototype: nothing was saved.)'; };
+
+  // Example: the next analyst meeting, date not yet set (as on the live page).
+  $('type').value = 'am'; $('q').value = '4'; $('y').value = '2026';
+  update();
+})();
+</script>
+</body>
+</html>
