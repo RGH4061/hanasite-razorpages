@@ -256,11 +256,17 @@ A screenshot or the prototype filename it should match is ideal but not required
   the JSON file with the site. Redirects run inside the app, so IIS / Plesk needs no URL Rewrite
   rules for them. Do not add an IIS rule that lowercases addresses or strips slashes as well: it
   would add a second hop.
-- **Still open (Task T35 in the SEO master):** 33 old document links of the form
+- **Task T35 in the SEO master, redirected in the app on 22 Dec 2026:** old document links of the form
   `/File/ViewPDF?filename=/Files/…pdf` (annual reports 2008–2020, 56-1 reports, One Reports,
-  group structure, articles, anti-corruption, conflict minerals) work on the old site and return
-  404 on staging. They need the old `/File/ViewPDF` handler on the server, reading the same
-  `/Files` folder, or a redirect from each file to its `/File/ViewDoc/{id}` address.
+  group structure, articles, anti-corruption, conflict minerals) returned 404 after go-live; Bing
+  Webmaster Tools listed two of them. `Program.cs` now treats each one as the address
+  `/Files/<name>.pdf`: a `Data/redirects.json` row for that file wins (its `/File/ViewDoc/{id}`),
+  then the file itself if `/Files` is ever copied to the server, then the `/Files` fallback
+  (annual reports, 56-1 reports and One Reports go to `/investor-relations/annual`, ESG files to
+  `/investor-relations/esg`, everything else to `/investor-relations/news`). All 66 ViewPDF links
+  and 525 `/Files` links in `Dev Handoff/Old document links returning 404 (14 Dec 2026).csv` now
+  answer 301 on a local build. **Still open:** pointing each old file at its exact
+  `/File/ViewDoc/{id}` (only 11 files have a row today), and the 6 old `/certificates/` links.
 - Details and the test results are in CHANGELOG.md (3 Dec 2026).
 
 ### 3 Nov 2026 — flip chip throughput figures removed (Rupert's decision)

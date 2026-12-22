@@ -46,6 +46,13 @@ app.Use(async (context, next) =>
     var raw = request.Path.Value ?? "/";
     var path = HanaSite.Services.Redirects.Trim(raw);
     var target = HanaSite.Services.Redirects.Find(path, request.Query);
+    // Old document viewer links, /File/ViewPDF?filename=/Files/<name>.pdf (22 Dec 2026): handled as the address
+    // /Files/<name>.pdf itself. A list row for that file wins, then the file if it exists, then the /Files fallback.
+    if (target == null && HanaSite.Services.Redirects.OldViewerFile(path, request.Query) is { } oldFile)
+        target = HanaSite.Services.Redirects.Find(oldFile, QueryCollection.Empty)
+                 ?? (app.Environment.WebRootFileProvider.GetFileInfo(oldFile).Exists
+                     ? new PathString(oldFile).ToUriComponent()
+                     : HanaSite.Services.Redirects.Fallback(oldFile));
     // Old addresses not on the list (/Files/*.pdf, *.php, /en/...): fallbacks, used only when no
     // file exists at the address, so a real file or page is never redirected (18 Dec 2026).
     if (target == null && HanaSite.Services.Redirects.Fallback(path) is { } fallback
