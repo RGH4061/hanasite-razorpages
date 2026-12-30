@@ -8,7 +8,7 @@
 }
 
 @section Head {
-    <link rel="stylesheet" href="~/css/package-finder.css" />
+    <link rel="stylesheet" href="~/css/package-finder.css" asp-append-version="true" />
 }
 
 <div class="cap-page-grid">
@@ -85,5 +85,5 @@
 
 @section Scripts {
     @* packages.js is loaded site-wide in _Layout — the embedded table only needs the finder. *@
-    <script src="~/js/package-finder.js"></script>
+    <script src="~/js/package-finder.js" asp-append-version="true"></script>
 }

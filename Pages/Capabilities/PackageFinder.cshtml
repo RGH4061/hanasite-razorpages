@@ -7,7 +7,7 @@
 }
 
 @section Head {
-    <link rel="stylesheet" href="~/css/package-finder.css" />
+    <link rel="stylesheet" href="~/css/package-finder.css" asp-append-version="true" />
     <style>
       .pf-top,.pf-band{background:#EFF5FA;}
       .pf-band .pf-controls,.pf-band .pf-tablewrap{box-shadow:0 1px 2px rgba(5,26,48,.04);}
@@ -23,7 +23,7 @@
     <span style="color:var(--hana-blue);">Package Finder</span>
   </nav>
   <div class="hs-hero" style="padding-bottom:0;margin-bottom:0;border-bottom:0;">
-    <h1 class="hs-h1" style="margin-top:0;">Find your IC package</h1>
+    <h1 style="font-family:var(--font-display);font-size:46px;font-weight:700;color:var(--ink);line-height:1.06;letter-spacing:-0.03em;margin:0 0 16px;text-wrap:balance;">Find your IC package</h1>
     <p style="font-size:17px;line-height:1.6;color:var(--ink-2);max-width:var(--prose-max,680px);margin:0;">
       Hana provides a world-class range of packaging capabilities that is constantly evolving.
       Filter through leaded and leadless bodies, automotive-qualified packages, power discretes and more.</p>
@@ -45,5 +45,5 @@
     <script>if (window.lucide) window.lucide.createIcons();</script>
     @* window.HS_PACKAGES is loaded site-wide in _Layout (before search/engine.js) —
        do not load js/search/packages.js again here. *@
-    <script src="~/js/package-finder.js"></script>
+    <script src="~/js/package-finder.js" asp-append-version="true"></script>
 }

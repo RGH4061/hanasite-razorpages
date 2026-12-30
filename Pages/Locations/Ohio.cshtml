@@ -192,7 +192,7 @@
 </section>
 
 @section Scripts {
-    <script src="~/js/locations.js"></script>
+    <script src="~/js/locations.js" asp-append-version="true"></script>
     <script>
       /* Ohio RFID card: keep the slide dots in step with the image carousel (arrows are wired by locations.js). */
       document.querySelectorAll('.oh-rfid-pic').forEach(function (pic) {
@@ -203,9 +203,9 @@
         });
       });
     </script>
-    <script src="~/js/yt-facade.js" defer></script>
+    <script src="~/js/yt-facade.js" defer asp-append-version="true"></script>
 }
 
 @section Head {
-    <link rel="stylesheet" href="~/css/locations-mobile.css" />
+    <link rel="stylesheet" href="~/css/locations-mobile.css" asp-append-version="true" />
 }

@@ -61,7 +61,7 @@
 }
 @media(max-width:640px){
   .mkt-hero{padding:42px 18px 30px}
-  .mkt-hero h1{font-size:34px;max-width:none}
+  .mkt-hero h1{font-size:36px;max-width:none}
   .mkt-hero .lede{font-size:15px;max-width:none}
   .mkt-grid-wrap{padding-left:18px;padding-right:18px}
   .mkt-grid-section{padding:18px 0 40px}
@@ -77,7 +77,6 @@
   .mkt-cta p{font-size:14px}
   .mkt-cta-btn{display:block;padding:15px 24px}
 }
-@media(max-width:380px){.mkt-hero h1{font-size:29px}}
 
 /* Hero entrance — line wipe as on homepage */
 .hha-line{display:block;position:relative}

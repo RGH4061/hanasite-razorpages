@@ -7,7 +7,7 @@
     ViewData["Description"] = "The latest investor news and financial announcements from Hana.";
 }
 @section Head {
-    <link rel="stylesheet" href="~/css/investors-news.css" />
+    <link rel="stylesheet" href="~/css/investors-news.css" asp-append-version="true" />
 }
 
 @* Investor News — Hana Microelectronics. Static content. *@
@@ -640,7 +640,7 @@
   </section>
 
 @section Scripts {
-    <script src="~/js/investors-bg.js"></script>
+    <script src="~/js/investors-bg.js" asp-append-version="true"></script>
     <script>
   // Year selector — filters every section to the chosen year
   (function(){

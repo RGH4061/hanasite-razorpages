@@ -20,8 +20,8 @@
       @@section Scripts { ... }   page-specific JS, loaded after global JS
 
     Global assets:
-      ~/css/site.css              tokens → base → layout → components
-      Lucide UMD                  line-icon set (data-lucide attributes)
+      ~/css/_tokens.css … _site.css   tokens → base → layout → components (the sheets site.css imports)
+      ~/js/vendor/lucide-hana.js  line icons (data-lucide attributes), the subset the site uses
       ~/js/hana-backgrounds.js    auto-renders [data-hana-bg] section art
       ~/css/hana-geo-motion.css + ~/js/hana-geo-motion.js   [data-hana-geo] Midnight strips (util bar, footer)
       ~/js/mega-menu.js           header hover mega-menus
@@ -106,6 +106,8 @@
     {
         pageBody = new HtmlString(ThaiDrafts.MarkThai(Seo.ToHtml(pageBody)));
     }
+    // Image loading hints (Services/Images.cs): images below the first screen load as the reader nears them.
+    pageBody = new HtmlString(Images.Hints(Seo.ToHtml(pageBody)));
 }
 <html lang="@lang" @if (motionProfile != null) { <text>data-motion="@motionProfile"</text> }>
 <head>
@@ -143,25 +145,45 @@
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" type="image/svg+xml" href="~/images/hana-mark.svg" />
-    <link rel="stylesheet" href="~/css/site.css" />
-    <link rel="stylesheet" href="~/css/hana-geo-motion.css" />
-    <link rel="stylesheet" href="~/css/search.css" />
-    <link rel="stylesheet" href="~/css/motion.css" />
+    @* The two fonts every page shows in its first screen are fetched alongside the CSS, so the
+       text does not wait for the style sheets before its fonts start to download. The address
+       has to match the one in _components.css exactly (no version stamp), or the browser
+       downloads the font twice. *@
+    @if (lang == "th")
+    {
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/Sarabun-Regular.woff2" crossorigin />
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/Sarabun-SemiBold.woff2" crossorigin />
+    }
+    else
+    {
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/Inter-Regular.woff2" crossorigin />
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/Geist-Bold.woff2" crossorigin />
+    }
+    @* The site sheets, linked one by one in the order site.css imports them (tokens → base →
+       layout → components). Linking them here lets the browser fetch all of them at once;
+       through site.css it found them only after downloading that file first. *@
+    <link rel="stylesheet" href="~/css/_tokens.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/_base.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/_layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/_components.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/_mobile.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/_inquiry.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/_site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/hana-geo-motion.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/search.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/motion.css" asp-append-version="true" />
     @if (motionProfile != null)
     {
-        @* Hide the main content until motion.js has tagged it (never longer than 1.5 s). *@
+        @* Hide the main content until motion.js has tagged it (never longer than 1.5 s).
+           motion.js itself is loaded straight after </main>, below. *@
         <script>(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('m-pre');setTimeout(function(){h.classList.remove('m-pre')},1500)})(document.documentElement)</script>
-        <script src="~/js/motion.js" defer></script>
     }
-
-    @* Lucide line-icon set (matches brand iconography spec). *@
-    <script src="~/js/vendor/lucide.min.js"></script>
 
     @Html.Raw(pageHead)
     @* Thai text sizes come after the page sheets so they apply over them. *@
     @if (lang == "th")
     {
-        <link rel="stylesheet" href="~/css/thai-type.css" />
+        <link rel="stylesheet" href="~/css/thai-type.css" asp-append-version="true" />
     }
     <script type="application/ld+json">@Html.Raw(seo.JsonLd)</script>
 </head>
@@ -184,6 +206,14 @@
     <main id="main-content">
         @pageBody
     </main>
+    @if (motionProfile != null)
+    {
+        @* Entrance motion. The script only reads #main-content, so it runs here, as soon as the
+           main content has been read, and shows the page then. It used to be deferred, which made
+           it wait for the footer and every script below to download first; on a slow connection
+           the page stayed blank until the 1.5 s fallback (30 Dec 2026). *@
+        <script src="~/js/motion.js" asp-append-version="true"></script>
+    }
 
     @if (lang == "th")
     {
@@ -195,20 +225,23 @@
     }
 
     @* ── Global scripts ─────────────────────────────────────── *@
-    <script src="~/js/hana-backgrounds.js"></script>
+    @* Lucide line icons: only the icons the site uses (7 KB; the full library is 347 KB).
+       Generated by build-lucide-subset.js in Rupert's workspace tools; see the file header. *@
+    <script src="~/js/vendor/lucide-hana.js" asp-append-version="true"></script>
+    <script src="~/js/hana-backgrounds.js" asp-append-version="true"></script>
     @* Ambient geometric motion on [data-hana-geo]. Remove this line to switch motion off site-wide (CSS keeps the Midnight fill). *@
-    <script src="~/js/hana-geo-motion.js"></script>
-    <script src="~/js/mega-menu.js"></script>
-    <script src="~/js/section-menu.js"></script>
+    <script src="~/js/hana-geo-motion.js" asp-append-version="true"></script>
+    <script src="~/js/mega-menu.js" asp-append-version="true"></script>
+    <script src="~/js/section-menu.js" asp-append-version="true"></script>
     <script src="~/js/mobile-nav.js" asp-append-version="true"></script>
-    <script src="~/js/search/data.js"></script>
+    <script src="~/js/search/data.js" asp-append-version="true"></script>
     @* engine.js reads window.HS_PACKAGES once, at load — the package card in the header
        dropdown, the mobile menu and /search all depend on this file loading first. *@
-    <script src="~/js/search/packages.js"></script>
-    <script src="~/js/search/engine.js"></script>
-    <script src="~/js/site-search.js"></script>
+    <script src="~/js/search/packages.js" asp-append-version="true"></script>
+    <script src="~/js/search/engine.js" asp-append-version="true"></script>
+    <script src="~/js/site-search.js" asp-append-version="true"></script>
     @* Insights article share links (LinkedIn / Email / Copy link); does nothing on other pages. *@
-    <script src="~/js/share.js"></script>
+    <script src="~/js/share.js" asp-append-version="true"></script>
     @* Package inquiry tab on pages without a package table, and the "Copy email" buttons. *@
     <script src="~/js/inquiry-tray.js" asp-append-version="true"></script>
     <script src="~/js/back-to-top.js" asp-append-version="true"></script>

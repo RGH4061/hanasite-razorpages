@@ -15,6 +15,22 @@ A screenshot or the prototype filename it should match is ideal but not required
 
 ## Open
 
+- [ ] **Post-launch review, 30 Dec 2026: items still open.**
+  - **Server (KSC):** gzip is not applied (a gzip-only request gets the page uncompressed; brotli works);
+    `X-Powered-By` is exposed; `/hanainterview/` returns 500 and is reported by Search Console; the live
+    server is on the 14 Dec build, so the commits from 15–22 Dec are not live.
+  - **Heading sizes differ by section (decision).** H1 is 56px on the hubs, 48/46px on Capabilities,
+    44px on Markets sub-pages, 40px on the four Automotive sub-pages (narrower column beside the
+    sidebar), 38–44px in Investor Relations, 38px on Careers, 32px on legal pages. Site-wide there are
+    36 distinct H2 styles and two body greys (`rgb(74,79,88)` and `rgb(68,75,84)`). Nothing is broken;
+    a single type scale in `_tokens.css` would need a design decision first.
+  - **Metadata:** 74 page titles are over 65 characters and 14 descriptions are over 160, so Google
+    shortens them in results. 20 descriptions are under 70 characters.
+  - **Homepage hero line wipe** animates `left` on `.hha-edge`, which the browser counts as small
+    layout shifts (0.006 in total locally). Animating `transform` instead would remove them.
+  - **Images** have no `srcset`, so phones download the desktop width. A resize step at build or upload
+    time would be needed first.
+
 - [ ] **Cookie consent for Google Tag Manager — decide before launch (3 Dec 2026).** GTM
   (GTM-W64VWS6N, `Services/Analytics.cs`) loads on www.hanagroup.com, and the site has no consent
   banner, so analytics cookies are set on the first page view. UK/EU rules and Thailand's PDPA
@@ -248,6 +264,14 @@ A screenshot or the prototype filename it should match is ideal but not required
 ---
 
 ## Fixed
+
+### 30 Dec 2026 — page speed after launch
+
+- No `Cache-Control` on static files; full Lucide library (347 KB) blocking first paint on every page;
+  fonts served as uncompressed TTF (1.8 MB for the nine); style sheets chained through `@import`;
+  658 below-the-fold images loaded eagerly; main content hidden until all end-of-body scripts had
+  downloaded; no `nosniff` / frame / referrer headers; two job pages sharing one title. All fixed on
+  branch `perf/post-launch-optimisations`. Details in CHANGELOG.md (30 Dec 2026).
 
 ### 3 Dec 2026 — redirects from the old site built in
 

@@ -61,7 +61,7 @@ Routes are set with an explicit `@page "/locations/ayutthaya"` directive so URLs
 | `@font-face` local, never a font CDN | fonts in `wwwroot/fonts/` |
 | Section backgrounds are declarative | `data-hana-bg="grid" data-variant="dark"` → `hana-backgrounds.js` renders them |
 | `~/` prefix for static asset paths | All partials and pages |
-| Icons via self-hosted Lucide | `js/vendor/lucide.min.js`; `lucide.createIcons()` runs once in `_Layout` |
+| Icons via self-hosted Lucide | `js/vendor/lucide-hana.js` (the 27 icons in use; falls back to the full `lucide.min.js` for any other name); `lucide.createIcons()` runs once in `_Layout` |
 | Per-page SEO via `ViewData` | `ViewData["Title"]`, `["Description"]`, `["Canonical"]` |
 | `@` in page text is written `@@` | Razor treats a single `@` as code |
 
