@@ -8,7 +8,7 @@
     ViewData["AltLangUrl"] = "/th/careers";
 }
 @section Head {
-    <link rel="stylesheet" href="~/css/careers.css" />
+    <link rel="stylesheet" href="~/css/careers.css" asp-append-version="true" />
     <style>
       .story-photo { position: relative; overflow: hidden; }
       .story-photo .story-photo-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
@@ -753,5 +753,5 @@
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
 })();
 </script>
-    <script src="~/js/careers.js"></script>
+    <script src="~/js/careers.js" asp-append-version="true"></script>
 }

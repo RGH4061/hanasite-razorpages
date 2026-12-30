@@ -36,6 +36,18 @@ app.Use(async (context, next) =>
 
 app.UseHttpsRedirection();
 
+// Standard security headers on every response (30 Dec 2026): no MIME-type guessing, the site cannot be
+// shown inside another site's frame, and only the site address (not the full page URL) is passed
+// to other sites a visitor clicks through to.
+app.Use(async (context, next) =>
+{
+    var headers = context.Response.Headers;
+    headers["X-Content-Type-Options"] = "nosniff";
+    headers["X-Frame-Options"] = "SAMEORIGIN";
+    headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+    await next();
+});
+
 // Permanent (301) redirects, 3 Dec 2026. The list (old hanagroup.com addresses and pages retired
 // during the rebuild, each with the page that replaced it) is Data/redirects.json, generated from
 // the Redirect Map tab of the SEO master workbook. Each redirect goes straight to the final page in
@@ -91,7 +103,28 @@ app.Use(async (context, next) =>
     }
     await next();
 });
-app.UseStaticFiles();   // serves /wwwroot (css, js, fonts, images, robots.txt, llms.txt)
+// Browser caching for /wwwroot files (30 Dec 2026). Before this the files carried no Cache-Control
+// header, so a returning visitor's browser asked the server about every file again.
+//   - a URL with a ?v= stamp (asp-append-version) changes whenever the file changes: cache for a year
+//   - fonts: 30 days. A changed font ships under a new file name.
+//   - images and video without a stamp: 7 days. Replace a picture under a NEW file name when the
+//     change must show at once (the same rule already used for the homepage video).
+//   - everything else (unstamped CSS/JS, PDFs, robots.txt, llms.txt): 1 hour
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = ctx =>
+    {
+        var request = ctx.Context.Request;
+        var ext = Path.GetExtension(ctx.File.Name).ToLowerInvariant();
+        string cache;
+        if (request.Query.ContainsKey("v")) cache = "public, max-age=31536000, immutable";
+        else if (ext is ".woff2" or ".woff" or ".ttf") cache = "public, max-age=2592000";
+        else if (ext is ".webp" or ".jpg" or ".jpeg" or ".png" or ".svg" or ".gif" or ".avif" or ".ico" or ".mp4" or ".webm")
+            cache = "public, max-age=604800";
+        else cache = "public, max-age=3600";
+        ctx.Context.Response.Headers.CacheControl = cache;
+    }
+});
 app.UseRouting();
 app.MapRazorPages();
 

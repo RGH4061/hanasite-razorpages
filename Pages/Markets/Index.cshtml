@@ -5,7 +5,7 @@
     ViewData["Description"] = "Markets Hana serves: automotive, industrial and IoT, telecom, RFID, optical and sensors, consumer, medical, access control, power management and data centers.";
 }
 @section Head {
-    <link rel="stylesheet" href="~/css/markets-hub.css" />
+    <link rel="stylesheet" href="~/css/markets-hub.css" asp-append-version="true" />
 }
 
 @* Markets hub (pillar) page. Static content. *@
@@ -96,5 +96,5 @@ window.addEventListener('load', function () {
 </script>
 
 @section Scripts {
-    <script src="~/js/market-sidebar.js"></script>
+    <script src="~/js/market-sidebar.js" asp-append-version="true"></script>
 }

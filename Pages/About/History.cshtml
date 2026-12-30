@@ -9,7 +9,7 @@
     ViewData["AltLangUrl"] = "/th/about/history";
 }
 @section Head {
-    <link rel="stylesheet" href="~/css/about-history.css" />
+    <link rel="stylesheet" href="~/css/about-history.css" asp-append-version="true" />
 }
 
 @* Our heritage. Static content + interactive decade timeline
@@ -247,5 +247,5 @@
 
 
 @section Scripts {
-    <script src="~/js/about-heritage.js"></script>
+    <script src="~/js/about-heritage.js" asp-append-version="true"></script>
 }

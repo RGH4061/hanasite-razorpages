@@ -28,7 +28,7 @@
         ", \"acceptedAnswer\": { \"@type\": \"Answer\", \"text\": " + System.Text.Json.JsonSerializer.Serialize(f.a) + " } }"));
 }
 @section Head {
-    <link rel="stylesheet" href="~/css/automotive.css" />
+    <link rel="stylesheet" href="~/css/automotive.css" asp-append-version="true" />
     <script type="application/ld+json">
     {
       "@@context": "https://schema.org",
@@ -92,5 +92,5 @@
 <section class="auto-cta auto-cta--spoke" style="background:var(--hana-blue-deep);" data-hana-bg="flow" data-variant="dark" data-accent="cyan" data-fade="none"><div class="inner"><div><h2>Have an automotive sensor to build?</h2><p>Send the device and its role in the vehicle. We'll come back with a packaging approach and an indicative plan.</p></div><div class="actions"><a href="/contact" class="auto-btn auto-btn--ondark-primary">Contact us <i data-lucide="arrow-right" style="width:13px;height:13px;"></i></a></div></div></section></main></div></div>
 
 @section Scripts {
-    <script src="~/js/automotive.js"></script>
+    <script src="~/js/automotive.js" asp-append-version="true"></script>
 }

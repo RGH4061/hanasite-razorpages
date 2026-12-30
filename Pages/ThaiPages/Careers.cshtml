@@ -9,8 +9,8 @@
     ViewData["AltLangUrl"] = "/careers";
 }
 @section Head {
-    <link rel="stylesheet" href="~/css/careers.css" />
-    <link rel="stylesheet" href="~/css/careers-th.css" />
+    <link rel="stylesheet" href="~/css/careers.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/careers-th.css" asp-append-version="true" />
     <style>
       .story-photo { position: relative; overflow: hidden; }
       .story-photo .story-photo-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
@@ -786,7 +786,7 @@ window.CAREERS_L10N = { roles: ' ตำแหน่ง', cards: {
   }
 };
 </script>
-    <script src="~/js/careers.js"></script>
+    <script src="~/js/careers.js" asp-append-version="true"></script>
     <script>
     (function(){
       var lb = document.getElementById('story-lightbox');

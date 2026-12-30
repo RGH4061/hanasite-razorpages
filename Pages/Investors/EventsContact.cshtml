@@ -12,7 +12,7 @@
     var recordingExternal = RecordingUrl.StartsWith("http");
 }
 @section Head {
-    <link rel="stylesheet" href="~/css/investors-events-contact.css" />
+    <link rel="stylesheet" href="~/css/investors-events-contact.css" asp-append-version="true" />
 }
 
 @* Investor Events & Contacts — Hana. Static content. *@
@@ -412,5 +412,5 @@
   </section>
 
 @section Scripts {
-    <script src="~/js/investors-bg.js"></script>
+    <script src="~/js/investors-bg.js" asp-append-version="true"></script>
 }

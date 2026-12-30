@@ -8,7 +8,7 @@
     ViewData["AltLangUrl"] = "/th/careers/stories";
 }
 @section Head {
-    <link rel="stylesheet" href="~/css/careers-stories.css" />
+    <link rel="stylesheet" href="~/css/careers-stories.css" asp-append-version="true" />
     <style>
       .hero .hero-inner { display: grid; grid-template-columns: 1fr auto; gap: var(--s-7); align-items: center; }
       .hero-card { width: 500px; max-width: 46vw; background: var(--hana-blue-deep, #0E4A7C); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
@@ -404,5 +404,5 @@
   document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&lb.classList.contains('open')) close();});
 })();
 </script>
-    <script src="~/js/careers-stories.js"></script>
+    <script src="~/js/careers-stories.js" asp-append-version="true"></script>
 }

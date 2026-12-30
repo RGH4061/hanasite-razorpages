@@ -11,8 +11,8 @@
     ViewData["AltLangUrl"] = "/about/history";
 }
 @section Head {
-    <link rel="stylesheet" href="~/css/about-history.css" />
-    <link rel="stylesheet" href="~/css/about-history-th.css" />
+    <link rel="stylesheet" href="~/css/about-history.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/about-history-th.css" asp-append-version="true" />
 }
 
 @* Thai — Our heritage. Thai from workbook 19 (8 Oct 2026). Card years and data-year are Buddhist era (CE + 543); data-decade keys stay CE for ~/js/about-heritage.js. *@
@@ -249,5 +249,5 @@
 
 
 @section Scripts {
-    <script src="~/js/about-heritage.js"></script>
+    <script src="~/js/about-heritage.js" asp-append-version="true"></script>
 }
